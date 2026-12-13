@@ -12,7 +12,7 @@ public class FullMapScreen extends Screen {
     private static final int[] STEPS = {40, 64, 88, 112};
 
     public FullMapScreen() {
-        super(Text.literal("Карта"));
+        super(Lang.lit("Карта"));
     }
 
     private int size() {

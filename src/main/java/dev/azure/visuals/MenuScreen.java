@@ -66,30 +66,31 @@ public class MenuScreen extends Screen {
     private static final String[][] TAB_RESET = {
             {"watermark", "fps", "coords", "effects", "armor", "targetHud", "inspect", "keystrokes", "clock", "speed",
                     "lowHpWarning", "armorWarning", "notifications", "itemCounter", "combat", "notesOn", "speedGraph",
-                    "durabilityHud", "hpColor", "hudSnap", "hudGrid", "positions", "hudScale"},
+                    "durabilityHud", "hpColor", "hudSnap", "hudGrid", "positions", "hudScale", "hudTextScale"},
             {"trail", "jumpCircle", "chinaHat", "crosshair", "zoom", "economy", "smoothHotbar", "smoothInventory", "sprintFov",
-                    "overlay", "crosshairStyle", "overlayScale"},
+                    "overlay", "crosshairStyle", "overlayScale", "crosshairColor", "crosshairSize"},
             {"navigation", "screenMarker", "waypointBeam", "waypointHud", "deathPoint", "eventCoords", "eventDim", "minimap",
                     "mapRotate", "mapMobs", "mapHeads", "mapBlocks", "mapShape", "mapFrame"},
             {"nickMarks", "friendGreen", "friendHud", "friendChat", "friendTint", "friendColor", "friendOnline", "nickStyle",
-                    "nickColor", "nickBg", "nickBgAlpha", "nickFriendColor", "nickFriendBg"},
+                    "nickColor", "nickBg", "nickBgAlpha", "nickFriendColor", "nickFriendBg", "friendLeave"},
             {"bindsEnabled"},
             {"accent", "red", "green", "blue", "menuTheme", "menuAnim", "menuScale", "animations"},
             {},
             {"hitParticles", "attackBar", "cooldownBar", "totemAlert", "damageNumbers", "handSmall", "killStats", "particleType",
-                    "particleAmount", "particleColor", "particleAlpha", "swingStyle", "hitSound", "killSound", "killVolume"},
+                    "particleAmount", "particleColor", "particleAlpha", "swingStyle", "hitSound", "killSound", "killVolume",
+                    "particleAnim", "hitTrail", "hitGlow", "damageColor"},
             {"timeMode", "customTime", "weatherMode", "autoSprint", "toolWarning", "elytraWarning", "fullWarning",
-                    "hungerWarning", "breakReminder", "skyColor", "cloudColor", "starMode"},
+                    "hungerWarning", "breakReminder", "skyColor", "cloudColor", "starMode", "fogMatch", "nightVision"},
             {"infoBiome", "infoLight", "infoChunk", "infoDay", "infoNether", "infoSaturation", "infoSlots", "infoHeld",
                     "infoBlock", "infoSession", "infoDistance", "infoDeaths", "infoMemory", "infoDirection", "infoDurability",
                     "infoEntities", "infoTargetDist"},
-            {"showCapes", "capeAnim", "capesUrl"},
+            {"showCapes", "capeAnim", "capesUrl", "petOn", "petType", "realDrop"},
             {"recipeHints", "planPin", "userTimers", "pickupLog", "totemRemind", "hotbarWarn", "mentionAlert", "chatHighlight",
                     "timers"},
             {"updateCheck", "fpsPrompt", "favoritesOn", "notifySound", "notifyVolume"}};
 
     public MenuScreen() {
-        super(Text.literal("Azure Visuals"));
+        super(Lang.lit("Azure Visuals"));
     }
 
     private float uiScale() {
@@ -117,6 +118,8 @@ public class MenuScreen extends Screen {
             field(x + 94, y + 48, 94, "x y z", 40);
         } else if (tab == 3 && sub == 0) {
             field(x, y + 48, 188, "Нік", 16);
+        } else if (tab == 3 && sub == 2) {
+            field(x, y + 48, 226, "Нова назва групи", 16);
         } else if (tab == 4 && sub == 0) {
             field(x, y + 48, 226, "/команда", 200);
         } else if (tab == 8) {
@@ -132,9 +135,9 @@ public class MenuScreen extends Screen {
 
     private void makeSearch() {
         searchField = new TextFieldWidget(textRenderer, Math.round((left() + W - 124) * uiScale()),
-                Math.round((top() + 7) * uiScale()), Math.round(112 * uiScale()), Math.round(16 * uiScale()), Text.literal("Пошук"));
+                Math.round((top() + 7) * uiScale()), Math.round(112 * uiScale()), Math.round(16 * uiScale()), Lang.lit("Пошук"));
         searchField.setMaxLength(24);
-        searchField.setPlaceholder(Text.literal("§8Пошук функцій"));
+        searchField.setPlaceholder(Lang.lit("§8Пошук функцій"));
         searchField.setText(searchText);
         searchField.setChangedListener(t -> searchText = t);
         searchField.visible = false;
@@ -188,7 +191,8 @@ public class MenuScreen extends Screen {
             }
         } else {
             for (String[] item : SearchIndex.ITEMS) {
-                if (!item[0].toLowerCase().contains(q)) continue;
+                String tp = SearchIndex.tip(item[1]);
+                if (!Lang.t(item[0]).toLowerCase().contains(q) && (tp == null || !tp.toLowerCase().contains(q))) continue;
                 if (shown >= 20) break;
                 tgAt(ctx, item[0], item[1], cx + (shown % 2) * 116, y + 28 + (shown / 2) * 22, a, dt);
                 shown++;
@@ -259,7 +263,7 @@ public class MenuScreen extends Screen {
         }
         String tip = SearchIndex.tip(hoverField);
         if (tip == null || now - tipSince < 350_000_000L) return;
-        List<OrderedText> lines = textRenderer.wrapLines(Text.literal(tip), 150);
+        List<OrderedText> lines = textRenderer.wrapLines(Lang.lit(tip), 150);
         int w = 0;
         for (OrderedText line : lines) w = Math.max(w, textRenderer.getWidth(line));
         int h = lines.size() * 10;
@@ -274,9 +278,9 @@ public class MenuScreen extends Screen {
 
     private void field(int x, int y, int w, String hint, int max) {
         TextFieldWidget f = new TextFieldWidget(textRenderer, Math.round(x * uiScale()), Math.round(y * uiScale()),
-                Math.round(w * uiScale()), Math.round(18 * uiScale()), Text.literal(hint));
+                Math.round(w * uiScale()), Math.round(18 * uiScale()), Lang.lit(hint));
         f.setMaxLength(max);
-        f.setPlaceholder(Text.literal("§8" + hint));
+        f.setPlaceholder(Lang.lit("§8" + hint));
         f.visible = false;
         fields.add(f);
         addDrawableChild(f);
@@ -289,7 +293,8 @@ public class MenuScreen extends Screen {
     private static final String[] WAYPOINT_SUBS = {"Мітки", "Мінікарта"};
     private static final String[] KEY_SUBS = {"Команди", "Клавіші мода"};
     private static final String[] PROFILE_SUBS = {"Профілі", "Обмін"};
-    private static final String[] FRIEND_SUBS = {"Список", "Вигляд"};
+    private static final String[] COMBAT_SUBS = {"Удар", "Частинки"};
+    private static final String[] FRIEND_SUBS = {"Список", "Вигляд", "Групи"};
 
     @Override
     public void render(DrawContext ctx, int rawX, int rawY, float delta) {
@@ -364,8 +369,8 @@ public class MenuScreen extends Screen {
             String resetId = "tab" + tab;
             boolean on = armed(resetId);
             String resetLabel = on ? "Точно?" : "Скинути";
-            int rx = cx + textRenderer.getWidth(TABS[tab]) + 10;
-            int rw = textRenderer.getWidth(resetLabel) + 6;
+            int rx = cx + textRenderer.getWidth(Lang.t(TABS[tab])) + 10;
+            int rw = textRenderer.getWidth(Lang.t(resetLabel)) + 6;
             boolean hover = inside(mouseX, mouseY, rx - 3, y + 7, rw, 16);
             text(ctx, resetLabel, rx, cy, on ? 0xFFFF5555 : hover ? Theme.accent() : Theme.MUTED, a);
             int tabIndex = tab;
@@ -386,7 +391,8 @@ public class MenuScreen extends Screen {
             case 3 -> {
                 subTabs(ctx, cx, y, mouseX, mouseY, a, FRIEND_SUBS);
                 if (sub == 0) friendTab(ctx, cx, y, mouseX, mouseY, a, dt);
-                else friendLook(ctx, cx, y, mouseX, mouseY, a, dt);
+                else if (sub == 1) friendLook(ctx, cx, y, mouseX, mouseY, a, dt);
+                else groupTab(ctx, cx, y, mouseX, mouseY, a);
             }
             case 4 -> {
                 subTabs(ctx, cx, y, mouseX, mouseY, a, KEY_SUBS);
@@ -399,7 +405,10 @@ public class MenuScreen extends Screen {
                 if (sub == 0) profilesTab(ctx, cx, y, mouseX, mouseY, a);
                 else shareTab(ctx, cx, y, mouseX, mouseY, a);
             }
-            case 7 -> combatTab(ctx, cx, y, mouseX, mouseY, a, dt);
+            case 7 -> {
+                subTabs(ctx, cx, y, mouseX, mouseY, a, COMBAT_SUBS);
+                combatTab(ctx, cx, y, mouseX, mouseY, a, dt);
+            }
             case 8 -> worldTab(ctx, cx, y, mouseX, mouseY, a, dt);
             case 9 -> infoTab(ctx, cx, y, a, dt);
             case 10 -> cosmeticsTab(ctx, cx, y, mouseX, mouseY, a, dt);
@@ -423,7 +432,7 @@ public class MenuScreen extends Screen {
             boolean hover = inside(mx, my, bx, y + 26, w, 18);
             Theme.round(ctx, bx, y + 26, w, 18, 5, Theme.fade(active ? Theme.accent() : Theme.CARD, active ? 0.55f * a : a));
             if (hover && !active) Theme.round(ctx, bx, y + 26, w, 18, 5, Theme.fade(Theme.accent(), 0.25f * a));
-            String label = textRenderer.trimToWidth(names[i], w - 8);
+            String label = textRenderer.trimToWidth(Lang.t(names[i]), w - 8);
             text(ctx, label, bx + (w - textRenderer.getWidth(label)) / 2, y + 31, Theme.TEXT, a);
             zones.add(new Zone(bx, y + 26, w, 18, () -> switchSub(index)));
         }
@@ -438,7 +447,10 @@ public class MenuScreen extends Screen {
                 {"Графік пінгу", "speedGraph"}, {"Міцність (HUD)", "durabilityHud"}, {"Кольорове HP", "hpColor"},
                 {"Прилипання HUD", "hudSnap"}};
         grid(ctx, items, cx, y + 28, a, dt);
-        button(ctx, "Перемістити HUD", cx, y + H - 26, 226, mx, my, a, () -> client.setScreen(new HudEditorScreen()));
+        Config c = AzureVisuals.config;
+        button(ctx, "Перемістити HUD", cx, y + H - 26, 110, mx, my, a, () -> client.setScreen(new HudEditorScreen()));
+        button(ctx, "Текст цілі: " + c.hudTextScale + "%", cx + 116, y + H - 26, 110, mx, my, a,
+                () -> c.hudTextScale = c.hudTextScale >= 130 ? 70 : c.hudTextScale + 10);
     }
 
     private void visualsTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
@@ -451,10 +463,15 @@ public class MenuScreen extends Screen {
         String[] styles = {"Хрест", "Крапка", "Хрест із крапкою"};
         button(ctx, "Приціл: " + styles[Math.floorMod(c.crosshairStyle, 3)], cx, y + 142, 226, mx, my, a,
                 () -> c.crosshairStyle = (c.crosshairStyle + 1) % 3);
-        button(ctx, "Оновити картинку", cx, y + 164, 110, mx, my, a, () -> Extras.notify(Overlay.reload()));
-        button(ctx, "Розмір: " + c.overlayScale + "%", cx + 116, y + 164, 110, mx, my, a,
+        button(ctx, "Колір: " + HitParticles.COLOR_NAMES[Math.floorMod(c.crosshairColor, HitParticles.COLOR_NAMES.length)],
+                cx, y + 164, 110, mx, my, a, () -> c.crosshairColor = (c.crosshairColor + 1) % HitParticles.COLOR_NAMES.length);
+        String[] sizes = {"Малий", "Середній", "Великий", "Дуже великий"};
+        button(ctx, "Розмір: " + sizes[Math.floorMod(c.crosshairSize, 4)], cx + 116, y + 164, 110, mx, my, a,
+                () -> c.crosshairSize = (c.crosshairSize + 1) % 4);
+        button(ctx, "Оновити картинку", cx, y + 186, 110, mx, my, a, () -> Extras.notify(Overlay.reload()));
+        button(ctx, "Розмір: " + c.overlayScale + "%", cx + 116, y + 186, 110, mx, my, a,
                 () -> c.overlayScale = c.overlayScale >= 200 ? 50 : c.overlayScale + 25);
-        note(ctx, "Картинка береться з файлу config/azurevisuals/overlay.png", cx, y + 188, a);
+        note(ctx, "Картинка береться з файлу config/azurevisuals/overlay.png", cx, y + 210, a);
     }
 
     private void grid(DrawContext ctx, String[][] items, int cx, int y0, float a, float dt) {
@@ -518,7 +535,7 @@ public class MenuScreen extends Screen {
     }
 
     private void link(DrawContext ctx, String label, int x, int y, int mx, int my, float a, Runnable action) {
-        int w = textRenderer.getWidth(label) + 6;
+        int w = textRenderer.getWidth(Lang.t(label)) + 6;
         boolean hover = inside(mx, my, x, y, w, 18);
         text(ctx, label, x + 3, y + 5, hover ? Theme.accent() : Theme.MUTED, a);
         zones.add(new Zone(x, y, w, 18, action));
@@ -542,16 +559,45 @@ public class MenuScreen extends Screen {
             int ry = y + 70 + (i - scroll) * 20;
             Runnable delete = () -> {
                 names.remove(name);
-                if (listMode == 0) c.friendMarks.remove(name.toLowerCase());
+                if (listMode == 0) {
+                    String key = name.toLowerCase();
+                    c.friendMarks.remove(key);
+                    c.friendColors.remove(key);
+                    c.friendSounds.remove(key);
+                    c.friendGroupOf.remove(key);
+                }
             };
             if (listMode != 0) {
                 row(ctx, name, cx, ry, mx, my, a, delete);
                 continue;
             }
+            String key = name.toLowerCase();
             Theme.round(ctx, cx, ry, 226, 18, 5, Theme.fade(Theme.CARD, a));
-            text(ctx, textRenderer.trimToWidth(name, 130), cx + 5, ry + 5, Theme.TEXT, a);
+            text(ctx, textRenderer.trimToWidth(name, 66), cx + 5, ry + 5, Theme.TEXT, a);
+            // own colour: click for the next one, the last click puts it back to common
+            int swatch = 0xFF000000 | c.friendRgb(name);
+            Theme.round(ctx, cx + 74, ry + 4, 10, 10, 3, Theme.fade(swatch, a));
+            zones.add(new Zone(cx + 72, ry, 14, 18, () -> {
+                Integer cur = c.friendColors.get(key);
+                int next = cur == null ? 0 : cur + 1;
+                if (next >= Config.FRIEND_COLORS.length) c.friendColors.remove(key);
+                else c.friendColors.put(key, next);
+            }, () -> c.friendColors.remove(key)));
+            int group = c.groupOf(name);
+            link(ctx, group < 0 ? "Гр." : textRenderer.trimToWidth(Lang.t(c.groupNames[group]), 34), cx + 88, ry, mx, my, a, () -> {
+                int next = group + 1;
+                if (next >= c.groupNames.length) c.friendGroupOf.remove(key);
+                else c.friendGroupOf.put(key, next);
+            });
             String mark = c.friendMark(name);
-            link(ctx, mark.isEmpty() ? "Мітка" : mark, cx + 150, ry, mx, my, a, () -> markClick(name));
+            link(ctx, mark.isEmpty() ? "Мітка" : mark, cx + 130, ry, mx, my, a, () -> markClick(name));
+            int snd = c.friendSounds.getOrDefault(key, 0);
+            link(ctx, snd == 0 ? "♪" : snd >= 5 ? "♪✕" : "♪" + snd, cx + 176, ry, mx, my, a, () -> {
+                int next = (snd + 1) % 6;
+                if (next == 0) c.friendSounds.remove(key);
+                else c.friendSounds.put(key, next);
+                if (next >= 1 && next <= 4) Extras.playNotify(client, next);
+            });
             boolean hover = inside(mx, my, cx + 210, ry, 16, 18);
             text(ctx, "✕", cx + 215, ry + 5, hover ? 0xFFFF5555 : Theme.MUTED, a);
             zones.add(new Zone(cx + 210, ry, 16, 18, delete));
@@ -562,7 +608,7 @@ public class MenuScreen extends Screen {
             scroll = 0;
         });
         if (listMode == 0) {
-            note(ctx, "Мітка біля друга в Target HUD і над головою: клік — наступна іконка. Впиши до 6 символів у поле й клікни «Мітка», щоб поставити свій текст.",
+            note(ctx, "У рядку: колір (ПКМ — скинути), група, мітка, звук ♪ (♪✕ — без звуку). Впиши до 6 символів у поле й клікни «Мітка» — буде свій текст.",
                     cx, y + 178, a);
         }
     }
@@ -576,7 +622,7 @@ public class MenuScreen extends Screen {
             fields.get(0).setText("");
             return;
         }
-        String current = c.friendMark(name);
+        String current = c.ownMark(name);
         int at = 0;
         for (int i = 0; i < Config.MARKS.length; i++) if (Config.MARKS[i].equals(current)) at = i;
         c.setFriendMark(name, Config.MARKS[(at + 1) % Config.MARKS.length]);
@@ -585,7 +631,8 @@ public class MenuScreen extends Screen {
     private void friendLook(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
         Config c = AzureVisuals.config;
         String[][] items = {{"Значки ніків", "nickMarks"}, {"Зелені ніки", "friendGreen"}, {"Список друзів", "friendHud"},
-                {"Колір у чаті", "friendChat"}, {"Колір броні", "friendTint"}, {"Друг онлайн", "friendOnline"}};
+                {"Колір у чаті", "friendChat"}, {"Колір броні", "friendTint"}, {"Друг онлайн", "friendOnline"},
+                {"Друг вийшов", "friendLeave"}};
         grid(ctx, items, cx, y + 50, a, dt);
         int swatch = 0xFF000000 | c.friendRgb();
         button(ctx, "Колір друзів: " + Config.FRIEND_COLOR_NAMES[Math.floorMod(c.friendColor, Config.FRIEND_COLOR_NAMES.length)],
@@ -607,6 +654,32 @@ public class MenuScreen extends Screen {
         button(ctx, "Прозорість фону: " + c.nickBgAlpha + "%", cx, y + 234, 226, mx, my, a,
                 () -> c.nickBgAlpha = c.nickBgAlpha >= 100 ? 20 : c.nickBgAlpha + 20);
         note(ctx, "Фон малює мод замість рідкого напису гри (експериментально).", cx, y + 256, a);
+    }
+
+    private void groupTab(DrawContext ctx, int cx, int y, int mx, int my, float a) {
+        Config c = AzureVisuals.config;
+        text(ctx, "Групи друзів", cx, y + 34, Theme.MUTED, a);
+        for (int i = 0; i < c.groupNames.length; i++) {
+            int g = i;
+            int ry = y + 72 + i * 22;
+            int rgb = 0xFF000000 | Config.FRIEND_COLORS[Math.floorMod(c.groupColors[g], Config.FRIEND_COLORS.length)];
+            button(ctx, c.groupNames[g], cx, ry, 100, mx, my, a, () -> {
+                String typed = fields.isEmpty() ? "" : fields.get(0).getText().trim();
+                if (typed.isEmpty()) {
+                    Extras.notify("Впиши нову назву в поле зверху і клікни на групу");
+                    return;
+                }
+                c.groupNames[g] = typed;
+                fields.get(0).setText("");
+            });
+            String m = Config.MARKS[Math.floorMod(c.groupMarks[g], Config.MARKS.length)];
+            button(ctx, "Мітка: " + (m.isEmpty() ? "—" : m), cx + 104, ry, 66, mx, my, a,
+                    () -> c.groupMarks[g] = (c.groupMarks[g] + 1) % Config.MARKS.length);
+            button(ctx, "Колір", cx + 174, ry, 52, mx, my, a,
+                    () -> c.groupColors[g] = (c.groupColors[g] + 1) % Config.FRIEND_COLORS.length);
+            Theme.round(ctx, cx + 216, ry + 2, 8, 14, 3, Theme.fade(rgb, a));
+        }
+        note(ctx, "Група дає друзям спільні мітку й колір. Призначити групу можна у вкладці «Список».", cx, y + 164, a);
     }
 
     private void bindTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
@@ -657,7 +730,27 @@ public class MenuScreen extends Screen {
         button(ctx, "Розмір меню: " + (c.menuScale <= 0 ? "Авто" : c.menuScale + "%"), cx, y + 144, 226,
                 mx, my, a, () -> c.menuScale = c.menuScale <= 0 ? 100 : c.menuScale >= 250 ? 0 : c.menuScale + 25);
         tgAt(ctx, "Анімації GUI", "animations", cx, y + 168, a, dt);
-        note(ctx, "Вимкни анімації, щоб меню й панелі з'являлися й зникали миттєво.", cx, y + 192, a);
+        button(ctx, "Копіювати код теми", cx, y + 190, 110, mx, my, a, () -> {
+            client.keyboard.setClipboard(c.themeCode());
+            Extras.notify("Код теми скопійовано");
+        });
+        button(ctx, "Вставити код", cx + 116, y + 190, 110, mx, my, a, () -> {
+            boolean ok = c.applyThemeCode(client.keyboard.getClipboard());
+            Extras.notify(ok ? "Тему застосовано" : "У буфері немає коду теми");
+        });
+        for (int i = 1; i <= 3; i++) {
+            String slot = String.valueOf(i);
+            int bx = cx + (i - 1) * 77;
+            button(ctx, "Зберегти " + slot, bx, y + 212, 72, mx, my, a, () -> {
+                c.themes.put(slot, c.themeCode());
+                Extras.notify("Тему " + slot + " збережено");
+            });
+            button(ctx, c.themes.containsKey(slot) ? "Тема " + slot : "Тема " + slot + " —", bx, y + 232, 72, mx, my, a, () -> {
+                String code = c.themes.get(slot);
+                Extras.notify(code != null && c.applyThemeCode(code) ? "Тему " + slot + " увімкнено" : "Слот порожній");
+            });
+        }
+        note(ctx, "Код теми можна надіслати другу — він вставить його тут.", cx, y + 254, a);
     }
 
     private void profilesTab(DrawContext ctx, int cx, int y, int mx, int my, float a) {
@@ -707,48 +800,58 @@ public class MenuScreen extends Screen {
 
     private void combatTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
         Config c = AzureVisuals.config;
-        String[][] items = {{"Партикли", "hitParticles"}, {"Шкала удару", "attackBar"}, {"Кулдаун", "cooldownBar"},
-                {"Тотем", "totemAlert"}, {"Урон цифрами", "damageNumbers"}, {"Менша рука", "handSmall"}, {"K/D", "killStats"}};
-        grid(ctx, items, cx, y + 28, a, dt);
         int count = HitParticles.NAMES.length;
-        button(ctx, "‹", cx, y + 118, 20, mx, my, a, () -> c.particleType = Math.floorMod(c.particleType - 1, count));
-        button(ctx, HitParticles.NAMES[Math.floorMod(c.particleType, count)], cx + 24, y + 118, 178, mx, my, a,
-                () -> c.particleType = (c.particleType + 1) % count);
-        button(ctx, "›", cx + 206, y + 118, 20, mx, my, a, () -> c.particleType = (c.particleType + 1) % count);
-        button(ctx, "Кількість: " + HitParticles.AMOUNTS[Math.floorMod(c.particleAmount, 3)], cx, y + 140, 110, mx, my, a,
-                () -> c.particleAmount = (c.particleAmount + 1) % 3);
-        button(ctx, "Свій партикл", cx + 116, y + 140, 110, mx, my, a, () -> client.setScreen(new ParticleEditorScreen()));
-        button(ctx, "Колір: " + HitParticles.COLOR_NAMES[Math.floorMod(c.particleColor, HitParticles.COLOR_NAMES.length)], cx,
-                y + 162, 110, mx, my, a, () -> {
-                    c.particleColor = (c.particleColor + 1) % HitParticles.COLOR_NAMES.length;
-                    HitParticles.markDirty();
-                });
-        button(ctx, "Прозорість: " + c.particleAlpha + "%", cx + 116, y + 162, 110, mx, my, a, () -> {
-            c.particleAlpha = c.particleAlpha >= 100 ? 20 : c.particleAlpha + 20;
-            HitParticles.markDirty();
-        });
-        button(ctx, "Анімація удару: " + SwingStyles.NAMES[Math.floorMod(c.swingStyle, SwingStyles.NAMES.length)], cx, y + 184, 226,
+        if (sub == 1) {
+            String[][] parts = {{"Партикли", "hitParticles"}, {"Анімація малюнка", "particleAnim"}};
+            grid(ctx, parts, cx, y + 50, a, dt);
+            button(ctx, "‹", cx, y + 74, 20, mx, my, a, () -> c.particleType = Math.floorMod(c.particleType - 1, count));
+            button(ctx, HitParticles.NAMES[Math.floorMod(c.particleType, count)], cx + 24, y + 74, 178, mx, my, a,
+                    () -> c.particleType = (c.particleType + 1) % count);
+            button(ctx, "›", cx + 206, y + 74, 20, mx, my, a, () -> c.particleType = (c.particleType + 1) % count);
+            button(ctx, "Кількість: " + HitParticles.AMOUNTS[Math.floorMod(c.particleAmount, 3)], cx, y + 96, 110, mx, my, a,
+                    () -> c.particleAmount = (c.particleAmount + 1) % 3);
+            button(ctx, "Свій партикл", cx + 116, y + 96, 110, mx, my, a, () -> client.setScreen(new ParticleEditorScreen()));
+            button(ctx, "Колір: " + HitParticles.COLOR_NAMES[Math.floorMod(c.particleColor, HitParticles.COLOR_NAMES.length)], cx,
+                    y + 118, 110, mx, my, a, () -> {
+                        c.particleColor = (c.particleColor + 1) % HitParticles.COLOR_NAMES.length;
+                        HitParticles.markDirty();
+                    });
+            button(ctx, "Прозорість: " + c.particleAlpha + "%", cx + 116, y + 118, 110, mx, my, a, () -> {
+                c.particleAlpha = c.particleAlpha >= 100 ? 20 : c.particleAlpha + 20;
+                HitParticles.markDirty();
+            });
+            int ny = y + 142;
+            if (c.particleAlpha < 100 && !HitParticles.isSprite(Math.floorMod(c.particleType, count))) {
+                ny += note(ctx, "Прозорість діє на форми (Зірка, Ромб…) і власний малюнок.", cx, ny, a);
+            }
+            note(ctx, "Анімація: малюнок або форма пульсує розміром і плавно міняє колір. Свій малюнок — кнопка «Свій партикл».",
+                    cx, ny, a);
+            return;
+        }
+        String[][] items = {{"Шкала удару", "attackBar"}, {"Кулдаун", "cooldownBar"}, {"Тотем", "totemAlert"},
+                {"Урон цифрами", "damageNumbers"}, {"Кольорові числа", "damageColor"}, {"Менша рука", "handSmall"},
+                {"K/D", "killStats"}, {"Слід удару", "hitTrail"}, {"Підсвітка цілі", "hitGlow"}};
+        grid(ctx, items, cx, y + 50, a, dt);
+        button(ctx, "Анімація удару: " + SwingStyles.NAMES[Math.floorMod(c.swingStyle, SwingStyles.NAMES.length)], cx, y + 164, 226,
                 mx, my, a, () -> c.swingStyle = (c.swingStyle + 1) % SwingStyles.NAMES.length);
-        button(ctx, "Звук удару: " + Extras.SOUNDS[Math.floorMod(c.hitSound, 4)], cx, y + 206, 226, mx, my, a, () -> {
+        button(ctx, "Звук удару: " + Extras.SOUNDS[Math.floorMod(c.hitSound, 4)], cx, y + 186, 226, mx, my, a, () -> {
             c.hitSound = (c.hitSound + 1) % 4;
             Extras.playHitSound(client);
         });
-        button(ctx, "Вбивство: " + KillSound.NAMES[Math.floorMod(c.killSound, KillSound.NAMES.length)], cx, y + 228, 150, mx, my, a, () -> {
+        button(ctx, "Вбивство: " + KillSound.NAMES[Math.floorMod(c.killSound, KillSound.NAMES.length)], cx, y + 208, 150, mx, my, a, () -> {
             c.killSound = (c.killSound + 1) % KillSound.NAMES.length;
             KillSound.play(client);
         });
-        button(ctx, "Гучн.: " + c.killVolume + "%", cx + 154, y + 228, 72, mx, my, a, () -> {
+        button(ctx, "Гучн.: " + c.killVolume + "%", cx + 154, y + 208, 72, mx, my, a, () -> {
             c.killVolume = c.killVolume >= 100 ? 20 : c.killVolume + 20;
             KillSound.play(client);
         });
-        int ny = y + 252;
+        int ny = y + 232;
         if (c.killSound == KillSound.NAMES.length - 1) {
             ny += note(ctx, "Свій звук: файл config/azurevisuals/kill.wav (тільки WAV).", cx, ny, a);
         }
         if (c.swingStyle > 0) {
             note(ctx, SwingStyles.seen ? "Анімація удару працює." : "Анімація ще не спрацювала — махни рукою в грі.", cx, ny, a);
-        } else if (ny == y + 252 && c.particleAlpha < 100 && !HitParticles.isSprite(Math.floorMod(c.particleType, count))) {
-            note(ctx, "Прозорість діє на форми (Зірка, Ромб…) і власний малюнок.", cx, ny, a);
         }
     }
 
@@ -765,15 +868,19 @@ public class MenuScreen extends Screen {
             button(ctx, label, cx + (i % 2) * 116, y + 88 + (i / 2) * 20, 110, mx, my, a, () -> c.weatherMode = id);
         }
         String[][] items = {{"Авто-спринт", "autoSprint"}, {"Інструмент", "toolWarning"}, {"Елітри", "elytraWarning"},
-                {"Інв. повний", "fullWarning"}, {"Голод", "hungerWarning"}, {"Перерва", "breakReminder"}};
+                {"Інв. повний", "fullWarning"}, {"Голод", "hungerWarning"}, {"Перерва", "breakReminder"},
+                {"Туман як небо", "fogMatch"}};
         grid(ctx, items, cx, y + 138, a, dt);
-        button(ctx, "Небо: " + Tweaks.SKY_NAMES[Math.floorMod(c.skyColor, Tweaks.SKY_NAMES.length)], cx, y + 208, 110, mx, my, a,
+        button(ctx, "Небо: " + Tweaks.SKY_NAMES[Math.floorMod(c.skyColor, Tweaks.SKY_NAMES.length)], cx, y + 226, 110, mx, my, a,
                 () -> c.skyColor = (c.skyColor + 1) % Tweaks.SKY_NAMES.length);
-        button(ctx, "Хмари: " + Tweaks.CLOUD_NAMES[Math.floorMod(c.cloudColor, Tweaks.CLOUD_NAMES.length)], cx + 116, y + 208, 110,
+        button(ctx, "Хмари: " + Tweaks.CLOUD_NAMES[Math.floorMod(c.cloudColor, Tweaks.CLOUD_NAMES.length)], cx + 116, y + 226, 110,
                 mx, my, a, () -> c.cloudColor = (c.cloudColor + 1) % Tweaks.CLOUD_NAMES.length);
-        button(ctx, "Зірки: " + Tweaks.STAR_NAMES[Math.floorMod(c.starMode, Tweaks.STAR_NAMES.length)], cx, y + 230, 226, mx, my, a,
+        button(ctx, "Зірки: " + Tweaks.STAR_NAMES[Math.floorMod(c.starMode, Tweaks.STAR_NAMES.length)], cx, y + 248, 110, mx, my, a,
                 () -> c.starMode = (c.starMode + 1) % Tweaks.STAR_NAMES.length);
-        note(ctx, "Небо, хмари й зірки змінюються лише в твоїй грі.", cx, y + 254, a);
+        String[] nv = {"Вимк", "Темрява", "Завжди"};
+        button(ctx, "Зір: " + nv[Math.floorMod(c.nightVision, 3)], cx + 116, y + 248, 110, mx, my, a,
+                () -> c.nightVision = (c.nightVision + 1) % 3);
+        note(ctx, "Лише в твоїй грі. Зір без зілля: «Темрява» вмикається, коли темно.", cx, y + 270, a);
     }
 
     private void infoTab(DrawContext ctx, int cx, int y, float a, float dt) {
@@ -803,6 +910,11 @@ public class MenuScreen extends Screen {
             Extras.notify("Адресу збережено");
         });
         note(ctx, "Свій плащ: файл config/azurevisuals/cape.png. Інші гравці бачать його, лише якщо вони є у списку capes.json.", cx, y + 148, a);
+        tgAt(ctx, "Улюбленець", "petOn", cx, y + 176, a, dt);
+        button(ctx, "Хто: " + Pets.NAMES[Math.floorMod(c.petType, Pets.NAMES.length)], cx + 116, y + 176, 110, mx, my, a,
+                () -> c.petType = (c.petType + 1) % Pets.NAMES.length);
+        tgAt(ctx, "Дроп без обертання", "realDrop", cx, y + 198, a, dt);
+        note(ctx, "Улюбленець: тільки на клієнті, видно лише тобі, працює і в одиночній грі.", cx, y + 222, a);
     }
 
     private void toolsTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
@@ -836,13 +948,18 @@ public class MenuScreen extends Screen {
         });
         button(ctx, "Акаунт: " + Accounts.current(), cx, y + 122, 226, mx, my, a, () -> client.setScreen(new AccountScreen(this)));
         button(ctx, "Моди для FPS…", cx, y + 144, 226, mx, my, a, () -> client.setScreen(new FpsModsScreen(this)));
+        int langIndex = Math.max(0, java.util.Arrays.asList(Lang.CODES).indexOf(c.language));
+        button(ctx, "Мова: " + Lang.optionName(langIndex), cx, y + 166, 226, mx, my, a, () -> {
+            c.language = Lang.CODES[(langIndex + 1) % Lang.CODES.length];
+            Extras.notify("Мову змінено");
+        });
         note(ctx, c.favoritesOn ? "Улюблені: ПКМ по перемикачу, потім клік у пошук."
-                : "Увімкни «Улюблені», щоб додавати функції правим кліком.", cx, y + 170, a);
+                : "Увімкни «Улюблені», щоб додавати функції правим кліком.", cx, y + 190, a);
         boolean sure = armed("all");
-        button(ctx, sure ? "Точно? Натисни ще раз" : "Скинути весь мод до стандарту", cx, y + 202, 226, mx, my, a,
+        button(ctx, sure ? "Точно? Натисни ще раз" : "Скинути весь мод до стандарту", cx, y + 212, 226, mx, my, a,
                 () -> armReset("all", this::resetEverything));
         note(ctx, "Списки друзів, мітки, нотатки й збережені профілі лишаються. Перед скиданням робиться копія: її можна повернути у «Профілі → Обмін».",
-                cx, y + 224, a);
+                cx, y + 234, a);
     }
 
     private float animate(String id, float goal, float dt) {
@@ -947,12 +1064,12 @@ public class MenuScreen extends Screen {
     }
 
     private void text(DrawContext ctx, String s, int x, int y, int color, float a) {
-        ctx.drawText(textRenderer, s, x, y, Theme.fade(color, Math.max(0.05f, a)), false);
+        ctx.drawText(textRenderer, Lang.t(s), x, y, Theme.fade(color, Math.max(0.05f, a)), false);
     }
 
     /** Muted text that wraps inside the 226px content column. Returns its height. */
     private int note(DrawContext ctx, String s, int x, int y, float a) {
-        List<OrderedText> lines = textRenderer.wrapLines(Text.literal(s), 226);
+        List<OrderedText> lines = textRenderer.wrapLines(Lang.lit(s), 226);
         int i = 0;
         for (OrderedText line : lines) {
             ctx.drawText(textRenderer, line, x, y + i * 10, Theme.fade(Theme.MUTED, Math.max(0.05f, a)), false);
@@ -970,14 +1087,14 @@ public class MenuScreen extends Screen {
         float glow = animate("button" + x + ":" + y + ":" + w, hover ? 1f : 0f, 1f / 60f);
         Theme.round(ctx, x, y, w, 18, 5, Theme.fade(Theme.CARD, a));
         Theme.round(ctx, x, y, w, 18, 5, Theme.fade(Theme.accent(), 0.3f * glow * a));
-        String shown = textRenderer.trimToWidth(label, w - 8);
+        String shown = textRenderer.trimToWidth(Lang.t(label), w - 8);
         text(ctx, shown, x + (w - textRenderer.getWidth(shown)) / 2, y + 5, Theme.TEXT, a);
         zones.add(new Zone(x, y, w, 18, action));
     }
 
     private void row(DrawContext ctx, String label, int x, int y, int mx, int my, float a, Runnable delete) {
         Theme.round(ctx, x, y, 226, 18, 5, Theme.fade(Theme.CARD, a));
-        text(ctx, textRenderer.trimToWidth(label, 200), x + 5, y + 5, Theme.TEXT, a);
+        text(ctx, textRenderer.trimToWidth(Lang.t(label), 200), x + 5, y + 5, Theme.TEXT, a);
         boolean hover = inside(mx, my, x + 210, y, 16, 18);
         text(ctx, "✕", x + 215, y + 5, hover ? 0xFFFF5555 : Theme.MUTED, a);
         zones.add(new Zone(x + 210, y, 16, 18, delete));
@@ -1003,7 +1120,7 @@ public class MenuScreen extends Screen {
             Theme.round(ctx, x - 1, y - 1, 112, 20, 6, Theme.fade(Theme.accent(), 0.7f * a));
         }
         Theme.round(ctx, x, y, 110, 18, 5, Theme.fade(Theme.CARD, a));
-        String shown = textRenderer.trimToWidth(name, fav ? 68 : 78);
+        String shown = textRenderer.trimToWidth(Lang.t(name), fav ? 68 : 78);
         if (fav) text(ctx, "★", x + 4, y + 5, 0xFFFFD84A, a);
         text(ctx, shown, x + (fav ? 13 : 5), y + 5, Theme.TEXT, a);
         int sx = x + 87;

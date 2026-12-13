@@ -158,7 +158,7 @@ public final class Hud {
         panel(ctx, x, b[1], b[2], b[3]);
         int y = b[1] + 3;
         for (String s : lines) {
-            ctx.drawText(font, s, x + 7, y, Theme.TEXT, true);
+            ctx.drawText(font, Lang.t(s), x + 7, y, Theme.TEXT, true);
             y += 11;
         }
     }
@@ -198,6 +198,7 @@ public final class Hud {
         if (c.effects) {
             List<String> lines = new ArrayList<>();
             for (StatusEffectInstance e : mc.player.getStatusEffects()) {
+                if (!e.shouldShowIcon()) continue;
                 int sec = e.getDuration() / 20;
                 String time = e.isInfinite() ? "∞" : String.format("%d:%02d", sec / 60, sec % 60);
                 lines.add(e.getEffectType().value().getName().getString() + " " + (e.getAmplifier() + 1) + "  " + time);
@@ -305,14 +306,22 @@ public final class Hud {
                 String hp = String.format("%.1f HP", targetHp);
                 int hpColor = c.hpColor ? Theme.hp(shownHealth) : Theme.accent();
                 String mark = c.isFriend(targetName) ? c.friendMark(targetName) : "";
+                float ts = Math.max(0.5f, Math.min(1.6f, c.hudTextScale / 100f));
                 int nameX = x + 8;
+                int friendRgb = c.isFriend(targetName) ? c.friendRgb(targetName) : c.friendRgb();
+                ctx.getMatrices().pushMatrix();
+                ctx.getMatrices().translate(nameX, y + 6);
+                ctx.getMatrices().scale(ts, ts);
+                int tx = 0;
                 if (!mark.isEmpty()) {
-                    ctx.drawText(font, mark, nameX, y + 6, Theme.fade(0xFF000000 | c.friendRgb(), al), true);
-                    nameX += font.getWidth(mark) + 4;
+                    ctx.drawText(font, mark, 0, 0, Theme.fade(0xFF000000 | friendRgb, al), true);
+                    tx += font.getWidth(mark) + 4;
                 }
-                ctx.drawText(font, font.trimToWidth(targetName, 138 - font.getWidth(hp) - (nameX - x) - 2), nameX, y + 6,
+                float room = (124 - tx * ts - font.getWidth(hp) * ts - 4) / ts;
+                ctx.drawText(font, font.trimToWidth(targetName, Math.max(8, (int) room)), tx, 0,
                         Theme.fade(Theme.TEXT, al), true);
-                ctx.drawText(font, hp, x + 132 - font.getWidth(hp), y + 6, Theme.fade(hpColor, al), true);
+                ctx.drawText(font, hp, (int) (124 / ts) - font.getWidth(hp), 0, Theme.fade(hpColor, al), true);
+                ctx.getMatrices().popMatrix();
                 ctx.fill(x + 8, y + 19, x + 132, y + 23, Theme.fade(0xFF273244, al));
                 ctx.fill(x + 8, y + 19, x + 8 + (int) (124 * shownHealth), y + 23, Theme.fade(hpColor, al));
                 if (c.inspect && targetGear) {
@@ -321,7 +330,7 @@ public final class Hud {
                         ctx.fill(gx - 1, y + 29, gx + 17, y + 47, Theme.fade(0x30FFFFFF, al));
                         ctx.drawItem(gear[i], gx, y + 30);
                         if (i < 4 && !gear[i].isEmpty() && c.friendTint && c.isFriend(targetName)) {
-                            ctx.fill(gx, y + 30, gx + 16, y + 46, Theme.fade(0xFF000000 | c.friendRgb(), 0.55f * al));
+                            ctx.fill(gx, y + 30, gx + 16, y + 46, Theme.fade(0xFF000000 | c.friendRgb(targetName), 0.55f * al));
                         }
                     }
                 }
@@ -407,7 +416,7 @@ public final class Hud {
             ctx.getMatrices().translate(p[0], p[1]);
             ctx.getMatrices().scale(k, k);
             ctx.fill(-w / 2 - 2, -1, -w / 2 + w + 2, 10, bg);
-            ctx.drawText(font, label, -w / 2, 0, color, false);
+            ctx.drawText(font, Lang.t(label), -w / 2, 0, color, false);
             ctx.getMatrices().popMatrix();
         }
     }
@@ -420,19 +429,23 @@ public final class Hud {
     static void crosshair(DrawContext ctx) {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (!mc.options.getPerspective().isFirstPerson()) return;
+        Config c = AzureVisuals.config;
         int x = ctx.getScaledWindowWidth() / 2;
         int y = ctx.getScaledWindowHeight() / 2;
-        int color = Theme.accent();
-        int style = AzureVisuals.config.crosshairStyle;
+        int color = 0xFF000000 | HitParticles.paletteRgb(c.crosshairColor);
+        int size = Math.floorMod(c.crosshairSize, 4);
+        int arm = new int[]{4, 6, 8, 11}[size];
+        int dot = new int[]{1, 1, 2, 2}[size];
+        int style = c.crosshairStyle;
         if (style == 1) {
-            ctx.fill(x - 1, y - 1, x + 2, y + 2, color);
+            ctx.fill(x - dot, y - dot, x + dot + 1, y + dot + 1, color);
             return;
         }
-        int gap = style == 2 ? 0 : 2;
-        ctx.fill(x - gap - 4, y, x - gap, y + 1, color);
-        ctx.fill(x + gap + 1, y, x + gap + 5, y + 1, color);
-        ctx.fill(x, y - gap - 4, x + 1, y - gap, color);
-        ctx.fill(x, y + gap + 1, x + 1, y + gap + 5, color);
-        if (style == 2) ctx.fill(x, y, x + 1, y + 1, color);
+        int gap = style == 2 ? 0 : 2 + size / 2;
+        ctx.fill(x - gap - arm, y, x - gap, y + 1, color);
+        ctx.fill(x + gap + 1, y, x + gap + arm + 1, y + 1, color);
+        ctx.fill(x, y - gap - arm, x + 1, y - gap, color);
+        ctx.fill(x, y + gap + 1, x + 1, y + gap + arm + 1, color);
+        if (style == 2) ctx.fill(x - dot + 1, y - dot + 1, x + dot, y + dot, color);
     }
 }

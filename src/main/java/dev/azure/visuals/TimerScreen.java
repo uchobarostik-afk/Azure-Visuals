@@ -15,13 +15,13 @@ class TimerScreen extends PanelScreen {
 
     @Override
     protected void init() {
-        name = new TextFieldWidget(textRenderer, px() + 12, py() + 34, 140, 18, Text.literal("Назва"));
+        name = new TextFieldWidget(textRenderer, px() + 12, py() + 34, 140, 18, Lang.lit("Назва"));
         name.setMaxLength(20);
-        name.setPlaceholder(Text.literal("§8Назва (піч, ферма)"));
+        name.setPlaceholder(Lang.lit("§8Назва (піч, ферма)"));
         addDrawableChild(name);
-        minutes = new TextFieldWidget(textRenderer, px() + 158, py() + 34, 50, 18, Text.literal("Хвилини"));
+        minutes = new TextFieldWidget(textRenderer, px() + 158, py() + 34, 50, 18, Lang.lit("Хвилини"));
         minutes.setMaxLength(4);
-        minutes.setPlaceholder(Text.literal("§8хв"));
+        minutes.setPlaceholder(Lang.lit("§8хв"));
         addDrawableChild(minutes);
     }
 

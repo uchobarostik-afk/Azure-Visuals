@@ -134,12 +134,13 @@ public class AzureVisuals implements ClientModInitializer {
                 });
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
+            if (Pets.isPet(entity)) return ActionResult.FAIL;
             if (world.isClient() && entity instanceof LivingEntity living && !living.isInvisible()) {
                 Hud.setTarget(living);
                 DamageNumbers.track(living);
                 Extras.hit();
                 More.attacked(living);
-                if (config.hitParticles) HitParticles.spawn(living);
+                HitParticles.hit(living);
             }
             return ActionResult.PASS;
         });

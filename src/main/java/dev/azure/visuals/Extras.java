@@ -36,9 +36,14 @@ public final class Extras {
     static final String[] NOTIFY_SOUNDS = {"Вимкнено", "Тік", "Дзвіночок", "Досвід", "Рівень"};
 
     static void notifySound(MinecraftClient mc) {
+        playNotify(mc, AzureVisuals.config.notifySound);
+    }
+
+    /** Plays one of the notice sounds by number, 0 is silent. */
+    static void playNotify(MinecraftClient mc, int index) {
         Config c = AzureVisuals.config;
-        if (mc.player == null || c.notifySound <= 0) return;
-        SoundEvent sound = switch (c.notifySound) {
+        if (mc.player == null || index <= 0) return;
+        SoundEvent sound = switch (index) {
             case 1 -> SoundEvents.ENTITY_ARROW_HIT_PLAYER;
             case 2 -> SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME;
             case 3 -> SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP;
@@ -48,10 +53,16 @@ public final class Extras {
     }
 
     static void notify(String text) {
+        notify(text, -1);
+    }
+
+    /** Shows a notice. The sound is a number from NOTIFY_SOUNDS, -1 follows the common setting. */
+    static void notify(String text, int sound) {
+        text = Lang.t(text);
         MinecraftClient mc = MinecraftClient.getInstance();
-        notifySound(mc);
+        playNotify(mc, sound < 0 ? AzureVisuals.config.notifySound : sound);
         if (!AzureVisuals.config.notifications) {
-            if (mc.player != null) mc.player.sendMessage(Text.literal(text), true);
+            if (mc.player != null) mc.player.sendMessage(Lang.lit(text), true);
             return;
         }
         NOTES.add(new Note(text, System.currentTimeMillis()));
@@ -85,6 +96,7 @@ public final class Extras {
         if (mc.player.hurtTime > 0 || System.currentTimeMillis() - lastHit > 3000) combo = 0;
         Set<String> expiring = new HashSet<>();
         for (StatusEffectInstance e : mc.player.getStatusEffects()) {
+                if (!e.shouldShowIcon()) continue;
             if (e.isInfinite() || e.getDuration() > 200) continue;
             String name = e.getEffectType().value().getName().getString();
             expiring.add(name);

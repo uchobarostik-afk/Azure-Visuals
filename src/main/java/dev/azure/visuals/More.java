@@ -204,7 +204,7 @@ public final class More {
                 int color = v > 200 ? 0xFFFF5555 : v > 100 ? 0xFFFFD84A : Theme.accent();
                 ctx.fill(b[0] + 4 + i * 2, b[1] + b[3] - 4 - h, b[0] + 6 + i * 2, b[1] + b[3] - 4, color);
             }
-            ctx.drawText(font, "Пінг " + current + " мс  FPS " + mc.getCurrentFps(), b[0] + 4, b[1] + 3, Theme.TEXT, true);
+            ctx.drawText(font, Lang.t("Пінг ") + current + Lang.t(" мс") + "  FPS " + mc.getCurrentFps(), b[0] + 4, b[1] + 3, Theme.TEXT, true);
         }
     }
 
@@ -216,7 +216,7 @@ public final class More {
         ctx.fill(b[0], b[1] + 3, b[0] + 2, b[1] + b[3] - 3, stripe);
         int ty = b[1] + 4;
         for (String s : lines) {
-            ctx.drawText(font, s, b[0] + 8, ty, Theme.TEXT, true);
+            ctx.drawText(font, Lang.t(s), b[0] + 8, ty, Theme.TEXT, true);
             ty += 11;
         }
     }

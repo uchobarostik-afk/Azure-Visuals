@@ -25,7 +25,7 @@ abstract class PanelScreen extends Screen {
     private long last = System.nanoTime();
 
     PanelScreen(String heading, Screen parent) {
-        super(Text.literal(heading));
+        super(Lang.lit(heading));
         this.heading = heading;
         this.parent = parent;
     }
@@ -76,7 +76,7 @@ abstract class PanelScreen extends Screen {
         Theme.shadow(ctx, px(), py(), PW, ph(), ease);
         Theme.round(ctx, px(), py(), PW, ph(), 8, Theme.fade(Theme.menuBg(), ease));
         ctx.fillGradient(px() + 3, py() + 3, px() + PW - 3, py() + 24, Theme.fade(Theme.accent(), 0.22f), 0);
-        ctx.drawText(textRenderer, "§l" + heading, px() + 10, py() + 9, Theme.accent(), false);
+        ctx.drawText(textRenderer, "§l" + Lang.t(heading), px() + 10, py() + 9, Theme.accent(), false);
         draw(ctx, mx, my);
         button(ctx, "✕", px() + PW - 24, py() + 4, 18, mx, my, this::close);
         super.render(ctx, mx, my, delta);
@@ -87,7 +87,7 @@ abstract class PanelScreen extends Screen {
         boolean hover = mx >= x && mx < x + w && my >= y && my < y + 18;
         Theme.round(ctx, x, y, w, 18, 5, Theme.CARD);
         if (hover) Theme.round(ctx, x, y, w, 18, 5, Theme.fade(Theme.accent(), 0.3f));
-        ctx.drawText(textRenderer, label, x + (w - textRenderer.getWidth(label)) / 2, y + 5, Theme.TEXT, false);
+        ctx.drawText(textRenderer, Lang.t(label), x + (w - textRenderer.getWidth(Lang.t(label))) / 2, y + 5, Theme.TEXT, false);
         zones.add(new Zone(x, y, w, 18, action));
     }
 
@@ -96,7 +96,7 @@ abstract class PanelScreen extends Screen {
     }
 
     void label(DrawContext ctx, String text, int x, int y, int color) {
-        ctx.drawText(textRenderer, text, x, y, color, false);
+        ctx.drawText(textRenderer, Lang.t(text), x, y, color, false);
     }
 
     @Override

@@ -13,13 +13,13 @@ public class ChatLogScreen extends Screen {
     private int scroll;
 
     public ChatLogScreen() {
-        super(Text.literal("Журнал чату"));
+        super(Lang.lit("Журнал чату"));
     }
 
     @Override
     protected void init() {
-        search = new TextFieldWidget(textRenderer, width / 2 - 150, 14, 300, 18, Text.literal("Пошук"));
-        search.setPlaceholder(Text.literal("§8Пошук по чату"));
+        search = new TextFieldWidget(textRenderer, width / 2 - 150, 14, 300, 18, Lang.lit("Пошук"));
+        search.setPlaceholder(Lang.lit("§8Пошук по чату"));
         search.setChangedListener(s -> scroll = 0);
         addDrawableChild(search);
         setInitialFocus(search);

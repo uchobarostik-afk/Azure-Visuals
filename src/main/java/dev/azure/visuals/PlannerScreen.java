@@ -24,8 +24,8 @@ class PlannerScreen extends PanelScreen {
 
     @Override
     protected void init() {
-        search = new TextFieldWidget(textRenderer, px() + 10, py() + 30, 124, 16, Text.literal("Пошук"));
-        search.setPlaceholder(Text.literal("§8Пошук предмета"));
+        search = new TextFieldWidget(textRenderer, px() + 10, py() + 30, 124, 16, Lang.lit("Пошук"));
+        search.setPlaceholder(Lang.lit("§8Пошук предмета"));
         search.setChangedListener(s -> scroll = 0);
         addDrawableChild(search);
     }

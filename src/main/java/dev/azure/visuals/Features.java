@@ -44,10 +44,11 @@ final class Features {
             if (mc.getNetworkHandler().getPlayerListEntry(friend) != null) {
                 if (ONLINE.add(key) && announce && c.friendOnline && !friend.equalsIgnoreCase(me)) {
                     String mark = c.friendMark(friend);
-                    Extras.notify((mark.isEmpty() ? "★" : mark) + " Друг онлайн: " + friend);
+                    Extras.notify((mark.isEmpty() ? "★" : mark) + " Друг онлайн: " + friend, c.friendSound(friend));
                 }
-            } else {
-                ONLINE.remove(key);
+            } else if (ONLINE.remove(key) && announce && c.friendLeave && !friend.equalsIgnoreCase(me)) {
+                String mark = c.friendMark(friend);
+                Extras.notify((mark.isEmpty() ? "★" : mark) + " Друг вийшов: " + friend, c.friendSound(friend));
             }
         }
     }
@@ -55,6 +56,8 @@ final class Features {
     static void tick(MinecraftClient mc) {
         Config c = AzureVisuals.config;
         friendOnline(mc);
+        Pets.tick(mc);
+        Tweaks.nightVisionTick(mc);
         if (!c.totemRemind || mc.player == null || mc.currentScreen != null || mc.player.isCreative()
                 || mc.player.isSpectator()) return;
         long now = System.currentTimeMillis();
@@ -85,7 +88,7 @@ final class Features {
                 ctx.fill(b[0], b[1] + 3, b[0] + 2, b[1] + b[3] - 3, 0xFFFFD84A);
                 int y = b[1] + 4;
                 for (String s : lines) {
-                    ctx.drawText(font, s, b[0] + 8, y, Theme.TEXT, true);
+                    ctx.drawText(font, Lang.t(s), b[0] + 8, y, Theme.TEXT, true);
                     y += 11;
                 }
             }
@@ -102,7 +105,7 @@ final class Features {
                 int[] b = Hud.placeBox(ctx, "durability", sw / 2 - w / 2, sh - 74, w, 22);
                 Theme.round(ctx, b[0], b[1], b[2], b[3], 4, Theme.BG);
                 ctx.drawItem(held, b[0] + 3, b[1] + 3);
-                ctx.drawText(font, text, b[0] + 24, b[1] + 3, Theme.TEXT, true);
+                ctx.drawText(font, Lang.t(text), b[0] + 24, b[1] + 3, Theme.TEXT, true);
                 ctx.fill(b[0] + 24, b[1] + 15, b[0] + b[2] - 6, b[1] + 18, 0xFF273244);
                 ctx.fill(b[0] + 24, b[1] + 15, b[0] + 24 + (int) ((b[2] - 30) * part), b[1] + 18, color);
             }

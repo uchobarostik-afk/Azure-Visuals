@@ -134,7 +134,7 @@ final class RecipeHints {
         int h = perPage * 62 + 14;
         int y = Math.max(2, sh / 2 - h / 2);
         Theme.round(ctx, x, y, 118, h, 5, Theme.BG);
-        ctx.drawText(mc.textRenderer, "Крафти ↑↓  " + (scroll + 1) + "/" + list.size(), x + 6, y + 4, Theme.MUTED, false);
+        ctx.drawText(mc.textRenderer, Lang.t("Крафти") + " ↑↓  " + (scroll + 1) + "/" + list.size(), x + 6, y + 4, Theme.MUTED, false);
         for (int i = 0; i < perPage && scroll + i < list.size(); i++) {
             Recipe r = list.get(scroll + i);
             boolean ok = i + scroll < ready.size();

@@ -21,9 +21,9 @@ class NotesScreen extends PanelScreen {
         lines.clear();
         String[] saved = AzureVisuals.config.noteLines;
         for (int i = 0; i < 6; i++) {
-            TextFieldWidget f = new TextFieldWidget(textRenderer, px() + 12, py() + 34 + i * 22, PW - 24, 18, Text.literal("Рядок"));
+            TextFieldWidget f = new TextFieldWidget(textRenderer, px() + 12, py() + 34 + i * 22, PW - 24, 18, Lang.lit("Рядок"));
             f.setMaxLength(60);
-            f.setPlaceholder(Text.literal("§8Рядок " + (i + 1)));
+            f.setPlaceholder(Lang.lit("§8Рядок " + (i + 1)));
             if (saved != null && i < saved.length && saved[i] != null) f.setText(saved[i]);
             int index = i;
             f.setChangedListener(s -> {

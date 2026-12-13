@@ -18,7 +18,7 @@ public class ParticleEditorScreen extends Screen {
     private int color = PALETTE[0];
 
     public ParticleEditorScreen() {
-        super(Text.literal("Particle editor"));
+        super(Lang.lit("Particle editor"));
     }
 
     private int size() {

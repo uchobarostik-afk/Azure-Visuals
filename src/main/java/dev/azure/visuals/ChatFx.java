@@ -17,7 +17,7 @@ final class ChatFx {
                 for (String n : c.friends) {
                     int at = indexOfName(plain, n);
                     if (at >= 0 && at <= 12) {
-                        int rgb = c.friendRgb();
+                        int rgb = c.friendRgb(n);
                         return Text.empty().append(message.copy().styled(style -> style.withColor(rgb)));
                     }
                 }
@@ -48,6 +48,6 @@ final class ChatFx {
     }
 
     private static Text mark(String icon, Formatting color, Text message) {
-        return Text.empty().append(Text.literal(icon).formatted(color)).append(message);
+        return Text.empty().append(Lang.lit(icon).formatted(color)).append(message);
     }
 }

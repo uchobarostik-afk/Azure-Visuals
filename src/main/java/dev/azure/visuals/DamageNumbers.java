@@ -52,6 +52,14 @@ final class DamageNumbers {
         NUMBERS.removeIf(n -> now - n.born() > 1000);
     }
 
+    private static int color(float amount) {
+        if (!AzureVisuals.config.damageColor) return 0xFF5555;
+        if (amount < 3f) return 0xFFFFFF;
+        if (amount < 6f) return 0xFFE14A;
+        if (amount < 10f) return 0xFB923C;
+        return 0xFF3B3B;
+    }
+
     static void render(DrawContext ctx, MinecraftClient mc) {
         long now = System.currentTimeMillis();
         for (Number n : NUMBERS) {
@@ -61,7 +69,7 @@ final class DamageNumbers {
             int alpha = (int) (255 * Math.min(1.0, (1.0 - t) * 2.5));
             if (alpha < 8) continue;
             ctx.drawCenteredTextWithShadow(mc.textRenderer, String.format("-%.1f", n.amount()), (int) p[0], (int) p[1],
-                    alpha << 24 | 0xFF5555);
+                    alpha << 24 | color(n.amount()));
         }
     }
 }

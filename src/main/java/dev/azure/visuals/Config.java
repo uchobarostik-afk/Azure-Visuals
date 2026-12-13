@@ -60,6 +60,7 @@ public class Config {
     public String[] noteLines = new String[6];
 
     // HUD editor: grid, snapping and per-element size
+    public String language = "auto";
     public boolean hudSnap = true, hpColor = true;
     public int hudGrid = 8;
     public Map<String, Float> hudScale = new HashMap<>();
@@ -69,6 +70,22 @@ public class Config {
     // nick above the head: own color and background, friends separately
     public boolean nickStyle = false;
     public int nickColor = 0, nickBg = 0, nickBgAlpha = 60, nickFriendColor = 0, nickFriendBg = 0;
+    // saved menu themes (slot -> code), Target HUD text size in percent, crosshair color and size
+    public Map<String, String> themes = new HashMap<>();
+    public int hudTextScale = 100, crosshairColor = 0, crosshairSize = 0;
+    // friends: own color and sound per friend, groups with a shared mark and color
+    public boolean friendLeave = true;
+    public Map<String, Integer> friendColors = new HashMap<>();
+    public Map<String, Integer> friendSounds = new HashMap<>();
+    public Map<String, Integer> friendGroupOf = new HashMap<>();
+    public String[] groupNames = {"Команда", "Клан", "Союзники", "Резерв"};
+    public int[] groupMarks = {1, 2, 3, 0};
+    public int[] groupColors = {1, 0, 2, 4};
+    // hits: animated custom particle, trail, target highlight, damage colored by size
+    public boolean particleAnim = false, hitTrail = false, hitGlow = false, damageColor = false;
+    // world and extras
+    public boolean fogMatch = true, realDrop = false, petOn = false;
+    public int nightVision = 0, petType = 0;
     // hit particles: color and opacity
     public int particleColor = 0, particleAlpha = 100;
     // sky, clouds and stars (client only)
@@ -218,7 +235,8 @@ public class Config {
     /** Personal data that a full reset leaves alone: lists, notes, drawings, saved profiles. */
     private static final Set<String> KEEP = Set.of("waypoints", "friends", "enemies", "staff", "binds", "nicks", "profiles",
             "layouts", "noteLines", "drawing", "drawSize", "friendMarks", "favorites", "planItem", "planCount", "capesNote",
-            "lastBuild", "layoutSlot");
+            "lastBuild", "layoutSlot", "themes", "friendColors", "friendSounds", "friendGroupOf", "groupNames", "groupMarks",
+            "groupColors");
 
     /** Every setting back to the default. Lists and saved data stay. */
     public void resetAll() {
@@ -254,7 +272,7 @@ public class Config {
             int rgb = pick(NICK_COLORS, kind == 1 ? nickFriendColor : nickColor);
             if (rgb != -1) return rgb;
         }
-        if (kind == 1) return friendGreen ? 0x55FF55 : -1;
+        if (kind == 1) return friendGreen ? (hasOwnColor(name) ? friendRgb(name) : 0x55FF55) : -1;
         return kind == 2 ? 0xFF5555 : kind == 3 ? 0xFFAA00 : -1;
     }
 
@@ -276,10 +294,76 @@ public class Config {
         return alpha << 24 | (rgb & 0xFFFFFF);
     }
 
-    public String friendMark(String name) {
+    /** Mark chosen for this friend alone, empty when there is none. */
+    public String ownMark(String name) {
         if (name == null || friendMarks == null) return "";
         String mark = friendMarks.get(name.toLowerCase());
         return mark == null ? "" : mark;
+    }
+
+    /** Mark shown next to a friend: their own, otherwise the one of their group. */
+    public String friendMark(String name) {
+        String own = ownMark(name);
+        if (!own.isEmpty() || name == null) return own;
+        int group = groupOf(name);
+        return group < 0 ? "" : MARKS[Math.floorMod(groupMarks[group], MARKS.length)];
+    }
+
+    /** Group of a friend (0 to 3), -1 when there is none. */
+    public int groupOf(String name) {
+        if (name == null || friendGroupOf == null) return -1;
+        Integer group = friendGroupOf.get(name.toLowerCase());
+        return group == null ? -1 : Math.floorMod(group, groupNames.length);
+    }
+
+    /** True when the friend has an own color or a group, so the common color does not apply. */
+    public boolean hasOwnColor(String name) {
+        return name != null && (friendColors.containsKey(name.toLowerCase()) || groupOf(name) >= 0);
+    }
+
+    /** Color of one friend: own, else the group's, else the common friend color. */
+    public int friendRgb(String name) {
+        if (name != null) {
+            Integer own = friendColors.get(name.toLowerCase());
+            if (own != null) return FRIEND_COLORS[Math.floorMod(own, FRIEND_COLORS.length)];
+            int group = groupOf(name);
+            if (group >= 0) return FRIEND_COLORS[Math.floorMod(groupColors[group], FRIEND_COLORS.length)];
+        }
+        return friendRgb();
+    }
+
+    /** Sound for one friend's notices: -1 follows the common setting, 0 is silent, 1 to 4 are the sounds. */
+    public int friendSound(String name) {
+        Integer v = name == null ? null : friendSounds.get(name.toLowerCase());
+        if (v == null || v == 0) return -1;
+        return v >= 5 ? 0 : v;
+    }
+
+    /** Menu theme as a short code that can be copied and shared. */
+    public String themeCode() {
+        return "AZT1;" + accent + ";" + red + ";" + green + ";" + blue + ";" + menuTheme + ";" + menuAnim;
+    }
+
+    /** Applies a theme code. Returns false when the text is not a valid code. */
+    public boolean applyThemeCode(String code) {
+        if (code == null) return false;
+        String[] p = code.trim().split(";");
+        if (p.length != 7 || !p[0].equals("AZT1")) return false;
+        try {
+            int a = Integer.parseInt(p[1].trim());
+            int r = Integer.parseInt(p[2].trim()), g = Integer.parseInt(p[3].trim()), b = Integer.parseInt(p[4].trim());
+            int m = Integer.parseInt(p[5].trim()), an = Integer.parseInt(p[6].trim());
+            accent = Math.floorMod(a, Theme.NAMES.length);
+            red = Math.max(0, Math.min(255, r));
+            green = Math.max(0, Math.min(255, g));
+            blue = Math.max(0, Math.min(255, b));
+            menuTheme = Math.floorMod(m, Theme.MENU_NAMES.length);
+            menuAnim = Math.floorMod(an, 4);
+            save();
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     public void setFriendMark(String name, String mark) {

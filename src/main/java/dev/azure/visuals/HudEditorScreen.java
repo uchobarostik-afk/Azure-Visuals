@@ -23,7 +23,7 @@ public class HudEditorScreen extends Screen {
     private int guideX = -1, guideY = -1;
 
     public HudEditorScreen() {
-        super(Text.literal("HUD editor"));
+        super(Lang.lit("HUD editor"));
     }
 
     @Override
@@ -69,7 +69,7 @@ public class HudEditorScreen extends Screen {
             ctx.fill(hx, hy, hx + HANDLE, hy + HANDLE, 0xFFFFFFFF);
             ctx.fill(hx + 1, hy + 1, hx + HANDLE - 1, hy + HANDLE - 1, accent);
             String info = selected + "  ×" + String.format("%.2f", c.scaleOf(selected));
-            ctx.drawText(textRenderer, info, sel[0], Math.max(2, sel[1] - 11), Theme.TEXT, true);
+            ctx.drawText(textRenderer, Lang.t(info), sel[0], Math.max(2, sel[1] - 11), Theme.TEXT, true);
         }
         if (guideX >= 0) ctx.fill(guideX, 0, guideX + 1, height, accent);
         if (guideY >= 0) ctx.fill(0, guideY, width, guideY + 1, accent);
@@ -80,7 +80,7 @@ public class HudEditorScreen extends Screen {
             boolean hover = mouseX >= x && mouseX < x + BUTTON_W && mouseY >= 6 && mouseY < 24;
             Theme.round(ctx, x, 6, BUTTON_W, 18, 5, Theme.CARD);
             if (hover) Theme.round(ctx, x, 6, BUTTON_W, 18, 5, Theme.fade(accent, 0.3f));
-            ctx.drawText(textRenderer, labels[i], x + (BUTTON_W - textRenderer.getWidth(labels[i])) / 2, 11, Theme.TEXT, false);
+            ctx.drawText(textRenderer, Lang.t(labels[i]), x + (BUTTON_W - textRenderer.getWidth(Lang.t(labels[i]))) / 2, 11, Theme.TEXT, false);
         }
         ctx.drawCenteredTextWithShadow(textRenderer, "Тягни елемент мишкою. Куточок або колесо — розмір.", width / 2, 30, Theme.TEXT);
         ctx.drawCenteredTextWithShadow(textRenderer, "ПКМ по елементу — скинути його, по порожньому — скинути все. Esc — зберегти.",

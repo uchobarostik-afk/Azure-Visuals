@@ -12,7 +12,9 @@
     "AbstractClientPlayerEntityMixin",
     "HeldItemRendererMixin",
     "HandledScreenMixin",
-    "ClientWorldMixin"
+    "ClientWorldMixin",
+    "FogMixin",
+    "ItemDropMixin"
   ],
   "injectors": {
     "defaultRequire": 0

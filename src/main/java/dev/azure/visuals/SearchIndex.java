@@ -98,21 +98,46 @@ final class SearchIndex {
             {"Кольорове HP", "hpColor", "0"},
             {"Прилипання HUD", "hudSnap", "0"},
             {"Друг онлайн", "friendOnline", "0"},
-            {"Стиль ніків", "nickStyle", "0"}
+            {"Стиль ніків", "nickStyle", "0"},
+            {"Кольорові числа", "damageColor", "0"},
+            {"Слід удару", "hitTrail", "0"},
+            {"Підсвітка цілі", "hitGlow", "0"},
+            {"Анімація малюнка", "particleAnim", "0"},
+            {"Друг вийшов", "friendLeave", "0"},
+            {"Туман як небо", "fogMatch", "0"},
+            {"Дроп без обертання", "realDrop", "0"},
+            {"Улюбленець", "petOn", "0"}
     };
 
     /** Label of a switch by its config field, or null when it is not in the list. */
     static String label(String field) {
+        return Lang.t(rawLabel(field));
+    }
+
+    private static String rawLabel(String field) {
         for (String[] item : ITEMS) if (item[1].equals(field)) return item[0];
         return null;
     }
 
     /** Short hint shown when the pointer rests on a switch, or null when there is none. */
     static String tip(String field) {
+        String raw = rawTip(field);
+        return raw == null ? null : Lang.t(raw);
+    }
+
+    private static String rawTip(String field) {
         return TIPS.get(field);
     }
 
     private static final Map<String, String> TIPS = Map.ofEntries(
+            Map.entry("damageColor", "Числа шкоди змінюють колір залежно від сили удару."),
+            Map.entry("hitTrail", "Після удару від тебе до цілі пролітає світловий слід."),
+            Map.entry("hitGlow", "Ціль на мить підсвічується рамкою після влучання."),
+            Map.entry("particleAnim", "Свій малюнок партикла пульсує розміром і міняє колір."),
+            Map.entry("friendLeave", "Сповіщення, коли друг вийшов із сервера."),
+            Map.entry("fogMatch", "Туман на горизонті бере колір твого неба."),
+            Map.entry("realDrop", "Предмети на землі не крутяться, а лежать спокійно."),
+            Map.entry("petOn", "Лише на клієнті: за тобою ходить улюбленець або сидить на плечі."),
             Map.entry("watermark", "Напис «Azure Visuals» і твій нік у кутку екрана."),
             Map.entry("fps", "Показує FPS і пінг до сервера."),
             Map.entry("coords", "Твої координати X Y Z на екрані."),

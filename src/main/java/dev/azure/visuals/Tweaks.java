@@ -4,6 +4,9 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.world.LightType;
 
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -51,6 +54,33 @@ public final class Tweaks {
     private static float slot = -1;
     private static long slotTime = System.nanoTime();
     private static final Map<Screen, Long> OPENED = new WeakHashMap<>();
+
+    private static int nvTicks;
+
+    /** Night vision without a potion: a hidden effect that only exists on this client. */
+    static void nightVisionTick(MinecraftClient mc) {
+        if (mc.world == null || mc.player == null) return;
+        int mode = Math.floorMod(AzureVisuals.config.nightVision, 3);
+        StatusEffectInstance current = mc.player.getStatusEffect(StatusEffects.NIGHT_VISION);
+        if (current != null && current.shouldShowIcon()) return; // a real potion or beacon
+        boolean want = mode == 2;
+        if (mode == 1) {
+            net.minecraft.util.math.BlockPos pos = mc.player.getBlockPos();
+            int block = mc.world.getLightLevel(LightType.BLOCK, pos);
+            int sky = mc.world.getLightLevel(LightType.SKY, pos);
+            long day = Math.floorMod(mc.world.getTimeOfDay(), 24000L);
+            boolean night = day > 13000 && day < 23000;
+            want = block < 8 && (sky < 8 || night);
+        }
+        if (want) {
+            if (current == null || current.getDuration() < 400 || ++nvTicks >= 20) {
+                nvTicks = 0;
+                mc.player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 1200, 0, false, false, false));
+            }
+        } else if (current != null) {
+            mc.player.removeStatusEffect(StatusEffects.NIGHT_VISION);
+        }
+    }
 
     static void tick(MinecraftClient mc) {
         Config c = AzureVisuals.config;
