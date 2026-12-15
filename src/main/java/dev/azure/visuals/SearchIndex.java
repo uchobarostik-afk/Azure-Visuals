@@ -106,7 +106,8 @@ final class SearchIndex {
             {"Друг вийшов", "friendLeave", "0"},
             {"Туман як небо", "fogMatch", "0"},
             {"Дроп без обертання", "realDrop", "0"},
-            {"Улюбленець", "petOn", "0"}
+            {"Улюбленець", "petOn", "0"},
+            {"Танець улюбленця", "petDance", "0"}
     };
 
     /** Label of a switch by its config field, or null when it is not in the list. */
@@ -137,6 +138,7 @@ final class SearchIndex {
             Map.entry("friendLeave", "Сповіщення, коли друг вийшов із сервера."),
             Map.entry("fogMatch", "Туман на горизонті бере колір твого неба."),
             Map.entry("realDrop", "Предмети на землі не крутяться, а лежать спокійно."),
+            Map.entry("petDance", "Улюбленець танцює: стрибає й крутиться, а папуга злітає з плеча."),
             Map.entry("petOn", "Лише на клієнті: за тобою ходить улюбленець або сидить на плечі."),
             Map.entry("watermark", "Напис «Azure Visuals» і твій нік у кутку екрана."),
             Map.entry("fps", "Показує FPS і пінг до сервера."),

@@ -84,7 +84,7 @@ public class Config {
     // hits: animated custom particle, trail, target highlight, damage colored by size
     public boolean particleAnim = false, hitTrail = false, hitGlow = false, damageColor = false;
     // world and extras
-    public boolean fogMatch = true, realDrop = false, petOn = false;
+    public boolean fogMatch = true, realDrop = false, petOn = false, petDance = false;
     public int nightVision = 0, petType = 0;
     // hit particles: color and opacity
     public int particleColor = 0, particleAlpha = 100;

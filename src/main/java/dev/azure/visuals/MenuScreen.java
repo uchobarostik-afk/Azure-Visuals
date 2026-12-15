@@ -84,7 +84,7 @@ public class MenuScreen extends Screen {
             {"infoBiome", "infoLight", "infoChunk", "infoDay", "infoNether", "infoSaturation", "infoSlots", "infoHeld",
                     "infoBlock", "infoSession", "infoDistance", "infoDeaths", "infoMemory", "infoDirection", "infoDurability",
                     "infoEntities", "infoTargetDist"},
-            {"showCapes", "capeAnim", "capesUrl", "petOn", "petType", "realDrop"},
+            {"showCapes", "capeAnim", "capesUrl", "petOn", "petType", "realDrop", "petDance"},
             {"recipeHints", "planPin", "userTimers", "pickupLog", "totemRemind", "hotbarWarn", "mentionAlert", "chatHighlight",
                     "timers"},
             {"updateCheck", "fpsPrompt", "favoritesOn", "notifySound", "notifyVolume"}};
@@ -914,6 +914,7 @@ public class MenuScreen extends Screen {
         button(ctx, "Хто: " + Pets.NAMES[Math.floorMod(c.petType, Pets.NAMES.length)], cx + 116, y + 176, 110, mx, my, a,
                 () -> c.petType = (c.petType + 1) % Pets.NAMES.length);
         tgAt(ctx, "Дроп без обертання", "realDrop", cx, y + 198, a, dt);
+        tgAt(ctx, "Танець улюбленця", "petDance", cx + 116, y + 198, a, dt);
         note(ctx, "Улюбленець: тільки на клієнті, видно лише тобі, працює і в одиночній грі.", cx, y + 222, a);
     }
 
@@ -951,7 +952,7 @@ public class MenuScreen extends Screen {
         int langIndex = Math.max(0, java.util.Arrays.asList(Lang.CODES).indexOf(c.language));
         button(ctx, "Мова: " + Lang.optionName(langIndex), cx, y + 166, 226, mx, my, a, () -> {
             c.language = Lang.CODES[(langIndex + 1) % Lang.CODES.length];
-            Extras.notify("Мову змінено");
+            Extras.notify("Мова: " + Lang.status());
         });
         note(ctx, c.favoritesOn ? "Улюблені: ПКМ по перемикачу, потім клік у пошук."
                 : "Увімкни «Улюблені», щоб додавати функції правим кліком.", cx, y + 190, a);

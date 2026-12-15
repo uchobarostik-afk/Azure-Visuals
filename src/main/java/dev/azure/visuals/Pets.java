@@ -9,6 +9,7 @@ import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.passive.CatEntity;
 import net.minecraft.entity.passive.FoxEntity;
 import net.minecraft.entity.passive.ParrotEntity;
+import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.passive.WolfEntity;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
@@ -25,6 +26,7 @@ final class Pets {
     private static int petType = -1;
     private static ClientWorld lastWorld;
     private static double vy;
+    private static int ticks;
 
     static boolean isPet(Entity entity) {
         return pet != null && entity == pet;
@@ -66,6 +68,7 @@ final class Pets {
         boolean want = c.petOn && !mc.player.isSpectator();
         if (pet != null && (!want || petType != wanted || pet.isRemoved())) remove();
         if (!want) return;
+        ticks++;
         try {
             if (pet == null) {
                 spawn(mc, wanted);
@@ -99,7 +102,30 @@ final class Pets {
         vy = 0;
     }
 
+    /** The parrot leaves the shoulder and flutters in front of the player. */
+    private static void parrotDance(MinecraftClient mc) {
+        ((ParrotEntity) pet).setInSittingPose(false);
+        double yaw = Math.toRadians(mc.player.getYaw());
+        double fx = -Math.sin(yaw), fz = Math.cos(yaw);
+        double sway = Math.sin(ticks * 0.2) * 0.7;
+        double x = mc.player.getX() + fx * 1.9 - fz * sway;
+        double z = mc.player.getZ() + fz * 1.9 + fx * sway;
+        double y = mc.player.getY() + 1.5 + Math.sin(ticks * 0.45) * 0.3;
+        pet.setPosition(x, y, z);
+        pet.setVelocity(Vec3d.ZERO);
+        pet.setOnGround(false);
+        float spin = (ticks * 22) % 360;
+        pet.setYaw(spin);
+        pet.setBodyYaw(spin);
+        pet.setHeadYaw(spin);
+    }
+
     private static void shoulder(MinecraftClient mc) {
+        if (AzureVisuals.config.petDance) {
+            parrotDance(mc);
+            return;
+        }
+        ((ParrotEntity) pet).setInSittingPose(true);
         double yaw = Math.toRadians(mc.player.getBodyYaw());
         double height = mc.player.isSneaking() ? 1.2 : 1.4;
         pet.setPosition(mc.player.getX() - Math.cos(yaw) * 0.38, mc.player.getY() + height,
@@ -121,6 +147,7 @@ final class Pets {
         }
         double mx = 0, mz = 0;
         boolean moving = dist > 3.2;
+        boolean dancing = AzureVisuals.config.petDance && !moving;
         if (moving) {
             double speed = dist > 7 ? 0.32 : 0.2;
             mx = dx / dist * speed;
@@ -133,7 +160,16 @@ final class Pets {
         } else {
             vy = (vy - 0.08) * 0.98;
         }
+        if (dancing && pet.isOnGround() && ticks % 14 == 0) vy = 0.32;
+        if (pet instanceof TameableEntity t) t.setInSittingPose(dancing && (ticks / 7) % 2 == 0);
         pet.move(MovementType.SELF, new Vec3d(mx, vy, mz));
+        if (dancing) {
+            float spin = (ticks * 18) % 360;
+            pet.setYaw(spin);
+            pet.setBodyYaw(spin);
+            pet.setHeadYaw(spin);
+            return;
+        }
         double ax = mc.player.getX() - pet.getX(), az = mc.player.getZ() - pet.getZ();
         float target = (float) (Math.toDegrees(Math.atan2(az, ax)) - 90.0);
         float yaw = pet.getYaw() + MathHelper.wrapDegrees(target - pet.getYaw()) * 0.3f;

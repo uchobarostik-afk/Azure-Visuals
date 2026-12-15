@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
 
 /**
  * Translates the mod's interface. The mod's own texts are written in Ukrainian; for any other language the text is
- * looked up in assets/azurevisuals/lang/&lt;code&gt;.json (key: the Ukrainian text), then in English, and if
+ * looked up in assets/azurevisuals/ui_lang/&lt;code&gt;.json (key: the Ukrainian text), then in English, and if
  * nothing is found the original is shown. The language follows the game language unless the player picks one.
  */
 final class Lang {
@@ -96,7 +96,7 @@ final class Lang {
     }
 
     private static Map<String, String> load(String code) {
-        try (InputStream in = Lang.class.getResourceAsStream("/assets/azurevisuals/lang/" + code + ".json")) {
+        try (InputStream in = Lang.class.getResourceAsStream("/assets/azurevisuals/ui_lang/" + code + ".json")) {
             if (in == null) return Map.of();
             Map<String, String> map = new Gson().fromJson(new InputStreamReader(in, StandardCharsets.UTF_8),
                     new TypeToken<Map<String, String>>() {
@@ -143,6 +143,13 @@ final class Lang {
         if (CACHE.size() > 4000) CACHE.clear();
         CACHE.put(s, out);
         return out;
+    }
+
+    /** Short diagnostic line: the active language and how many texts were loaded for it. */
+    static String status() {
+        sync();
+        if (active.equals("uk")) return "uk (original)";
+        return active + ": " + dict.size() + (dict.isEmpty() ? " - file not found" : " texts");
     }
 
     /** Text.literal with translation. */
