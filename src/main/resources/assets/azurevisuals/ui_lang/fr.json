@@ -791,5 +791,17 @@
  "Наведи приціл на гравця": "Vise un joueur",
  "видалений з друзів": "retiré des amis",
  "доданий у друзі": "ajouté aux amis",
- "Танець улюбленця": "Danse du compagnon"
+ "Танець улюбленця": "Danse du compagnon",
+ "Скіни улюбленця": "Skins du compagnon",
+ "Скіни улюбленця (вовк)": "Skins du compagnon (loup)",
+ "Відкрити папку": "Ouvrir le dossier",
+ "Оновити список": "Actualiser la liste",
+ "Імпорт: поклади PNG 64x32 у папку": "Import : mets un PNG 64x32 dans le dossier",
+ "Звичайний": "Normal",
+ "Такса": "Teckel",
+ "Мопс": "Carlin",
+ "Корги": "Corgi",
+ "Хаскі": "Husky",
+ "Далматин": "Dalmatien",
+ "Лабрадор": "Labrador"
 }

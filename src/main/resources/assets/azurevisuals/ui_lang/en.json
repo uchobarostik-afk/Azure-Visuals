@@ -791,5 +791,17 @@
  "Наведи приціл на гравця": "Aim at a player",
  "видалений з друзів": "removed from friends",
  "доданий у друзі": "added to friends",
- "Танець улюбленця": "Pet dance"
+ "Танець улюбленця": "Pet dance",
+ "Скіни улюбленця": "Pet skins",
+ "Скіни улюбленця (вовк)": "Pet skins (wolf)",
+ "Відкрити папку": "Open folder",
+ "Оновити список": "Refresh list",
+ "Імпорт: поклади PNG 64x32 у папку": "Import: put a 64x32 PNG into the folder",
+ "Звичайний": "Normal",
+ "Такса": "Dachshund",
+ "Мопс": "Pug",
+ "Корги": "Corgi",
+ "Хаскі": "Husky",
+ "Далматин": "Dalmatian",
+ "Лабрадор": "Labrador"
 }

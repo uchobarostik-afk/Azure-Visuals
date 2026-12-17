@@ -791,5 +791,17 @@
  "Наведи приціл на гравця": "Ziele auf einen Spieler",
  "видалений з друзів": "aus Freunden entfernt",
  "доданий у друзі": "zu Freunden hinzugefügt",
- "Танець улюбленця": "Haustier-Tanz"
+ "Танець улюбленця": "Haustier-Tanz",
+ "Скіни улюбленця": "Haustier-Skins",
+ "Скіни улюбленця (вовк)": "Haustier-Skins (Wolf)",
+ "Відкрити папку": "Ordner öffnen",
+ "Оновити список": "Liste aktualisieren",
+ "Імпорт: поклади PNG 64x32 у папку": "Import: PNG 64x32 in den Ordner legen",
+ "Звичайний": "Normal",
+ "Такса": "Dackel",
+ "Мопс": "Mops",
+ "Корги": "Corgi",
+ "Хаскі": "Husky",
+ "Далматин": "Dalmatiner",
+ "Лабрадор": "Labrador"
 }

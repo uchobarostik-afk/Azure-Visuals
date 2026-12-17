@@ -14,7 +14,8 @@
     "HandledScreenMixin",
     "ClientWorldMixin",
     "FogMixin",
-    "ItemDropMixin"
+    "ItemDropMixin",
+    "WolfSkinMixin"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -61,6 +61,7 @@ public class Config {
 
     // HUD editor: grid, snapping and per-element size
     public String language = "auto";
+    public String petSkin = "";
     public boolean hudSnap = true, hpColor = true;
     public int hudGrid = 8;
     public Map<String, Float> hudScale = new HashMap<>();
