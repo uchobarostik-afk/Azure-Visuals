@@ -17,5 +17,6 @@ public class WolfSkinMixin {
     private void azurevisuals$skin(WolfEntity wolf, WolfEntityRenderState state, float tickProgress, CallbackInfo ci) {
         net.minecraft.util.Identifier skin = PetSkinHook.skinFor(wolf);
         if (skin != null) state.texture = skin;
+        PetSkinHook.mark(wolf, state);
     }
 }

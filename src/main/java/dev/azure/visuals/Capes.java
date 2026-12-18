@@ -196,7 +196,7 @@ public final class Capes {
     }
 
     /** Reads the own cape file and downloads the list of other capes. Never blocks the game. */
-    public static final String DEFAULT_URL = "https://raw.githubusercontent.com/uchobarostik-afk/Rostik/main/capes.json";
+    public static final String DEFAULT_URL = "https://raw.githubusercontent.com/uchobarostik-afk/Azure-Visuals/main/capes.json";
 
     public static void refresh() {
         Thread thread = new Thread(() -> {

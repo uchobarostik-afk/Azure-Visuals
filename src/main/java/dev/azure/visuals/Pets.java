@@ -19,7 +19,7 @@ import net.minecraft.util.math.Vec3d;
  * It follows the player on the ground or, for the parrot, sits on the right shoulder.
  */
 final class Pets {
-    static final String[] NAMES = {"Вовк", "Кіт", "Лис", "Папуга на плечі"};
+    static final String[] NAMES = {"Вовк", "Кіт", "Лис", "Папуга на плечі", "Власна модель"};
     private static final int ID = 0x7ffffff0;
 
     private static MobEntity pet;
@@ -30,6 +30,11 @@ final class Pets {
 
     static boolean isPet(Entity entity) {
         return pet != null && entity == pet;
+    }
+
+    /** True when the pet is drawn from an own model (the helper entity is an invisible wolf). */
+    static boolean isCustomPet(Entity entity) {
+        return pet != null && entity == pet && petType == 4;
     }
 
     private static void remove() {
@@ -74,7 +79,8 @@ final class Pets {
                 spawn(mc, wanted);
                 if (pet == null) return;
             }
-            if (wanted == 3) shoulder(mc);
+            if (wanted == 3) shoulder(mc, 1.4);
+            else if (wanted == 4) custom(mc);
             else follow(mc);
         } catch (Throwable t) {
             fail(mc);
@@ -86,7 +92,7 @@ final class Pets {
             case 1 -> new CatEntity(EntityType.CAT, mc.world);
             case 2 -> new FoxEntity(EntityType.FOX, mc.world);
             case 3 -> new ParrotEntity(EntityType.PARROT, mc.world);
-            default -> new WolfEntity(EntityType.WOLF, mc.world);
+            default -> new WolfEntity(EntityType.WOLF, mc.world); // also the helper of own models (type 4)
         };
         e.setId(ID);
         e.setSilent(true);
@@ -96,6 +102,7 @@ final class Pets {
             ((ParrotEntity) e).setInSittingPose(true);
             e.setNoGravity(true);
         }
+        if (type == 4) e.setNoGravity(Math.floorMod(AzureVisuals.config.petMode, 4) != 0);
         mc.world.addEntity(e);
         pet = e;
         petType = type;
@@ -120,20 +127,71 @@ final class Pets {
         pet.setHeadYaw(spin);
     }
 
-    private static void shoulder(MinecraftClient mc) {
-        if (AzureVisuals.config.petDance) {
+    private static void shoulder(MinecraftClient mc, double baseHeight) {
+        boolean parrot = pet instanceof ParrotEntity;
+        if (parrot && AzureVisuals.config.petDance) {
             parrotDance(mc);
             return;
         }
-        ((ParrotEntity) pet).setInSittingPose(true);
+        if (parrot) ((ParrotEntity) pet).setInSittingPose(true);
         double yaw = Math.toRadians(mc.player.getBodyYaw());
-        double height = mc.player.isSneaking() ? 1.2 : 1.4;
+        double height = mc.player.isSneaking() ? baseHeight - 0.2 : baseHeight;
         pet.setPosition(mc.player.getX() - Math.cos(yaw) * 0.38, mc.player.getY() + height,
                 mc.player.getZ() - Math.sin(yaw) * 0.38);
         pet.setVelocity(Vec3d.ZERO);
         pet.setYaw(mc.player.getBodyYaw());
         pet.setBodyYaw(mc.player.getBodyYaw());
         pet.setHeadYaw(mc.player.getBodyYaw());
+    }
+
+    /** Own model: walks, flies around the player, or sits on the shoulder or the head. */
+    private static void custom(MinecraftClient mc) {
+        int mode = Math.floorMod(AzureVisuals.config.petMode, 4);
+        pet.setNoGravity(mode != 0);
+        if (pet instanceof TameableEntity t) t.setInSittingPose(false);
+        if (mode == 2) {
+            shoulder(mc, 1.4);
+        } else if (mode == 3) {
+            double yaw = Math.toRadians(mc.player.getBodyYaw());
+            pet.setPosition(mc.player.getX(), mc.player.getY() + (mc.player.isSneaking() ? 1.65 : 1.85), mc.player.getZ());
+            pet.setVelocity(Vec3d.ZERO);
+            pet.setYaw(mc.player.getBodyYaw());
+            pet.setBodyYaw(mc.player.getBodyYaw());
+            pet.setHeadYaw(mc.player.getBodyYaw());
+        } else if (mode == 1) {
+            fly(mc);
+        } else {
+            follow(mc);
+        }
+    }
+
+    /** Flies in a lazy circle beside the player; when dancing it loops in front of the player. */
+    private static void fly(MinecraftClient mc) {
+        double a = ticks * (AzureVisuals.config.petDance ? 0.12 : 0.03);
+        double r = AzureVisuals.config.petDance ? 1.6 : 1.3;
+        double yaw = Math.toRadians(mc.player.getYaw());
+        double cx = mc.player.getX() + (AzureVisuals.config.petDance ? -Math.sin(yaw) * 1.9 : 0);
+        double cz = mc.player.getZ() + (AzureVisuals.config.petDance ? Math.cos(yaw) * 1.9 : 0);
+        double tx = cx + Math.cos(a) * r, tz = cz + Math.sin(a) * r;
+        double ty = mc.player.getY() + 1.7 + Math.sin(ticks * 0.1) * 0.25;
+        double nx = pet.getX() + (tx - pet.getX()) * 0.18;
+        double ny = pet.getY() + (ty - pet.getY()) * 0.18;
+        double nz = pet.getZ() + (tz - pet.getZ()) * 0.18;
+        double mx = nx - pet.getX(), mz = nz - pet.getZ();
+        pet.setPosition(nx, ny, nz);
+        pet.setVelocity(Vec3d.ZERO);
+        pet.setOnGround(false);
+        float yawOut;
+        if (AzureVisuals.config.petDance) {
+            yawOut = (ticks * 14) % 360;
+        } else if (mx * mx + mz * mz > 1.0e-5) {
+            yawOut = (float) (Math.toDegrees(Math.atan2(mz, mx)) - 90.0);
+        } else {
+            yawOut = pet.getYaw();
+        }
+        pet.setYaw(yawOut);
+        pet.setBodyYaw(yawOut);
+        pet.setHeadYaw(yawOut);
     }
 
     private static void follow(MinecraftClient mc) {

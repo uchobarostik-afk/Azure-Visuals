@@ -15,7 +15,8 @@
     "ClientWorldMixin",
     "FogMixin",
     "ItemDropMixin",
-    "WolfSkinMixin"
+    "WolfSkinMixin",
+    "CustomPetRenderMixin"
   ],
   "injectors": {
     "defaultRequire": 0
