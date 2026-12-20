@@ -169,6 +169,7 @@ public final class Hud {
         scaleOpen = false;
         if (mc.player == null || mc.world == null || mc.options.hudHidden || hidden) return;
         Config c = AzureVisuals.config;
+        Weather.render(ctx);
         TextRenderer font = mc.textRenderer;
         boolean editing = mc.currentScreen instanceof HudEditorScreen;
         int sw = ctx.getScaledWindowWidth();

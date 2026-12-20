@@ -57,6 +57,7 @@ final class Features {
         Config c = AzureVisuals.config;
         friendOnline(mc);
         Pets.tick(mc);
+        Weather.tick(mc);
         Tweaks.nightVisionTick(mc);
         if (!c.totemRemind || mc.player == null || mc.currentScreen != null || mc.player.isCreative()
                 || mc.player.isSpectator()) return;

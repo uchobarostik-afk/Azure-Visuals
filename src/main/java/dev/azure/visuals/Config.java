@@ -63,6 +63,12 @@ public class Config {
     public String language = "auto";
     public String petSkin = "";
     public String petModel = "builtin:0";
+    // ground and weather effects (all off by default)
+    public boolean itemsFlat = false, rainSplash = false, snowFx = false, footprints = false, screenDrops = false;
+    public int rainPower = 1, snowPower = 1, printPower = 1, dropPower = 1;
+    // menu look
+    public int menuAlpha = 100, menuStyle = 0;
+    public boolean menuIcons = true;
     public int petMode = 0, petScale = 100;
     public boolean hudSnap = true, hpColor = true;
     public int hudGrid = 8;

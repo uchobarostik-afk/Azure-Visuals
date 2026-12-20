@@ -16,7 +16,8 @@
     "FogMixin",
     "ItemDropMixin",
     "WolfSkinMixin",
-    "CustomPetRenderMixin"
+    "CustomPetRenderMixin",
+    "ItemFlatMixin"
   ],
   "injectors": {
     "defaultRequire": 0
