@@ -849,5 +849,15 @@
  "Краплі дощу розбиваються об землю навколо тебе. Ширше, коли Економ FPS вимкнено.": "Yağmur damlaları etrafındaki zeminde dağılır. FPS tasarrufu kapalıyken daha geniş.",
  "Легкі сніжинки повільно падають навколо тебе під відкритим небом.": "Hafif kar taneleri açık havada etrafına yavaşça düşer.",
  "Коли ти йдеш, на землі лишаються сліди, які швидко зникають.": "Yürürken zeminde hızla kaybolan ayak izleri kalır.",
- "Краплі дощу на екрані, коли дивишся вгору під дощем.": "Yağmurda yukarı bakınca ekranda yağmur damlaları."
+ "Краплі дощу на екрані, коли дивишся вгору під дощем.": "Yağmurda yukarı bakınca ekranda yağmur damlaları.",
+ "Рецепти": "Tarifler",
+ "Пошук…": "Ara…",
+ "Рецептів немає": "Tarif yok",
+ "Сервер не надіслав рецептів": "Sunucu tarif göndermedi",
+ "Сервер їх не надіслав": "Sunucu bunları göndermedi",
+ "Використання": "Kullanım",
+ "Рецепт": "Tarif",
+ "Без форми": "Şekilsiz",
+ "Клік по предмету — його рецепт": "Tarif için bir eşyaya tıkla",
+ "Список рецептів справа в будь-якому вікні. Клавіша U на предметі показує його рецепт, Shift+U — де його використовують.": "Her pencerede sağda tarif listesi. Eşyanın üstünde U tarifi, Shift+U nerede kullanıldığını gösterir."
 }

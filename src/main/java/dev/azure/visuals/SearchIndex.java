@@ -227,7 +227,7 @@ final class SearchIndex {
             Map.entry("infoDurability", "Міцність предмета в руці числом."),
             Map.entry("infoEntities", "Скільки істот поруч із тобою."),
             Map.entry("infoTargetDist", "Відстань до цілі, на яку дивишся."),
-            Map.entry("recipeHints", "Підказки крафтів у вікні верстака."),
+            Map.entry("recipeHints", "Список рецептів справа в будь-якому вікні. Клавіша U на предметі показує його рецепт, Shift+U — де його використовують."),
             Map.entry("planPin", "Планувальник ресурсів висить на екрані."),
             Map.entry("userTimers", "Показує твої таймери на екрані."),
             Map.entry("pickupLog", "Лог підібраного. Видно, поки тримаєш клавішу."),

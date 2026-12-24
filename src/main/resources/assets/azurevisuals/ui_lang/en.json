@@ -849,5 +849,15 @@
  "Краплі дощу розбиваються об землю навколо тебе. Ширше, коли Економ FPS вимкнено.": "Raindrops break on the ground around you. Wider when Economy FPS is off.",
  "Легкі сніжинки повільно падають навколо тебе під відкритим небом.": "Light snowflakes slowly fall around you under open sky.",
  "Коли ти йдеш, на землі лишаються сліди, які швидко зникають.": "Footprints stay on the ground as you walk and fade quickly.",
- "Краплі дощу на екрані, коли дивишся вгору під дощем.": "Raindrops on the screen when you look up in the rain."
+ "Краплі дощу на екрані, коли дивишся вгору під дощем.": "Raindrops on the screen when you look up in the rain.",
+ "Рецепти": "Recipes",
+ "Пошук…": "Search…",
+ "Рецептів немає": "No recipes",
+ "Сервер не надіслав рецептів": "Server sent no recipes",
+ "Сервер їх не надіслав": "The server did not send them",
+ "Використання": "Usage",
+ "Рецепт": "Recipe",
+ "Без форми": "Shapeless",
+ "Клік по предмету — його рецепт": "Click an item for its recipe",
+ "Список рецептів справа в будь-якому вікні. Клавіша U на предметі показує його рецепт, Shift+U — де його використовують.": "Recipe list on the right in any window. Key U on an item shows its recipe, Shift+U shows where it is used."
 }

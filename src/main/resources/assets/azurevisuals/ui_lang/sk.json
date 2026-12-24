@@ -849,5 +849,15 @@
  "Краплі дощу розбиваються об землю навколо тебе. Ширше, коли Економ FPS вимкнено.": "Kvapky dažďa sa rozbíjajú o zem okolo teba. Širšie, keď je Ekonomika FPS vypnutá.",
  "Легкі сніжинки повільно падають навколо тебе під відкритим небом.": "Ľahké snehové vločky pomaly padajú okolo teba pod otvorenou oblohou.",
  "Коли ти йдеш, на землі лишаються сліди, які швидко зникають.": "Pri chôdzi ostávajú na zemi stopy, ktoré rýchlo miznú.",
- "Краплі дощу на екрані, коли дивишся вгору під дощем.": "Kvapky dažďa na obrazovke, keď sa pozeráš hore v daždi."
+ "Краплі дощу на екрані, коли дивишся вгору під дощем.": "Kvapky dažďa na obrazovke, keď sa pozeráš hore v daždi.",
+ "Рецепти": "Recepty",
+ "Пошук…": "Hľadať…",
+ "Рецептів немає": "Žiadne recepty",
+ "Сервер не надіслав рецептів": "Server neposlal recepty",
+ "Сервер їх не надіслав": "Server ich neposlal",
+ "Використання": "Použitie",
+ "Рецепт": "Recept",
+ "Без форми": "Bez tvaru",
+ "Клік по предмету — його рецепт": "Klikni na predmet pre recept",
+ "Список рецептів справа в будь-якому вікні. Клавіша U на предметі показує його рецепт, Shift+U — де його використовують.": "Zoznam receptov vpravo v každom okne. Kláves U na predmete ukáže recept, Shift+U ukáže, kde sa používa."
 }

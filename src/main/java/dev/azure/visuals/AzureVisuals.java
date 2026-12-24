@@ -25,7 +25,7 @@ public class AzureVisuals implements ClientModInitializer {
     /** Key each binding has when the mod registers it, used by the reset buttons. */
     static final java.util.Map<KeyBinding, Integer> KEY_DEFAULTS = new java.util.HashMap<>();
     public static final java.util.Map<KeyBinding, String> KEY_NAMES = new java.util.HashMap<>();
-    public static KeyBinding menuKeyBinding, quickKeyBinding, pickupKeyBinding;
+    public static KeyBinding menuKeyBinding, quickKeyBinding, pickupKeyBinding, recipeKeyBinding;
 
     /** Key code the binding is currently set to (or -1 when unbound). */
     public static int codeOf(KeyBinding binding) {
@@ -60,6 +60,7 @@ public class AzureVisuals implements ClientModInitializer {
         KeyBinding portalKey = key("portal", GLFW.GLFW_KEY_V, category);
         KeyBinding quickKey = key("quick", GLFW.GLFW_KEY_RIGHT_CONTROL, category);
         pickupKeyBinding = key("pickup", GLFW.GLFW_KEY_P, category);
+        recipeKeyBinding = key("recipe", GLFW.GLFW_KEY_U, category);
         menuKeyBinding = menuKey;
         quickKeyBinding = quickKey;
         Tweaks.registerInventoryAnimation();

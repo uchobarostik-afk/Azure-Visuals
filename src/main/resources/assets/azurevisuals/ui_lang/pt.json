@@ -849,5 +849,15 @@
  "Краплі дощу розбиваються об землю навколо тебе. Ширше, коли Економ FPS вимкнено.": "As gotas de chuva se quebram no chão ao seu redor. Mais amplo com Economia de FPS desligada.",
  "Легкі сніжинки повільно падають навколо тебе під відкритим небом.": "Flocos de neve leves caem devagar ao seu redor a céu aberto.",
  "Коли ти йдеш, на землі лишаються сліди, які швидко зникають.": "Ao andar, ficam pegadas no chão que somem rápido.",
- "Краплі дощу на екрані, коли дивишся вгору під дощем.": "Gotas de chuva na tela quando você olha para cima na chuva."
+ "Краплі дощу на екрані, коли дивишся вгору під дощем.": "Gotas de chuva na tela quando você olha para cima na chuva.",
+ "Рецепти": "Receitas",
+ "Пошук…": "Pesquisar…",
+ "Рецептів немає": "Sem receitas",
+ "Сервер не надіслав рецептів": "O servidor não enviou receitas",
+ "Сервер їх не надіслав": "O servidor não as enviou",
+ "Використання": "Uso",
+ "Рецепт": "Receita",
+ "Без форми": "Sem forma",
+ "Клік по предмету — його рецепт": "Clique em um item para ver a receita",
+ "Список рецептів справа в будь-якому вікні. Клавіша U на предметі показує його рецепт, Shift+U — де його використовують.": "Lista de receitas à direita em qualquer janela. A tecla U sobre um item mostra a receita, Shift+U mostra onde ele é usado."
 }

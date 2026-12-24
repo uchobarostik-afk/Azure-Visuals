@@ -13,5 +13,6 @@
   "key.azurevisuals.fullmap": "Full map",
   "key.azurevisuals.layout": "Next HUD layout",
   "key.azurevisuals.portal": "Portal coordinates",
-  "key.azurevisuals.pickup": "Pickup log (hold)"
+  "key.azurevisuals.pickup": "Pickup log (hold)",
+  "key.azurevisuals.recipe": "Show recipe of hovered item"
 }

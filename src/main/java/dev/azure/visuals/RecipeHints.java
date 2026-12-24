@@ -1,29 +1,21 @@
 package dev.azure.visuals;
 
-import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.ingame.CraftingScreen;
-import net.minecraft.client.util.InputUtil;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.registry.tag.ItemTags;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Cheat sheet of the most useful recipes next to the crafting table. Arrow keys scroll. */
+/** Built-in list of the main recipes (fallback for RecipeBrowser, used by the planner). */
 final class RecipeHints {
     record Recipe(Item result, Item[] grid) {
     }
 
     static final List<Recipe> ALL = new ArrayList<>();
-    private static int scroll;
-    private static boolean upHeld, downHeld;
 
     static {
         Item[] mats = {Items.OAK_PLANKS, Items.COBBLESTONE, Items.IRON_INGOT, Items.GOLD_INGOT, Items.DIAMOND};
@@ -83,72 +75,11 @@ final class RecipeHints {
         ALL.add(new Recipe(result, grid));
     }
 
+    /** The old floating panel is gone: RecipeBrowser draws the recipes now. */
     static void register() {
-        ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
-            if (!(screen instanceof CraftingScreen)) return;
-            ScreenEvents.afterRender(screen).register((s, ctx, mouseX, mouseY, delta) -> {
-                if (AzureVisuals.config.recipeHints) draw(ctx, client, s.width, s.height);
-            });
-        });
     }
 
     static boolean matches(ItemStack stack, Item need) {
         return need == Items.OAK_PLANKS ? stack.isIn(ItemTags.PLANKS) : stack.isOf(need);
-    }
-
-    private static boolean craftable(MinecraftClient mc, Recipe recipe) {
-        Map<Item, Integer> need = new HashMap<>();
-        for (Item item : recipe.grid()) {
-            if (item != null) need.merge(item, 1, Integer::sum);
-        }
-        for (Map.Entry<Item, Integer> e : need.entrySet()) {
-            int have = 0;
-            for (int i = 0; i < 36; i++) {
-                ItemStack stack = mc.player.getInventory().getStack(i);
-                if (matches(stack, e.getKey())) have += stack.getCount();
-            }
-            if (have < e.getValue()) return false;
-        }
-        return true;
-    }
-
-    private static void draw(DrawContext ctx, MinecraftClient mc, int sw, int sh) {
-        if (mc.player == null) return;
-        boolean up = InputUtil.isKeyPressed(mc.getWindow(), GLFW.GLFW_KEY_UP);
-        boolean down = InputUtil.isKeyPressed(mc.getWindow(), GLFW.GLFW_KEY_DOWN);
-        if (up && !upHeld) scroll--;
-        if (down && !downHeld) scroll++;
-        upHeld = up;
-        downHeld = down;
-
-        // recipes the player can make right now come first
-        List<Recipe> ready = new ArrayList<>();
-        List<Recipe> other = new ArrayList<>();
-        for (Recipe r : ALL) (craftable(mc, r) ? ready : other).add(r);
-        List<Recipe> list = new ArrayList<>(ready);
-        list.addAll(other);
-
-        int perPage = Math.max(1, Math.min(4, (sh - 24) / 62));
-        scroll = Math.max(0, Math.min(scroll, Math.max(0, list.size() - perPage)));
-        int x = sw / 2 + 94;
-        int h = perPage * 62 + 14;
-        int y = Math.max(2, sh / 2 - h / 2);
-        Theme.round(ctx, x, y, 118, h, 5, Theme.BG);
-        ctx.drawText(mc.textRenderer, Lang.t("Крафти") + " ↑↓  " + (scroll + 1) + "/" + list.size(), x + 6, y + 4, Theme.MUTED, false);
-        for (int i = 0; i < perPage && scroll + i < list.size(); i++) {
-            Recipe r = list.get(scroll + i);
-            boolean ok = i + scroll < ready.size();
-            int top = y + 14 + i * 62;
-            ItemStack result = new ItemStack(r.result());
-            ctx.drawText(mc.textRenderer, mc.textRenderer.trimToWidth(result.getName().getString(), 106), x + 6, top,
-                    ok ? 0xFF4ADE80 : Theme.TEXT, false);
-            for (int c = 0; c < 9; c++) {
-                int cx = x + 6 + (c % 3) * 17;
-                int cy = top + 10 + (c / 3) * 17;
-                ctx.fill(cx, cy, cx + 16, cy + 16, 0x40FFFFFF);
-                if (r.grid()[c] != null) ctx.drawItem(new ItemStack(r.grid()[c]), cx, cy);
-            }
-            ctx.drawItem(result, x + 82, top + 27);
-        }
     }
 }
