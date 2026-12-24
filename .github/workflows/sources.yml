@@ -13,14 +13,29 @@ jobs:
         with:
           gradle-version: 9.2.1
       - run: gradle genSources
-      - name: Extract renderer sources
+      - name: Extract sources
         run: |
           JAR=$(find ~/.gradle .gradle -name "*sources.jar" -path "*minecraft*" 2>/dev/null | head -n 1)
           echo "Using: $JAR"
           mkdir -p out
-          unzip -q -o "$JAR" 'net/minecraft/client/render/entity/*' 'net/minecraft/entity/passive/WolfEntity.java' 'net/minecraft/entity/passive/ParrotEntity.java' -d out || true
+          unzip -q -o "$JAR" \
+            'net/minecraft/client/gui/*' \
+            'net/minecraft/client/recipebook/*' \
+            'net/minecraft/recipe/*' \
+            'net/minecraft/client/render/*' \
+            'net/minecraft/client/option/*' \
+            'net/minecraft/client/network/*' \
+            'net/minecraft/client/particle/*' \
+            'net/minecraft/client/Keyboard.java' \
+            'net/minecraft/client/Mouse.java' \
+            'net/minecraft/client/MinecraftClient.java' \
+            'net/minecraft/screen/*' \
+            'net/minecraft/item/ItemStack.java' \
+            'net/minecraft/entity/player/PlayerEntity.java' \
+            -d out || true
           find out -type f | wc -l
+          cd out && zip -q -r ../mc-sources.zip . && ls -la ../mc-sources.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: minecraft-renderer-sources
-          path: out
+          name: minecraft-sources-2
+          path: mc-sources.zip
