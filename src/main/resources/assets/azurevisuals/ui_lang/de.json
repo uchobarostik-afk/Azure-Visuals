@@ -874,5 +874,15 @@
  "Камера не трясеться, коли тебе б'ють.": "Die Kamera wackelt nicht, wenn du getroffen wirst.",
  "Перед кожним повідомленням у чаті показується час.": "Zeigt die Uhrzeit vor jeder Chatnachricht.",
  "Блок/моб у цілі": "Block/Mob im Ziel",
- "Зверху показує назву блока чи моба, на який дивишся.": "Zeigt oben den Namen des Blocks oder Mobs, den du ansiehst."
+ "Зверху показує назву блока чи моба, на який дивишся.": "Zeigt oben den Namen des Blocks oder Mobs, den du ansiehst.",
+ "Атмосфера": "Atmosphäre",
+ "Світлячки": "Glühwürmchen",
+ "Падіння листя": "Fallendes Laub",
+ "Бульбашки під водою": "Blasen unter Wasser",
+ "Хвилі на воді": "Wasserwellen",
+ "Світлячки: уночі над травою. Листя падає з крон дерев. Хвилі: за тобою на воді й кільця від дощу. Лише в твоїй грі.": "Glühwürmchen: nachts über Gras. Laub fällt aus Baumkronen. Wellen: hinter dir im Wasser und Regenringe. Nur in deinem Spiel.",
+ "Уночі над травою літають світлячки.": "Nachts fliegen Glühwürmchen über dem Gras.",
+ "З крон дерев поруч повільно падає листя.": "Aus nahen Baumkronen fällt langsam Laub.",
+ "Під водою навколо тебе здіймаються бульбашки.": "Unter Wasser steigen Blasen um dich auf.",
+ "Хвилі на воді за тобою та кільця від дощу на воді.": "Wellen im Wasser hinter dir und Regenringe auf dem Wasser."
 }

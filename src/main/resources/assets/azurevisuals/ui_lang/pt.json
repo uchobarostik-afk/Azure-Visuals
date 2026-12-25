@@ -874,5 +874,15 @@
  "Камера не трясеться, коли тебе б'ють.": "A câmera não treme quando você é atingido.",
  "Перед кожним повідомленням у чаті показується час.": "Mostra a hora antes de cada mensagem do chat.",
  "Блок/моб у цілі": "Bloco/mob na mira",
- "Зверху показує назву блока чи моба, на який дивишся.": "Mostra no topo o nome do bloco ou mob que você olha."
+ "Зверху показує назву блока чи моба, на який дивишся.": "Mostra no topo o nome do bloco ou mob que você olha.",
+ "Атмосфера": "Atmosfera",
+ "Світлячки": "Vaga-lumes",
+ "Падіння листя": "Queda de folhas",
+ "Бульбашки під водою": "Bolhas debaixo d'água",
+ "Хвилі на воді": "Ondas na água",
+ "Світлячки: уночі над травою. Листя падає з крон дерев. Хвилі: за тобою на воді й кільця від дощу. Лише в твоїй грі.": "Vaga-lumes: à noite sobre a grama. Folhas caem das copas. Ondas: atrás de você na água e anéis de chuva. Só no seu jogo.",
+ "Уночі над травою літають світлячки.": "À noite vaga-lumes voam sobre a grama.",
+ "З крон дерев поруч повільно падає листя.": "Folhas caem devagar das copas próximas.",
+ "Під водою навколо тебе здіймаються бульбашки.": "Bolhas sobem ao seu redor debaixo d'água.",
+ "Хвилі на воді за тобою та кільця від дощу на воді.": "Ondas na água atrás de você e anéis de chuva na água."
 }

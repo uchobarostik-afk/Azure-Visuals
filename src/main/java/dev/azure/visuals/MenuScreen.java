@@ -70,7 +70,7 @@ public class MenuScreen extends Screen {
                     "lowHpWarning", "targetInfo", "armorWarning", "notifications", "itemCounter", "combat", "notesOn", "speedGraph",
                     "durabilityHud", "hpColor", "hudSnap", "hudGrid", "positions", "hudScale", "hudTextScale"},
             {"trail", "jumpCircle", "chinaHat", "crosshair", "zoom", "economy", "smoothHotbar", "smoothInventory", "sprintFov",
-                    "overlay", "crosshairStyle", "overlayScale", "crosshairColor", "crosshairSize", "itemsFlat", "rainSplash", "snowFx",
+                    "overlay", "crosshairStyle", "overlayScale", "crosshairColor", "crosshairSize", "itemsFlat", "fireflies", "leavesFx", "bubbles", "wakes", "atmoPower", "rainSplash", "snowFx",
                     "footprints", "screenDrops", "rainPower", "snowPower", "printPower", "dropPower"},
             {"navigation", "screenMarker", "waypointBeam", "waypointHud", "deathPoint", "eventCoords", "eventDim", "minimap",
                     "mapRotate", "mapMobs", "mapHeads", "mapBlocks", "mapShape", "mapFrame"},
@@ -408,7 +408,7 @@ public class MenuScreen extends Screen {
     private static final String[] WAYPOINT_SUBS = {"Мітки", "Мінікарта"};
     private static final String[] KEY_SUBS = {"Команди", "Клавіші мода"};
     private static final String[] PROFILE_SUBS = {"Профілі", "Обмін"};
-    private static final String[] VISUAL_SUBS = {"Основне", "Погода й земля"};
+    private static final String[] VISUAL_SUBS = {"Основне", "Погода й земля", "Атмосфера"};
     private static final String[] COMBAT_SUBS = {"Удар", "Частинки"};
     private static final String[] FRIEND_SUBS = {"Список", "Вигляд", "Групи"};
 
@@ -506,7 +506,8 @@ public class MenuScreen extends Screen {
             case 1 -> {
                 subTabs(ctx, cx, y, mouseX, mouseY, a, VISUAL_SUBS);
                 if (sub == 0) visualsTab(ctx, cx, y + 22, mouseX, mouseY, a, dt);
-                else weatherTab(ctx, cx, y, mouseX, mouseY, a, dt);
+                else if (sub == 1) weatherTab(ctx, cx, y, mouseX, mouseY, a, dt);
+                else atmoTab(ctx, cx, y + 22, mouseX, mouseY, a, dt);
             }
             case 2 -> {
                 subTabs(ctx, cx, y, mouseX, mouseY, a, WAYPOINT_SUBS);
@@ -980,6 +981,17 @@ public class MenuScreen extends Screen {
         if (c.swingStyle > 0) {
             note(ctx, SwingStyles.seen ? "Анімація удару працює." : "Анімація ще не спрацювала — махни рукою в грі.", cx, ny, a);
         }
+    }
+
+    private void atmoTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
+        Config c = AzureVisuals.config;
+        String[][] items = {{"Світлячки", "fireflies"}, {"Падіння листя", "leavesFx"}, {"Бульбашки під водою", "bubbles"},
+                {"Хвилі на воді", "wakes"}};
+        grid(ctx, items, cx, y + 28, a, dt);
+        button(ctx, "Сила: " + Weather.POWER[Math.floorMod(c.atmoPower, 3)], cx, y + 78, 226, mx, my, a,
+                () -> c.atmoPower = (c.atmoPower + 1) % 3);
+        note(ctx, "Світлячки: уночі над травою. Листя падає з крон дерев. Хвилі: за тобою на воді й кільця від дощу. Лише в твоїй грі.",
+                cx, y + 104, a);
     }
 
     private void weatherTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {

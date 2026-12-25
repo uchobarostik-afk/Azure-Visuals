@@ -50,6 +50,10 @@ final class Weather {
             if (c.rainSplash) rain(mc, c);
             if (c.snowFx) snow(mc, c);
             if (c.footprints) prints(mc, c);
+            if (c.fireflies) fireflies(mc, c);
+            if (c.leavesFx) leaves(mc, c);
+            if (c.bubbles) bubbles(mc, c);
+            if (c.wakes) wakes(mc, c);
             drops(mc, c);
         } catch (Throwable ignored) {
         }
@@ -74,8 +78,89 @@ final class Weather {
             int top = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING, bx, bz);
             if (top <= mc.world.getBottomY()) continue;
             if (snowy(mc.world.getBlockState(new BlockPos(bx, top - 1, bz)))) continue;
+            net.minecraft.fluid.FluidState fluid = mc.world.getFluidState(new BlockPos(bx, top - 1, bz));
+            if (c.wakes && fluid.isIn(net.minecraft.registry.tag.FluidTags.WATER)) {
+                mc.world.addParticleClient(ParticleTypes.RAIN, x, top - 1 + fluid.getHeight() + 0.02, z, 0, 0, 0);
+                continue;
+            }
             mc.world.addParticleClient(ParticleTypes.SPLASH, x, top + 0.05, z,
                     (rnd.nextDouble() - 0.5) * 0.06, 0.1 + rnd.nextDouble() * 0.1, (rnd.nextDouble() - 0.5) * 0.06);
+        }
+    }
+
+    private static int perTick(Config c, int a, int b, int d) {
+        return new int[]{a, b, d}[power(c.atmoPower)];
+    }
+
+    /** Fireflies float above grass at night when it is not raining. */
+    private static void fireflies(MinecraftClient mc, Config c) {
+        long t = mc.world.getTimeOfDay() % 24000;
+        if (t < 13000 || t > 23000 || mc.world.isRaining()) return;
+        ThreadLocalRandom rnd = ThreadLocalRandom.current();
+        ClientPlayerEntity p = mc.player;
+        if (age % 6 != 0) return;
+        int count = perTick(c, 1, 2, 4);
+        for (int i = 0; i < count; i++) {
+            double x = p.getX() + (rnd.nextDouble() * 2 - 1) * 12;
+            double z = p.getZ() + (rnd.nextDouble() * 2 - 1) * 12;
+            int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
+            int top = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING, bx, bz);
+            if (!mc.world.getBlockState(new BlockPos(bx, top - 1, bz)).isOf(Blocks.GRASS_BLOCK)) continue;
+            mc.world.addParticleClient(ParticleTypes.FIREFLY, x, top + 0.4 + rnd.nextDouble() * 1.6, z,
+                    (rnd.nextDouble() - 0.5) * 0.02, (rnd.nextDouble() - 0.5) * 0.01, (rnd.nextDouble() - 0.5) * 0.02);
+        }
+    }
+
+    /** Leaves slowly fall from tree crowns near the player. */
+    private static void leaves(MinecraftClient mc, Config c) {
+        if (age % 4 != 0) return;
+        ThreadLocalRandom rnd = ThreadLocalRandom.current();
+        ClientPlayerEntity p = mc.player;
+        int[] colors = {0x5E9B3A, 0x7DB33F, 0xC9A227, 0xD9822B, 0x8B5A2B};
+        int count = perTick(c, 1, 2, 4);
+        for (int i = 0; i < count; i++) {
+            double x = p.getX() + (rnd.nextDouble() * 2 - 1) * 10;
+            double z = p.getZ() + (rnd.nextDouble() * 2 - 1) * 10;
+            int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
+            int top = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING, bx, bz);
+            if (top <= mc.world.getBottomY()) continue;
+            BlockState state = mc.world.getBlockState(new BlockPos(bx, top - 1, bz));
+            if (!state.isIn(net.minecraft.registry.tag.BlockTags.LEAVES)) continue;
+            if (!mc.world.getBlockState(new BlockPos(bx, top - 2, bz)).isAir()) continue;
+            mc.world.addParticleClient(new DustParticleEffect(colors[rnd.nextInt(colors.length)], 0.6f),
+                    x, top - 1.1, z, (rnd.nextDouble() - 0.5) * 0.03, -0.02, (rnd.nextDouble() - 0.5) * 0.03);
+        }
+    }
+
+    /** Bubbles rise around the player under water. */
+    private static void bubbles(MinecraftClient mc, Config c) {
+        ClientPlayerEntity p = mc.player;
+        if (!p.isSubmergedInWater()) return;
+        if (age % 3 != 0) return;
+        ThreadLocalRandom rnd = ThreadLocalRandom.current();
+        int count = perTick(c, 1, 2, 4);
+        for (int i = 0; i < count; i++) {
+            mc.world.addParticleClient(ParticleTypes.BUBBLE, p.getX() + (rnd.nextDouble() - 0.5) * 3,
+                    p.getY() + rnd.nextDouble() * 2, p.getZ() + (rnd.nextDouble() - 0.5) * 3,
+                    0, 0.05 + rnd.nextDouble() * 0.05, 0);
+        }
+    }
+
+    /** A small wake behind the player (and rings from rain on water, see rain()) on the water surface. */
+    private static void wakes(MinecraftClient mc, Config c) {
+        ClientPlayerEntity p = mc.player;
+        if (!p.isTouchingWater() || p.isSubmergedInWater() || p.isSpectator()) return;
+        double speed = p.getVelocity().horizontalLength();
+        if (speed < 0.04) return;
+        ThreadLocalRandom rnd = ThreadLocalRandom.current();
+        int count = perTick(c, 1, 2, 3);
+        BlockPos pos = BlockPos.ofFloored(p.getX(), p.getY() + 0.4, p.getZ());
+        net.minecraft.fluid.FluidState f = mc.world.getFluidState(pos);
+        if (!f.isIn(net.minecraft.registry.tag.FluidTags.WATER)) return;
+        double y = pos.getY() + f.getHeight() + 0.02;
+        for (int i = 0; i < count; i++) {
+            mc.world.addParticleClient(ParticleTypes.RAIN, p.getX() + (rnd.nextDouble() - 0.5) * 0.8, y,
+                    p.getZ() + (rnd.nextDouble() - 0.5) * 0.8, 0, 0, 0);
         }
     }
 

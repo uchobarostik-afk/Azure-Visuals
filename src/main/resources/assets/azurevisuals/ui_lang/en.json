@@ -874,5 +874,15 @@
  "Камера не трясеться, коли тебе б'ють.": "The camera does not shake when you are hit.",
  "Перед кожним повідомленням у чаті показується час.": "Shows the time before every chat message.",
  "Блок/моб у цілі": "Block/mob in target",
- "Зверху показує назву блока чи моба, на який дивишся.": "Shows the name of the block or mob you look at at the top."
+ "Зверху показує назву блока чи моба, на який дивишся.": "Shows the name of the block or mob you look at at the top.",
+ "Атмосфера": "Atmosphere",
+ "Світлячки": "Fireflies",
+ "Падіння листя": "Falling leaves",
+ "Бульбашки під водою": "Bubbles underwater",
+ "Хвилі на воді": "Water waves",
+ "Світлячки: уночі над травою. Листя падає з крон дерев. Хвилі: за тобою на воді й кільця від дощу. Лише в твоїй грі.": "Fireflies: at night above grass. Leaves fall from tree crowns. Waves: behind you on water and rain rings. Only in your game.",
+ "Уночі над травою літають світлячки.": "Fireflies fly above grass at night.",
+ "З крон дерев поруч повільно падає листя.": "Leaves slowly fall from nearby tree crowns.",
+ "Під водою навколо тебе здіймаються бульбашки.": "Bubbles rise around you underwater.",
+ "Хвилі на воді за тобою та кільця від дощу на воді.": "Waves on the water behind you and rain rings on water."
 }
