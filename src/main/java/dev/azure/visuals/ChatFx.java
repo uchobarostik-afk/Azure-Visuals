@@ -8,6 +8,18 @@ import java.util.regex.Pattern;
 /** Puts a colored mark in front of chat lines with your nick or with friends, enemies and staff. */
 final class ChatFx {
     static Text modify(Text message) {
+        Text result = modify0(message);
+        Config c = AzureVisuals.config;
+        if (c == null) return result;
+        if (c.nickHider) result = Comfort.hideNick(result);
+        if (c.chatTime) {
+            result = Text.empty().append(Text.literal("[" + java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")) + "] ")
+                    .formatted(Formatting.GRAY)).append(result);
+        }
+        return result;
+    }
+
+    private static Text modify0(Text message) {
         Config c = AzureVisuals.config;
         if (c == null || (!c.chatHighlight && !c.friendChat)) return message;
         try {

@@ -55,6 +55,7 @@ final class Features {
 
     static void tick(MinecraftClient mc) {
         Config c = AzureVisuals.config;
+        Comfort.tick(mc);
         friendOnline(mc);
         Pets.tick(mc);
         Weather.tick(mc);

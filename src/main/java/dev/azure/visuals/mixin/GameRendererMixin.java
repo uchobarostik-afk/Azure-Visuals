@@ -11,6 +11,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(GameRenderer.class)
 public class GameRendererMixin {
+    /** Removes the camera shake when you get hit (the death tilt stays). */
+    @Inject(method = "tiltViewWhenHurt", at = @At("HEAD"), cancellable = true, require = 0)
+    private void azurevisuals$noHurtCam(net.minecraft.client.util.math.MatrixStack matrices, float tickProgress,
+                                        org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        net.minecraft.client.MinecraftClient mc = net.minecraft.client.MinecraftClient.getInstance();
+        if (dev.azure.visuals.AzureVisuals.config != null && dev.azure.visuals.AzureVisuals.config.noHurtCam
+                && mc.player != null && !mc.player.isDead()) ci.cancel();
+    }
+
     @Inject(method = "getFov", at = @At("RETURN"), cancellable = true, require = 0)
     private void azurevisuals$zoom(Camera camera, float tickProgress, boolean changingFov,
                                    CallbackInfoReturnable<Float> cir) {

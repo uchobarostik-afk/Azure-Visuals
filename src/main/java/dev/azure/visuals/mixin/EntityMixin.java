@@ -15,6 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Entity.class)
 public class EntityMixin {
     @Inject(method = "getDisplayName", at = @At("RETURN"), cancellable = true, require = 0)
+    private void azurevisuals$hideNick(CallbackInfoReturnable<Text> cir) {
+        if (AzureVisuals.config == null || !AzureVisuals.config.nickHider) return;
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (!mc.isOnThread() || (Object) this != mc.player) return;
+        cir.setReturnValue(Text.literal(dev.azure.visuals.Comfort.FAKE_NICK));
+    }
+
+    @Inject(method = "getDisplayName", at = @At("RETURN"), cancellable = true, require = 0)
     private void azurevisuals$friendColor(CallbackInfoReturnable<Text> cir) {
         if (AzureVisuals.config == null || !AzureVisuals.config.nickMarks) return;
         // only on the client thread, so the integrated server's chat stays untouched

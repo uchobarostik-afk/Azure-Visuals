@@ -90,7 +90,8 @@ public class MenuScreen extends Screen {
             {"showCapes", "capeAnim", "capesUrl", "petOn", "petType", "realDrop", "petDance", "petSkin"},
             {"recipeHints", "planPin", "userTimers", "pickupLog", "totemRemind", "hotbarWarn", "mentionAlert", "chatHighlight",
                     "timers"},
-            {"updateCheck", "fpsPrompt", "favoritesOn", "notifySound", "notifyVolume"}};
+            {"updateCheck", "fpsPrompt", "favoritesOn", "notifySound", "notifyVolume", "toggleSneak", "dynFps", "nickHider", "lowFire",
+                    "noHurtCam", "chatTime"}};
 
     public MenuScreen() {
         super(Lang.lit("Azure Visuals"));
@@ -128,7 +129,7 @@ public class MenuScreen extends Screen {
             {"item", 11}, {"drop", 11}, {"pickup", 11}, {"hotbar", 11}, {"inventory", 11}, {"slots", 11}, {"recipe", 11}, {"timers", 11},
             {"info", 9}, {"fps", 9}, {"clock", 9}, {"speed", 9}, {"watermark", 9}, {"effects", 1}, {"zoom", 1}, {"crosshair", 1},
             {"overlay", 1}, {"trail", 1}, {"jump", 1}, {"hat", 1}, {"sprint", 1}, {"smooth", 1}};
-    private static final Set<String> COLLAPSED = new HashSet<>();
+    private static final Set<String> COLLAPSED = new HashSet<>(Set.of("Зручності"));
 
     private static int iconFor(String field) {
         String f = field.toLowerCase();
@@ -1160,8 +1161,11 @@ public class MenuScreen extends Screen {
 
     private void systemTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
         Config c = AzureVisuals.config;
-        String[][] items = {{"Перевірка оновлень", "updateCheck"}, {"Моди для FPS", "fpsPrompt"}, {"Улюблені (ПКМ)", "favoritesOn"}};
-        grid(ctx, items, cx, y + 28, a, dt);
+        String[][] items = {{"Перевірка оновлень", "updateCheck"}, {"Моди для FPS", "fpsPrompt"}, {"Улюблені (ПКМ)", "favoritesOn"},
+                {"Зручності", ""}, {"Toggle Sneak", "toggleSneak"}, {"Мало FPS у фоні", "dynFps"}, {"Сховати мій нік", "nickHider"},
+                {"Низький вогонь", "lowFire"}, {"Без тряски при ударі", "noHurtCam"}, {"Час у чаті", "chatTime"}};
+        int d = grid(ctx, items, cx, y + 28, a, dt) - 44;
+        y += d;
         button(ctx, "Звук сповіщень: " + Extras.NOTIFY_SOUNDS[Math.floorMod(c.notifySound, Extras.NOTIFY_SOUNDS.length)],
                 cx, y + 78, 226, mx, my, a, () -> {
                     c.notifySound = (c.notifySound + 1) % Extras.NOTIFY_SOUNDS.length;

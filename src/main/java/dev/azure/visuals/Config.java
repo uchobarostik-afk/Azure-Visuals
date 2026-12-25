@@ -45,6 +45,7 @@ public class Config {
     public boolean mapRotate = true;
     public boolean mapMobs = true, mapHeads = true, totemRemind = false, notesOn = false, durabilityHud = true;
     public boolean planPin = false;
+    public boolean toggleSneak = false, dynFps = false, nickHider = false, lowFire = false, noHurtCam = false, chatTime = false;
     public String capeChoice = "", planItem = "", capesNote = "";
     public int planCount = 1;
     public boolean updateCheck = true, nickMarks = true, userTimers = false, pickupLog = false, killStats = false;

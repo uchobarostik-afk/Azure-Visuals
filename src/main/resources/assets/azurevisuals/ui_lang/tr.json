@@ -859,5 +859,18 @@
  "Рецепт": "Tarif",
  "Без форми": "Şekilsiz",
  "Клік по предмету — його рецепт": "Tarif için bir eşyaya tıkla",
- "Список рецептів справа в будь-якому вікні. Клавіша U на предметі показує його рецепт, Shift+U — де його використовують.": "Her pencerede sağda tarif listesi. Eşyanın üstünde U tarifi, Shift+U nerede kullanıldığını gösterir."
+ "Список рецептів справа в будь-якому вікні. Клавіша U на предметі показує його рецепт, Shift+U — де його використовують.": "Her pencerede sağda tarif listesi. Eşyanın üstünde U tarifi, Shift+U nerede kullanıldığını gösterir.",
+ "Зручності": "Kolaylık",
+ "Toggle Sneak": "Toggle Sneak",
+ "Мало FPS у фоні": "Arka planda düşük FPS",
+ "Сховати мій нік": "Takma adımı gizle",
+ "Низький вогонь": "Alçak ateş",
+ "Без тряски при ударі": "Vurulunca kamera sarsılmasın",
+ "Час у чаті": "Sohbette saat",
+ "Одне натискання присідання вмикає його, друге вимикає.": "Çömelmeye bir basış açar, bir sonraki kapatır.",
+ "Коли вікно гри неактивне, кадрів стає менше. Повертається саме.": "Oyun penceresi etkin değilken daha az kare çizilir. Kendiliğinden geri döner.",
+ "Твій нік у чаті й над головою замінюється на Player. Для відео.": "Sohbette ve başının üstünde takma adın Player olur. Videolar için.",
+ "Вогонь на екрані опущений нижче, щоб не закривати огляд.": "Ekrandaki ateş görüşü kapatmasın diye aşağı indirilir.",
+ "Камера не трясеться, коли тебе б'ють.": "Vurulduğunda kamera sarsılmaz.",
+ "Перед кожним повідомленням у чаті показується час.": "Her sohbet mesajından önce saati gösterir."
 }

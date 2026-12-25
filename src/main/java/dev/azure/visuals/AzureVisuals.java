@@ -66,6 +66,7 @@ public class AzureVisuals implements ClientModInitializer {
         Tweaks.registerInventoryAnimation();
         RecipeHints.register();
         Capes.refresh();
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STOPPING.register(Comfort::restore);
         Updater.check();
         net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
             if (screen instanceof net.minecraft.client.gui.screen.TitleScreen && !fpsAsked && config.fpsPrompt

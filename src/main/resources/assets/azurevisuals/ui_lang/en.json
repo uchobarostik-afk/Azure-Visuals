@@ -859,5 +859,18 @@
  "Рецепт": "Recipe",
  "Без форми": "Shapeless",
  "Клік по предмету — його рецепт": "Click an item for its recipe",
- "Список рецептів справа в будь-якому вікні. Клавіша U на предметі показує його рецепт, Shift+U — де його використовують.": "Recipe list on the right in any window. Key U on an item shows its recipe, Shift+U shows where it is used."
+ "Список рецептів справа в будь-якому вікні. Клавіша U на предметі показує його рецепт, Shift+U — де його використовують.": "Recipe list on the right in any window. Key U on an item shows its recipe, Shift+U shows where it is used.",
+ "Зручності": "Comfort",
+ "Toggle Sneak": "Toggle Sneak",
+ "Мало FPS у фоні": "Low FPS in background",
+ "Сховати мій нік": "Hide my nick",
+ "Низький вогонь": "Low fire",
+ "Без тряски при ударі": "No hit camera shake",
+ "Час у чаті": "Chat time",
+ "Одне натискання присідання вмикає його, друге вимикає.": "One press of sneak turns it on, the next turns it off.",
+ "Коли вікно гри неактивне, кадрів стає менше. Повертається саме.": "When the game window is inactive, fewer frames are drawn. It comes back by itself.",
+ "Твій нік у чаті й над головою замінюється на Player. Для відео.": "Your nick in chat and above your head becomes Player. For videos.",
+ "Вогонь на екрані опущений нижче, щоб не закривати огляд.": "Fire on the screen is lowered so it does not block the view.",
+ "Камера не трясеться, коли тебе б'ють.": "The camera does not shake when you are hit.",
+ "Перед кожним повідомленням у чаті показується час.": "Shows the time before every chat message."
 }

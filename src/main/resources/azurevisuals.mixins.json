@@ -12,6 +12,7 @@
     "AbstractClientPlayerEntityMixin",
     "HeldItemRendererMixin",
     "HandledScreenMixin",
+    "OverlayMixin",
     "ClientWorldMixin",
     "FogMixin",
     "ItemDropMixin",
