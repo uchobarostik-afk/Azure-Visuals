@@ -273,6 +273,7 @@ public final class Hud {
                 }
             }
         }
+        if (c.targetInfo && mc.currentScreen == null) lookInfo(ctx, mc, font, sw);
         if (c.targetHud) {
             LivingEntity shown = target;
             if (shown == null && c.inspect && mc.targetedEntity instanceof PlayerEntity p && !p.isInvisible()) shown = p;
@@ -379,7 +380,63 @@ public final class Hud {
         }
     }
 
+    /** Name of the block or mob under the crosshair (like WAILA). Players are shown by the target panel. */
+    private static void lookInfo(DrawContext ctx, MinecraftClient mc, TextRenderer font, int sw) {
+        if (mc.world == null || mc.crosshairTarget == null) return;
+        String line = null;
+        String sub = "";
+        net.minecraft.item.ItemStack icon = net.minecraft.item.ItemStack.EMPTY;
+        if (mc.crosshairTarget instanceof net.minecraft.util.hit.BlockHitResult bh
+                && bh.getType() == net.minecraft.util.hit.HitResult.Type.BLOCK) {
+            net.minecraft.block.BlockState st = mc.world.getBlockState(bh.getBlockPos());
+            if (st.isAir()) return;
+            line = st.getBlock().getName().getString();
+            icon = new net.minecraft.item.ItemStack(st.getBlock().asItem());
+            sub = net.minecraft.registry.Registries.BLOCK.getId(st.getBlock()).toString();
+        } else if (mc.targetedEntity instanceof LivingEntity le && !(le instanceof PlayerEntity)) {
+            line = le.getName().getString();
+            sub = String.format(java.util.Locale.ROOT, "%.1f / %.1f ♥", le.getHealth(), le.getMaxHealth());
+        }
+        if (line == null) return;
+        int w = Math.max(font.getWidth(line), font.getWidth(sub)) + (icon.isEmpty() ? 12 : 32);
+        int x = sw / 2 - w / 2;
+        int y = 6;
+        Theme.round(ctx, x, y, w, 26, 5, Theme.BG);
+        int tx = x + 6;
+        if (!icon.isEmpty()) {
+            ctx.drawItem(icon, x + 5, y + 5);
+            tx = x + 26;
+        }
+        ctx.drawText(font, line, tx, y + 4, Theme.TEXT, false);
+        ctx.drawText(font, sub, tx, y + 15, Theme.MUTED, false);
+    }
+
     private static long lastPlates;
+    private static final java.util.WeakHashMap<PlayerEntity, long[]> OWN_TAG = new java.util.WeakHashMap<>();
+
+    /** True when the server already shows its own nick above this player (text display or named armor stand). */
+    public static boolean serverTag(PlayerEntity p) {
+        long now = System.nanoTime();
+        long[] cached = OWN_TAG.get(p);
+        if (cached != null && now - cached[0] < 500_000_000L) return cached[1] == 1;
+        boolean found = false;
+        try {
+            double top = p.getY() + p.getHeight();
+            net.minecraft.util.math.Box box = new net.minecraft.util.math.Box(p.getX() - 0.7, top - 0.3, p.getZ() - 0.7,
+                    p.getX() + 0.7, top + 2.0, p.getZ() + 0.7);
+            for (net.minecraft.entity.Entity e : p.getEntityWorld().getOtherEntities(p, box)) {
+                if (e instanceof net.minecraft.entity.decoration.DisplayEntity.TextDisplayEntity
+                        || (e instanceof net.minecraft.entity.decoration.ArmorStandEntity && e.hasCustomName()
+                        && e.isCustomNameVisible())) {
+                    found = true;
+                    break;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        OWN_TAG.put(p, new long[]{now, found ? 1 : 0});
+        return found;
+    }
 
     /** True while the mod draws the backgrounds of nicks itself, so the game's own label is left empty. */
     public static boolean platesRecent() {
@@ -400,6 +457,7 @@ public final class Hud {
         for (PlayerEntity other : mc.world.getPlayers()) {
             if (other == mc.player || other.isInvisible() || other.isSpectator()) continue;
             if (mc.player.squaredDistanceTo(other) > 64 * 64) continue;
+            if (serverTag(other)) continue;
             String name = other.getName().getString();
             int kind = c.nickKind(name);
             int bg = c.nickBgArgb(kind);

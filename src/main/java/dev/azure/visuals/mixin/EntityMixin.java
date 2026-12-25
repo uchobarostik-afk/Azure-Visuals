@@ -32,7 +32,8 @@ public class EntityMixin {
         String name = player.getName().getString();
         int kind = cfg.nickKind(name);
         // the mod draws this nick with its background itself, leave the game's label empty
-        if (Hud.platesRecent() && cfg.nickBgArgb(kind) != 0 && player != MinecraftClient.getInstance().player) {
+        if (Hud.platesRecent() && cfg.nickBgArgb(kind) != 0 && player != MinecraftClient.getInstance().player
+                && !Hud.serverTag(player)) {
             cir.setReturnValue(Text.empty());
             return;
         }

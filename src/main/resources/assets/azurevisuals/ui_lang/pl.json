@@ -872,5 +872,7 @@
  "Твій нік у чаті й над головою замінюється на Player. Для відео.": "Twój nick na czacie i nad głową zmienia się na Player. Do filmów.",
  "Вогонь на екрані опущений нижче, щоб не закривати огляд.": "Ogień na ekranie jest niżej, by nie zasłaniał widoku.",
  "Камера не трясеться, коли тебе б'ють.": "Kamera nie trzęsie się, gdy cię biją.",
- "Перед кожним повідомленням у чаті показується час.": "Pokazuje godzinę przed każdą wiadomością na czacie."
+ "Перед кожним повідомленням у чаті показується час.": "Pokazuje godzinę przed każdą wiadomością na czacie.",
+ "Блок/моб у цілі": "Blok/mob w celu",
+ "Зверху показує назву блока чи моба, на який дивишся.": "U góry pokazuje nazwę bloku lub moba, na który patrzysz."
 }

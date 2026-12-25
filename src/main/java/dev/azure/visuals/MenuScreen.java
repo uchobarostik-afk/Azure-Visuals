@@ -67,7 +67,7 @@ public class MenuScreen extends Screen {
     /** Settings that each tab's "Скинути" puts back to the default. Saved lists and notes are not touched. */
     private static final String[][] TAB_RESET = {
             {"watermark", "fps", "coords", "effects", "armor", "targetHud", "inspect", "keystrokes", "clock", "speed",
-                    "lowHpWarning", "armorWarning", "notifications", "itemCounter", "combat", "notesOn", "speedGraph",
+                    "lowHpWarning", "targetInfo", "armorWarning", "notifications", "itemCounter", "combat", "notesOn", "speedGraph",
                     "durabilityHud", "hpColor", "hudSnap", "hudGrid", "positions", "hudScale", "hudTextScale"},
             {"trail", "jumpCircle", "chinaHat", "crosshair", "zoom", "economy", "smoothHotbar", "smoothInventory", "sprintFov",
                     "overlay", "crosshairStyle", "overlayScale", "crosshairColor", "crosshairSize", "itemsFlat", "rainSplash", "snowFx",
@@ -570,7 +570,7 @@ public class MenuScreen extends Screen {
                 {"Броня", "armor"}, {"Годинник", "clock"}, {"Швидкість", "speed"}, {"Графік пінгу", "speedGraph"},
                 {"Бій і ціль", ""},
                 {"Target HUD", "targetHud"}, {"Одяг у Target", "inspect"}, {"CPS і комбо", "combat"},
-                {"Кольорове HP", "hpColor"}, {"Міцність (HUD)", "durabilityHud"}, {"Мало HP", "lowHpWarning"},
+                {"Кольорове HP", "hpColor"}, {"Міцність (HUD)", "durabilityHud"}, {"Мало HP", "lowHpWarning"}, {"Блок/моб у цілі", "targetInfo"},
                 {"Інше", ""},
                 {"Клавіші", "keystrokes"}, {"Знос броні", "armorWarning"}, {"Сповіщення", "notifications"},
                 {"Предмети", "itemCounter"}, {"Нотатки", "notesOn"}, {"Прилипання HUD", "hudSnap"}};
