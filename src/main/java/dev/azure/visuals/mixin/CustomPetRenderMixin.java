@@ -20,4 +20,18 @@ public class CustomPetRenderMixin {
                                      CameraRenderState camera, CallbackInfo ci) {
         if (PetSkinHook.renderCustom(state, matrices, queue)) ci.cancel();
     }
+
+    @Inject(method = "render(Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V",
+            at = @At("TAIL"), require = 0)
+    private void azurevisuals$accessory(LivingEntityRenderState state, MatrixStack matrices, OrderedRenderCommandQueue queue,
+                                        CameraRenderState camera, CallbackInfo ci) {
+        PetSkinHook.afterRender(state, matrices, queue);
+    }
+
+    @Inject(method = "updateRenderState(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;F)V",
+            at = @At("TAIL"), require = 0)
+    private void azurevisuals$markPlayer(net.minecraft.entity.LivingEntity entity, LivingEntityRenderState state, float tickProgress,
+                                         CallbackInfo ci) {
+        PetSkinHook.markPlayer(entity, state);
+    }
 }

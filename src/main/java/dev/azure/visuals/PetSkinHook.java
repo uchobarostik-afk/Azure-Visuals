@@ -3,6 +3,7 @@ package dev.azure.visuals;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.entity.state.LivingEntityRenderState;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.Identifier;
 
@@ -11,6 +12,23 @@ public final class PetSkinHook {
     private static Object customState;
 
     private PetSkinHook() {
+    }
+
+    private static Object playerState;
+
+    /** Remembers the render state of the own player (accessories are drawn only on it). */
+    public static void markPlayer(Entity entity, Object state) {
+        if (entity == MinecraftClient.getInstance().player) playerState = state;
+        else if (playerState == state) playerState = null;
+    }
+
+    /** Draws the accessory after the player. */
+    public static void afterRender(LivingEntityRenderState state, MatrixStack matrices, OrderedRenderCommandQueue queue) {
+        if (state == null || state != playerState || AzureVisuals.config == null || !AzureVisuals.config.accOn) return;
+        try {
+            CustomPets.renderAccessory(state, matrices, queue);
+        } catch (Throwable ignored) {
+        }
     }
 
     public static Identifier skinFor(Entity entity) {

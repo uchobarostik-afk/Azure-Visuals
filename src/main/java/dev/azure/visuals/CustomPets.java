@@ -106,6 +106,13 @@ final class CustomPets {
     }
 
     static String name(String key) {
+        if (key != null && key.startsWith("acc:")) {
+            try {
+                return ACC[Integer.parseInt(key.substring(4)) % ACC.length];
+            } catch (Exception e) {
+                return ACC[0];
+            }
+        }
         if (key == null || key.isEmpty()) return BUILTIN[0];
         if (key.startsWith("builtin:")) {
             try {
@@ -132,7 +139,8 @@ final class CustomPets {
         if (m != null) return m;
         if (ERRORS.containsKey(key)) return null;
         try {
-            if (key.startsWith("builtin:")) m = builtin(Integer.parseInt(key.substring(8)));
+            if (key.startsWith("acc:")) m = accBuiltin(Integer.parseInt(key.substring(4)));
+            else if (key.startsWith("builtin:")) m = builtin(Integer.parseInt(key.substring(8)));
             else if (key.startsWith("file:")) m = load(key.substring(5));
         } catch (Throwable t) {
             ERRORS.put(key, String.valueOf(t.getMessage()));
@@ -782,6 +790,139 @@ final class CustomPets {
         }
         finish(m);
         return m;
+    }
+
+    // ---------------------------------------------------------------- accessories on the player
+
+    static final String[] ACC = {"Німб", "Циліндр", "Крила", "Рюкзак", "Корона"};
+    static final String[] ACC_SLOTS = {"На голові", "Над головою", "На спині"};
+
+    /** Built-in accessories first, then the files of the model folder. */
+    static List<String> accKeys() {
+        List<String> keys = new ArrayList<>();
+        for (int i = 0; i < ACC.length; i++) keys.add("acc:" + i);
+        for (String k : keys()) if (k.startsWith("file:")) keys.add(k);
+        return keys;
+    }
+
+    static int accSuggestedSlot(String key) {
+        if (key == null || !key.startsWith("acc:")) return 0;
+        return switch (key) {
+            case "acc:0" -> 1;
+            case "acc:2", "acc:3" -> 2;
+            default -> 0;
+        };
+    }
+
+    static Model accCurrent() {
+        String key = AzureVisuals.config.accModel;
+        Model m = get(key == null || key.isEmpty() ? "acc:0" : key);
+        return m != null ? m : get("acc:0");
+    }
+
+    private static Model accBuiltin(int index) {
+        Model m = new Model();
+        m.grouped = true;
+        m.uvW = 16;
+        m.uvH = 16;
+        m.tw = 16;
+        m.th = 16;
+        m.px = new int[256];
+        for (int i = 0; i < 256; i++) m.px[i] = 0xFF000000 | PALETTE[((i % 16) / 4) + ((i / 16) / 4) * 4];
+        Node r = m.root;
+        switch (Math.floorMod(index, ACC.length)) {
+            case 0 -> { // halo
+                m.name = ACC[0];
+                r.cubes.add(box(-5, 0, -5, 5, 1, -3.5f, 10));
+                r.cubes.add(box(-5, 0, 3.5f, 5, 1, 5, 10));
+                r.cubes.add(box(-5, 0, -3.5f, -3.5f, 1, 3.5f, 10));
+                r.cubes.add(box(3.5f, 0, -3.5f, 5, 1, 3.5f, 10));
+            }
+            case 1 -> { // top hat
+                m.name = ACC[1];
+                r.cubes.add(box(-6, 0, -6, 6, 1, 6, 1));
+                r.cubes.add(box(-4, 1, -4, 4, 10, 4, 1));
+                r.cubes.add(box(-4.2f, 1, -4.2f, 4.2f, 3, 4.2f, 5));
+            }
+            case 2 -> { // wings
+                m.name = ACC[2];
+                part(r, "wing_left", 1, 6, 0, box(1, 0, 0, 10, 12, 0.8f, 0), box(8, 9, 0, 14, 14, 0.8f, 0),
+                        box(1, 0, 0.8f, 6, 5, 1.2f, 15));
+                part(r, "wing_right", -1, 6, 0, box(-10, 0, 0, -1, 12, 0.8f, 0), box(-14, 9, 0, -8, 14, 0.8f, 0),
+                        box(-6, 0, 0.8f, -1, 5, 1.2f, 15));
+            }
+            case 3 -> { // backpack
+                m.name = ACC[3];
+                r.cubes.add(box(-4, 0, 0, 4, 10, 4, 13));
+                r.cubes.add(box(-4.2f, 6, 3.8f, 4.2f, 10.2f, 5, 4));
+                r.cubes.add(box(-1, 6.5f, 5, 1, 8, 5.6f, 10));
+                r.cubes.add(box(-4.4f, 1, 0.5f, -4, 7, 3.5f, 8));
+                r.cubes.add(box(4, 1, 0.5f, 4.4f, 7, 3.5f, 8));
+            }
+            default -> { // crown
+                m.name = ACC[4];
+                r.cubes.add(box(-5, 0, -5, 5, 3, 5, 10));
+                for (int i = -1; i <= 1; i++) {
+                    r.cubes.add(box(i * 3.2f - 1, 3, -5, i * 3.2f + 1, 6, -3, 10));
+                    r.cubes.add(box(i * 3.2f - 1, 3, 3, i * 3.2f + 1, 6, 5, 10));
+                }
+                r.cubes.add(box(-1, 1, -5.3f, 1, 2.2f, -5, 5));
+            }
+        }
+        finish(m);
+        return m;
+    }
+
+    /** Draws the chosen accessory on the player (only the own player, only in the third person view). */
+    static void renderAccessory(LivingEntityRenderState st, MatrixStack matrices, OrderedRenderCommandQueue queue) {
+        Config c = AzureVisuals.config;
+        Model m = accCurrent();
+        if (m == null || st.invisible) return;
+        if (!(st.pose == net.minecraft.entity.EntityPose.STANDING || st.pose == net.minecraft.entity.EntityPose.CROUCHING)) return;
+        Identifier id = texture(m);
+        int slot = Math.floorMod(c.accSlot, ACC_SLOTS.length);
+        Ctx ctx = new Ctx();
+        ctx.t = st.age;
+        ctx.phase = st.limbSwingAnimationProgress;
+        ctx.amp = 0;
+        ctx.mode = 0;
+        ctx.dance = false;
+        Matrix4f base = new Matrix4f().translate(-m.cx, -m.minY, -m.cz);
+        Buf buf = new Buf();
+        build(m, buf, ctx, base);
+        float scale = Math.max(0.3f, Math.min(3f, c.accScale / 100f));
+        float k = 0.5f * scale / m.size;
+        float crouch = st.sneaking ? 0.2f : 0f;
+        matrices.push();
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - st.bodyYaw));
+        switch (slot) {
+            case 0 -> {
+                matrices.translate(0, 1.406f - crouch, st.sneaking ? -0.1f : 0f);
+                matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-st.relativeHeadYaw));
+                matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-st.pitch));
+                matrices.translate(0, 0.44f, 0);
+            }
+            case 1 -> {
+                matrices.translate(0, 1.95f - crouch + (float) Math.sin(st.age * 0.08f) * 0.03f, 0);
+                matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(st.age * 2f));
+            }
+            default -> matrices.translate(0, 0.72f - crouch, 0.12f + 0.5f * scale * 0.2f);
+        }
+        matrices.scale(k, k, k);
+        int light = st.light;
+        float[] data = buf.a;
+        int count = buf.n;
+        queue.submitCustom(matrices, RenderLayers.entityCutoutNoCull(id), (entry, vc) -> {
+            for (int i = 0; i < count; i += 8) {
+                vc.vertex(entry, data[i], data[i + 1], data[i + 2])
+                        .color(255, 255, 255, 255)
+                        .texture(data[i + 6], data[i + 7])
+                        .overlay(OverlayTexture.DEFAULT_UV)
+                        .light(light)
+                        .normal(entry, data[i + 3], data[i + 4], data[i + 5]);
+            }
+        });
+        matrices.pop();
     }
 
     /** Behaviour suggested by the model, used when it is chosen in the list. */

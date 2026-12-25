@@ -14,6 +14,7 @@ final class PetScreen extends PanelScreen {
     private List<String> models = CustomPets.keys();
     private boolean modelView = AzureVisuals.config.petType == 4;
     private int scroll;
+    private boolean accView;
 
     PetScreen(Screen parent) {
         super("Скіни улюбленця", parent);
@@ -26,6 +27,16 @@ final class PetScreen extends PanelScreen {
             modelView = !modelView;
             scroll = 0;
         });
+        button(ctx, accView ? "Улюбленці" : "Аксесуари", px() + 100, py() + 4, 90, mx, my, () -> {
+            accView = !accView;
+            modelView = accView || modelView;
+            models = accView ? CustomPets.accKeys() : CustomPets.keys();
+            scroll = 0;
+        });
+        if (accView) {
+            drawAcc(ctx, mx, my);
+            return;
+        }
         if (modelView) {
             drawModels(ctx, mx, my);
             return;
@@ -64,6 +75,58 @@ final class PetScreen extends PanelScreen {
             keys = PetSkins.keys();
         });
         label(ctx, "Імпорт: поклади PNG 64x32 у папку", px() + 10, fy + 24, Theme.MUTED);
+    }
+
+    private void drawAcc(DrawContext ctx, int mx, int my) {
+        Config c = AzureVisuals.config;
+        int x = px() + 10, y = py() + 30;
+        int rows = 5;
+        scroll = Math.max(0, Math.min(scroll, Math.max(0, models.size() - rows)));
+        String current = c.accModel == null || c.accModel.isEmpty() ? "acc:0" : c.accModel;
+        for (int i = 0; i < rows && i + scroll < models.size(); i++) {
+            String key = models.get(i + scroll);
+            boolean sel = key.equals(current);
+            boolean hover = mx >= x && mx < x + 150 && my >= y + i * 20 && my < y + i * 20 + 18;
+            Theme.round(ctx, x, y + i * 20, 150, 18, 5, sel ? Theme.fade(Theme.accent(), 0.45f) : Theme.CARD);
+            if (hover) Theme.round(ctx, x, y + i * 20, 150, 18, 5, Theme.fade(Theme.accent(), 0.2f));
+            String name = Lang.t(CustomPets.name(key));
+            if (textRenderer.getWidth(name) > 140) name = textRenderer.trimToWidth(name, 134) + "…";
+            ctx.drawText(textRenderer, name, x + 6, y + i * 20 + 5, Theme.TEXT, false);
+            area(x, y + i * 20, 150, 18, () -> chooseAcc(key));
+        }
+        if (models.size() > rows) {
+            button(ctx, "▲", x + 154, y, 18, mx, my, () -> scroll = Math.max(0, scroll - 1));
+            button(ctx, "▼", x + 154, y + 20, 18, mx, my, () -> scroll = Math.min(models.size() - rows, scroll + 1));
+        }
+        int bx = px() + 200, by = py() + 40;
+        Theme.round(ctx, bx - 4, by - 4, 76, 76, 6, Theme.CARD);
+        CustomPets.Model model = CustomPets.accCurrent();
+        if (model != null) {
+            Identifier id = CustomPets.texture(model);
+            ctx.drawTexture(RenderPipelines.GUI_TEXTURED, id, bx, by, 0f, 0f, 68, 68, model.tw, model.th, model.tw, model.th);
+        }
+        int by2 = py() + 130;
+        button(ctx, (c.accOn ? "● " : "") + "Аксесуар на мені", px() + 10, by2, 130, mx, my, () -> c.accOn = !c.accOn);
+        button(ctx, "Місце: " + Lang.t(CustomPets.ACC_SLOTS[Math.floorMod(c.accSlot, CustomPets.ACC_SLOTS.length)]),
+                px() + 146, by2, 130, mx, my, () -> c.accSlot = (c.accSlot + 1) % CustomPets.ACC_SLOTS.length);
+        button(ctx, "Імпорт файлу…", px() + 10, by2 + 22, 130, mx, my, this::pick);
+        button(ctx, "−", px() + 146, by2 + 22, 18, mx, my, () -> c.accScale = Math.max(30, c.accScale - 10));
+        label(ctx, c.accScale + "%", px() + 170, by2 + 27, Theme.TEXT);
+        button(ctx, "+", px() + 206, by2 + 22, 18, mx, my, () -> c.accScale = Math.min(300, c.accScale + 10));
+        button(ctx, "Відкрити папку", px() + 10, by2 + 44, 130, mx, my, this::openFolder);
+        button(ctx, "Оновити список", px() + 146, by2 + 44, 130, mx, my, () -> {
+            CustomPets.reload();
+            models = CustomPets.accKeys();
+        });
+        label(ctx, "Видно лише тобі, у вигляді від третьої особи (F5)", px() + 10, by2 + 68, Theme.MUTED);
+    }
+
+    private void chooseAcc(String key) {
+        Config c = AzureVisuals.config;
+        c.accModel = key;
+        c.accSlot = CustomPets.accSuggestedSlot(key);
+        c.accOn = true;
+        c.save();
     }
 
     private void drawModels(DrawContext ctx, int mx, int my) {
@@ -128,10 +191,11 @@ final class PetScreen extends PanelScreen {
     private void imported(List<Path> paths) {
         if (paths == null || paths.isEmpty()) return;
         String key = CustomPets.importFiles(paths);
-        models = CustomPets.keys();
+        models = accView ? CustomPets.accKeys() : CustomPets.keys();
         modelView = true;
         if (key != null) {
-            choose(key);
+            if (accView) chooseAcc(key);
+            else choose(key);
             Extras.notify(CustomPets.error(key) == null ? "Модель імпортовано" : "Модель імпортовано, але не прочиталась");
         } else {
             Extras.notify("Текстуру збережено");
@@ -152,7 +216,7 @@ final class PetScreen extends PanelScreen {
 
     private void openFolder() {
         try {
-            java.nio.file.Path folder = modelView ? CustomPets.dir() : PetSkins.dir();
+            java.nio.file.Path folder = modelView || accView ? CustomPets.dir() : PetSkins.dir();
             java.nio.file.Files.createDirectories(folder);
             String os = System.getProperty("os.name", "").toLowerCase();
             String path = folder.toAbsolutePath().toString();

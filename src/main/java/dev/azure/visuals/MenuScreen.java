@@ -87,7 +87,7 @@ public class MenuScreen extends Screen {
             {"infoBiome", "infoLight", "infoChunk", "infoDay", "infoNether", "infoSaturation", "infoSlots", "infoHeld",
                     "infoBlock", "infoSession", "infoDistance", "infoDeaths", "infoMemory", "infoDirection", "infoDurability",
                     "infoEntities", "infoTargetDist"},
-            {"showCapes", "capeAnim", "capesUrl", "petOn", "petType", "realDrop", "petDance", "petSkin"},
+            {"showCapes", "capeAnim", "capesUrl", "petOn", "petType", "realDrop", "petDance", "petSkin", "accOn", "accModel", "accSlot", "accScale"},
             {"recipeHints", "planPin", "userTimers", "pickupLog", "totemRemind", "hotbarWarn", "mentionAlert", "chatHighlight",
                     "timers"},
             {"updateCheck", "fpsPrompt", "favoritesOn", "notifySound", "notifyVolume", "toggleSneak", "dynFps", "nickHider", "lowFire",
@@ -1151,7 +1151,7 @@ public class MenuScreen extends Screen {
                 () -> c.petType = (c.petType + 1) % Pets.NAMES.length);
         tgAt(ctx, "Дроп без обертання", "realDrop", cx, y + 198, a, dt);
         tgAt(ctx, "Танець улюбленця", "petDance", cx + 116, y + 198, a, dt);
-        button(ctx, "Скіни і власні моделі", cx, y + 220, 226, mx, my, a, () -> client.setScreen(new PetScreen(this)));
+        button(ctx, "Скіни, моделі й аксесуари", cx, y + 220, 226, mx, my, a, () -> client.setScreen(new PetScreen(this)));
         note(ctx, "Улюбленець: тільки на клієнті, видно лише тобі, працює і в одиночній грі.", cx, y + 244, a);
     }
 
