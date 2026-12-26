@@ -4,6 +4,7 @@ import dev.azure.visuals.AzureVisuals;
 import dev.azure.visuals.Config;
 import dev.azure.visuals.Hud;
 import net.minecraft.client.MinecraftClient;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
@@ -14,6 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Entity.class)
 public class EntityMixin {
+    @Inject(method = "changeLookDirection", at = @At("HEAD"), cancellable = true, require = 0)
+    private void azurevisuals$freelook(double cursorDeltaX, double cursorDeltaY, CallbackInfo ci) {
+        if (dev.azure.visuals.Freelook.active() && (Object) this == MinecraftClient.getInstance().player) {
+            dev.azure.visuals.Freelook.turn(cursorDeltaX, cursorDeltaY);
+            ci.cancel();
+        }
+    }
+
     @Inject(method = "getDisplayName", at = @At("RETURN"), cancellable = true, require = 0)
     private void azurevisuals$hideNick(CallbackInfoReturnable<Text> cir) {
         if (AzureVisuals.config == null || !AzureVisuals.config.nickHider) return;

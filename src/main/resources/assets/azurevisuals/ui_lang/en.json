@@ -897,5 +897,22 @@
  "Крила": "Wings",
  "Рюкзак": "Backpack",
  "Корона": "Crown",
- "Видно лише тобі, у вигляді від третьої особи (F5)": "Only you see it, in third person view (F5)"
+ "Видно лише тобі, у вигляді від третьої особи (F5)": "Only you see it, in third person view (F5)",
+ "Камера": "Camera",
+ "Freelook": "Freelook",
+ "Своя камера 3-ї особи": "Custom 3rd person camera",
+ "Контур блока": "Block outline",
+ "Райдужний контур": "Rainbow outline",
+ "Кольорові хітбокси": "Coloured hitboxes",
+ "Відстань камери": "Camera distance",
+ "Зсув убік": "Side offset",
+ "Висота камери": "Camera height",
+ "Колір контуру": "Outline colour",
+ "Товщина контуру": "Outline width",
+ "Freelook: тримай клавішу (Alt, змінюється у «Клавіші») і дивись навколо. Хітбокси видно після F3+B.": "Freelook: hold the key (Alt, change it in Keys) and look around. Hitboxes show after F3+B.",
+ "Тримай клавішу й дивись навколо себе, не повертаючи персонажа.": "Hold the key and look around without turning the character.",
+ "Відстань і зсув камери в третій особі: через плече, вище, далі.": "Distance and offset of the third person camera: over the shoulder, higher, farther.",
+ "Свій колір і товщина контуру блока, на який дивишся.": "Own colour and width for the outline of the block you look at.",
+ "Контур блока плавно змінює колір.": "The block outline smoothly changes colour.",
+ "У режимі F3+B хітбокси мають колір за типом: гравці, вороги, тварини, предмети.": "In F3+B mode hitboxes are coloured by type: players, enemies, animals, items."
 }

@@ -14,5 +14,6 @@
   "key.azurevisuals.layout": "Next HUD layout",
   "key.azurevisuals.portal": "Portal coordinates",
   "key.azurevisuals.pickup": "Pickup log (hold)",
+  "key.azurevisuals.freelook": "Free look (hold)",
   "key.azurevisuals.recipe": "Show recipe of hovered item"
 }

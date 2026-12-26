@@ -22,6 +22,7 @@ public final class Comfort {
     static void tick(MinecraftClient mc) {
         Config c = AzureVisuals.config;
         if (c == null) return;
+        Freelook.tick(mc);
         toggleSneak(mc, c);
         dynamicFps(mc, c);
     }

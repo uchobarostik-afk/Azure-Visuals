@@ -48,6 +48,8 @@ public class Config {
     public boolean toggleSneak = false, dynFps = false, nickHider = false, lowFire = false, noHurtCam = false, chatTime = false, targetInfo = false;
     public boolean fireflies = false, leavesFx = false, bubbles = false, wakes = false;
     public int atmoPower = 1;
+    public boolean freelook = false, betterCam = false, outlineOn = false, outlineRainbow = false, hitColors = false;
+    public int camDist = 100, camSide = 0, camUp = 0, outlineColor = 0, outlineWidth = 3;
     public boolean accOn = false;
     public String accModel = "";
     public int accSlot = 0, accScale = 100;

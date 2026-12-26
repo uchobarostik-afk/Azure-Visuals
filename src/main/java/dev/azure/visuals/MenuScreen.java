@@ -70,7 +70,7 @@ public class MenuScreen extends Screen {
                     "lowHpWarning", "targetInfo", "armorWarning", "notifications", "itemCounter", "combat", "notesOn", "speedGraph",
                     "durabilityHud", "hpColor", "hudSnap", "hudGrid", "positions", "hudScale", "hudTextScale"},
             {"trail", "jumpCircle", "chinaHat", "crosshair", "zoom", "economy", "smoothHotbar", "smoothInventory", "sprintFov",
-                    "overlay", "crosshairStyle", "overlayScale", "crosshairColor", "crosshairSize", "itemsFlat", "fireflies", "leavesFx", "bubbles", "wakes", "atmoPower", "rainSplash", "snowFx",
+                    "overlay", "crosshairStyle", "overlayScale", "crosshairColor", "crosshairSize", "itemsFlat", "freelook", "betterCam", "camDist", "camSide", "camUp", "outlineOn", "outlineRainbow", "outlineColor", "outlineWidth", "hitColors", "fireflies", "leavesFx", "bubbles", "wakes", "atmoPower", "rainSplash", "snowFx",
                     "footprints", "screenDrops", "rainPower", "snowPower", "printPower", "dropPower"},
             {"navigation", "screenMarker", "waypointBeam", "waypointHud", "deathPoint", "eventCoords", "eventDim", "minimap",
                     "mapRotate", "mapMobs", "mapHeads", "mapBlocks", "mapShape", "mapFrame"},
@@ -408,7 +408,7 @@ public class MenuScreen extends Screen {
     private static final String[] WAYPOINT_SUBS = {"Мітки", "Мінікарта"};
     private static final String[] KEY_SUBS = {"Команди", "Клавіші мода"};
     private static final String[] PROFILE_SUBS = {"Профілі", "Обмін"};
-    private static final String[] VISUAL_SUBS = {"Основне", "Погода й земля", "Атмосфера"};
+    private static final String[] VISUAL_SUBS = {"Основне", "Погода й земля", "Атмосфера", "Камера"};
     private static final String[] COMBAT_SUBS = {"Удар", "Частинки"};
     private static final String[] FRIEND_SUBS = {"Список", "Вигляд", "Групи"};
 
@@ -507,7 +507,8 @@ public class MenuScreen extends Screen {
                 subTabs(ctx, cx, y, mouseX, mouseY, a, VISUAL_SUBS);
                 if (sub == 0) visualsTab(ctx, cx, y + 22, mouseX, mouseY, a, dt);
                 else if (sub == 1) weatherTab(ctx, cx, y, mouseX, mouseY, a, dt);
-                else atmoTab(ctx, cx, y + 22, mouseX, mouseY, a, dt);
+                else if (sub == 2) atmoTab(ctx, cx, y + 22, mouseX, mouseY, a, dt);
+                else cameraTab(ctx, cx, y + 22, mouseX, mouseY, a, dt);
             }
             case 2 -> {
                 subTabs(ctx, cx, y, mouseX, mouseY, a, WAYPOINT_SUBS);
@@ -981,6 +982,32 @@ public class MenuScreen extends Screen {
         if (c.swingStyle > 0) {
             note(ctx, SwingStyles.seen ? "Анімація удару працює." : "Анімація ще не спрацювала — махни рукою в грі.", cx, ny, a);
         }
+    }
+
+    private void stepper(DrawContext ctx, String label, String value, int cx, int y, int mx, int my, float a,
+                         Runnable minus, Runnable plus) {
+        text(ctx, label, cx, y + 5, Theme.TEXT, a);
+        button(ctx, "−", cx + 150, y, 18, mx, my, a, minus);
+        text(ctx, value, cx + 174, y + 5, Theme.TEXT, a);
+        button(ctx, "+", cx + 208, y, 18, mx, my, a, plus);
+    }
+
+    private void cameraTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
+        Config c = AzureVisuals.config;
+        String[][] items = {{"Freelook", "freelook"}, {"Своя камера 3-ї особи", "betterCam"}, {"Контур блока", "outlineOn"},
+                {"Райдужний контур", "outlineRainbow"}, {"Кольорові хітбокси", "hitColors"}};
+        grid(ctx, items, cx, y + 28, a, dt);
+        stepper(ctx, "Відстань камери", c.camDist + "%", cx, y + 98, mx, my, a,
+                () -> c.camDist = Math.max(30, c.camDist - 10), () -> c.camDist = Math.min(300, c.camDist + 10));
+        stepper(ctx, "Зсув убік", String.valueOf(c.camSide), cx, y + 120, mx, my, a,
+                () -> c.camSide = Math.max(-20, c.camSide - 1), () -> c.camSide = Math.min(20, c.camSide + 1));
+        stepper(ctx, "Висота камери", String.valueOf(c.camUp), cx, y + 142, mx, my, a,
+                () -> c.camUp = Math.max(-20, c.camUp - 1), () -> c.camUp = Math.min(20, c.camUp + 1));
+        button(ctx, "Колір контуру: " + HitParticles.COLOR_NAMES[Math.floorMod(c.outlineColor, HitParticles.COLOR_NAMES.length)],
+                cx, y + 168, 226, mx, my, a, () -> c.outlineColor = (c.outlineColor + 1) % HitParticles.COLOR_NAMES.length);
+        stepper(ctx, "Товщина контуру", String.valueOf(c.outlineWidth), cx, y + 190, mx, my, a,
+                () -> c.outlineWidth = Math.max(1, c.outlineWidth - 1), () -> c.outlineWidth = Math.min(8, c.outlineWidth + 1));
+        note(ctx, "Freelook: тримай клавішу (Alt, змінюється у «Клавіші») і дивись навколо. Хітбокси видно після F3+B.", cx, y + 216, a);
     }
 
     private void atmoTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {

@@ -897,5 +897,22 @@
  "Крила": "Krídla",
  "Рюкзак": "Batoh",
  "Корона": "Koruna",
- "Видно лише тобі, у вигляді від третьої особи (F5)": "Vidíš to len ty, v pohľade z tretej osoby (F5)"
+ "Видно лише тобі, у вигляді від третьої особи (F5)": "Vidíš to len ty, v pohľade z tretej osoby (F5)",
+ "Камера": "Kamera",
+ "Freelook": "Freelook",
+ "Своя камера 3-ї особи": "Vlastná kamera 3. osoby",
+ "Контур блока": "Obrys bloku",
+ "Райдужний контур": "Dúhový obrys",
+ "Кольорові хітбокси": "Farebné hitboxy",
+ "Відстань камери": "Vzdialenosť kamery",
+ "Зсув убік": "Posun nabok",
+ "Висота камери": "Výška kamery",
+ "Колір контуру": "Farba obrysu",
+ "Товщина контуру": "Hrúbka obrysu",
+ "Freelook: тримай клавішу (Alt, змінюється у «Клавіші») і дивись навколо. Хітбокси видно після F3+B.": "Freelook: drž kláves (Alt, zmeníš v Klávesoch) a obzeraj sa. Hitboxy uvidíš po F3+B.",
+ "Тримай клавішу й дивись навколо себе, не повертаючи персонажа.": "Drž kláves a obzeraj sa bez otáčania postavy.",
+ "Відстань і зсув камери в третій особі: через плече, вище, далі.": "Vzdialenosť a posun kamery 3. osoby: cez rameno, vyššie, ďalej.",
+ "Свій колір і товщина контуру блока, на який дивишся.": "Vlastná farba a hrúbka obrysu bloku, na ktorý sa pozeráš.",
+ "Контур блока плавно змінює колір.": "Obrys bloku plynulo mení farbu.",
+ "У режимі F3+B хітбокси мають колір за типом: гравці, вороги, тварини, предмети.": "V režime F3+B majú hitboxy farbu podľa typu: hráči, nepriatelia, zvieratá, predmety."
 }

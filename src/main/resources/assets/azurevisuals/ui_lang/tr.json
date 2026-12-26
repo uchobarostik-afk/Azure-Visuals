@@ -897,5 +897,22 @@
  "Крила": "Kanatlar",
  "Рюкзак": "Sırt çantası",
  "Корона": "Taç",
- "Видно лише тобі, у вигляді від третьої особи (F5)": "Sadece sen görürsün, üçüncü şahıs görünümünde (F5)"
+ "Видно лише тобі, у вигляді від третьої особи (F5)": "Sadece sen görürsün, üçüncü şahıs görünümünde (F5)",
+ "Камера": "Kamera",
+ "Freelook": "Freelook",
+ "Своя камера 3-ї особи": "Özel 3. şahıs kamerası",
+ "Контур блока": "Blok çerçevesi",
+ "Райдужний контур": "Gökkuşağı çerçeve",
+ "Кольорові хітбокси": "Renkli hitbox'lar",
+ "Відстань камери": "Kamera mesafesi",
+ "Зсув убік": "Yana kaydırma",
+ "Висота камери": "Kamera yüksekliği",
+ "Колір контуру": "Çerçeve rengi",
+ "Товщина контуру": "Çerçeve kalınlığı",
+ "Freelook: тримай клавішу (Alt, змінюється у «Клавіші») і дивись навколо. Хітбокси видно після F3+B.": "Freelook: tuşu basılı tut (Alt, Tuşlar'dan değişir) ve etrafa bak. Hitbox'lar F3+B'den sonra görünür.",
+ "Тримай клавішу й дивись навколо себе, не повертаючи персонажа.": "Tuşu basılı tut ve karakteri çevirmeden etrafa bak.",
+ "Відстань і зсув камери в третій особі: через плече, вище, далі.": "3. şahıs kamerasının mesafesi ve kayması: omuz üstünden, daha yüksek, daha uzak.",
+ "Свій колір і товщина контуру блока, на який дивишся.": "Baktığın bloğun çerçevesi için kendi rengin ve kalınlığın.",
+ "Контур блока плавно змінює колір.": "Blok çerçevesi yumuşakça renk değiştirir.",
+ "У режимі F3+B хітбокси мають колір за типом: гравці, вороги, тварини, предмети.": "F3+B modunda hitbox'lar türe göre renklenir: oyuncular, düşmanlar, hayvanlar, eşyalar."
 }
