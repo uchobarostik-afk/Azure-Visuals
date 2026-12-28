@@ -918,5 +918,10 @@
  "Свій туман": "Niebla propia",
  "Густота туману": "Densidad de la niebla",
  "Чистота води": "Claridad del agua",
- "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Densidad de la niebla en el aire y claridad del agua. 0 % de niebla: se ve hasta el borde."
+ "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Densidad de la niebla en el aire y claridad del agua. 0 % de niebla: se ve hasta el borde.",
+ "Склеїти повтори": "Unir repeticiones",
+ "Інфо у підказках": "Info en descripciones",
+ "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "Los mensajes iguales seguidos se unen en uno con contador (x2).",
+ "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "En la descripción del objeto: durabilidad exacta, cuántos tienes y el id.",
+ "У тебе всього": "Tienes en total"
 }

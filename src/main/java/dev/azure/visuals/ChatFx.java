@@ -6,8 +6,8 @@ import net.minecraft.util.Formatting;
 import java.util.regex.Pattern;
 
 /** Puts a colored mark in front of chat lines with your nick or with friends, enemies and staff. */
-final class ChatFx {
-    static Text modify(Text message) {
+public final class ChatFx {
+    public static Text modify(Text message) {
         Text result = modify0(message);
         Config c = AzureVisuals.config;
         if (c == null) return result;

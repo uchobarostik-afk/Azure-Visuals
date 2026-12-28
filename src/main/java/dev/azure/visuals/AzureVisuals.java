@@ -122,7 +122,7 @@ public class AzureVisuals implements ClientModInitializer {
             Features.tick(client);
         });
 
-        ClientReceiveMessageEvents.MODIFY_GAME.register((message, overlay) -> overlay ? message : ChatFx.modify(message));
+        net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> Tooltips.add(stack, lines));
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
             if (!overlay) {
                 Sharing.receive(message.getString());

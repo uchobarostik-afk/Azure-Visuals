@@ -918,5 +918,10 @@
  "Свій туман": "Névoa própria",
  "Густота туману": "Densidade da névoa",
  "Чистота води": "Clareza da água",
- "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Densidade da névoa no ar e clareza da água. 0 % de névoa: vê-se até ao fim."
+ "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Densidade da névoa no ar e clareza da água. 0 % de névoa: vê-se até ao fim.",
+ "Склеїти повтори": "Unir repetições",
+ "Інфо у підказках": "Info nas dicas",
+ "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "Mensagens iguais seguidas viram uma com contador (x2).",
+ "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "Na dica do item: durabilidade exata, quantos você tem e o id.",
+ "У тебе всього": "Você tem no total"
 }

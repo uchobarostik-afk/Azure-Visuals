@@ -918,5 +918,10 @@
  "Свій туман": "Özel sis",
  "Густота туману": "Sis yoğunluğu",
  "Чистота води": "Su berraklığı",
- "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Havadaki sis yoğunluğu ve su berraklığı. %0 sis: uç noktaya kadar görünür."
+ "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Havadaki sis yoğunluğu ve su berraklığı. %0 sis: uç noktaya kadar görünür.",
+ "Склеїти повтори": "Tekrarları birleştir",
+ "Інфо у підказках": "İpuçlarında bilgi",
+ "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "Arka arkaya aynı mesajlar sayaçlı tek mesaja birleşir (x2).",
+ "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "Eşya ipucunda: tam dayanıklılık, kaç tane olduğu ve id.",
+ "У тебе всього": "Toplam sende"
 }

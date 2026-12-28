@@ -88,7 +88,7 @@ public class MenuScreen extends Screen {
                     "infoBlock", "infoSession", "infoDistance", "infoDeaths", "infoMemory", "infoDirection", "infoDurability",
                     "infoEntities", "infoTargetDist"},
             {"showCapes", "capeAnim", "capesUrl", "petOn", "petType", "realDrop", "petDance", "petSkin", "accOn", "accModel", "accSlot", "accScale"},
-            {"recipeHints", "planPin", "userTimers", "pickupLog", "totemRemind", "hotbarWarn", "mentionAlert", "chatHighlight",
+            {"recipeHints", "chatCollapse", "tipExtras", "planPin", "userTimers", "pickupLog", "totemRemind", "hotbarWarn", "mentionAlert", "chatHighlight",
                     "timers"},
             {"updateCheck", "fpsPrompt", "favoritesOn", "notifySound", "notifyVolume", "toggleSneak", "dynFps", "nickHider", "lowFire",
                     "noHurtCam", "chatTime"}};
@@ -1189,17 +1189,18 @@ public class MenuScreen extends Screen {
     private void toolsTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
         String[][] items = {{"Підказки крафтів", "recipeHints"}, {"Планувальник у HUD", "planPin"}, {"Мої таймери", "userTimers"},
                 {"Лог підбору", "pickupLog"}, {"Нагад. тотем", "totemRemind"}, {"Міцність хотбар", "hotbarWarn"},
-                {"Згадки в чаті", "mentionAlert"}, {"Підсвітка чату", "chatHighlight"}, {"Таймери (HUD)", "timers"}};
-        grid(ctx, items, cx, y + 28, a, dt);
-        button(ctx, "Планувальник", cx, y + 142, 110, mx, my, a, () -> client.setScreen(new PlannerScreen(this)));
-        button(ctx, "Нотатки", cx + 116, y + 142, 110, mx, my, a, () -> client.setScreen(new NotesScreen(this)));
-        button(ctx, "Таймери: задати", cx, y + 164, 110, mx, my, a, () -> client.setScreen(new TimerScreen(this)));
-        button(ctx, "Журнал чату", cx + 116, y + 164, 110, mx, my, a, () -> client.setScreen(new ChatLogScreen()));
-        button(ctx, "Швидкі налаштування", cx, y + 186, 132, mx, my, a, () -> client.setScreen(new QuickScreen()));
+                {"Згадки в чаті", "mentionAlert"}, {"Підсвітка чату", "chatHighlight"}, {"Таймери (HUD)", "timers"},
+                {"Склеїти повтори", "chatCollapse"}, {"Інфо у підказках", "tipExtras"}};
+        int d = grid(ctx, items, cx, y + 28, a, dt) - 110;
+        button(ctx, "Планувальник", cx, y + d + 142, 110, mx, my, a, () -> client.setScreen(new PlannerScreen(this)));
+        button(ctx, "Нотатки", cx + 116, y + d + 142, 110, mx, my, a, () -> client.setScreen(new NotesScreen(this)));
+        button(ctx, "Таймери: задати", cx, y + d + 164, 110, mx, my, a, () -> client.setScreen(new TimerScreen(this)));
+        button(ctx, "Журнал чату", cx + 116, y + d + 164, 110, mx, my, a, () -> client.setScreen(new ChatLogScreen()));
+        button(ctx, "Швидкі налаштування", cx, y + d + 186, 132, mx, my, a, () -> client.setScreen(new QuickScreen()));
         String quickKey = rebinding == AzureVisuals.quickKeyBinding ? "натисни…"
                 : AzureVisuals.quickKeyBinding == null ? "—" : AzureVisuals.quickKeyBinding.getBoundKeyLocalizedText().getString();
-        button(ctx, quickKey, cx + 136, y + 186, 90, mx, my, a, () -> rebinding = AzureVisuals.quickKeyBinding);
-        note(ctx, "Лог підбору показується, поки тримаєш клавішу з вкладки «Клавіші». Швидкі налаштування закриваються тією ж клавішею, яку можна змінити праворуч або прямо на панелі.", cx, y + 212, a);
+        button(ctx, quickKey, cx + 136, y + d + 186, 90, mx, my, a, () -> rebinding = AzureVisuals.quickKeyBinding);
+        note(ctx, "Лог підбору показується, поки тримаєш клавішу з вкладки «Клавіші». Швидкі налаштування закриваються тією ж клавішею, яку можна змінити праворуч або прямо на панелі.", cx, y + d + 212, a);
     }
 
     private void systemTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {

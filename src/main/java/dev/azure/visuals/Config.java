@@ -52,6 +52,7 @@ public class Config {
     public int camDist = 100, camSide = 0, camUp = 0, outlineColor = 0, outlineWidth = 3;
     public boolean fogOn = false;
     public int fogDensity = 100, waterClarity = 100;
+    public boolean chatCollapse = false, tipExtras = false;
     public boolean accOn = false;
     public String accModel = "";
     public int accSlot = 0, accScale = 100;

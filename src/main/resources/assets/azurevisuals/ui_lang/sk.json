@@ -918,5 +918,10 @@
  "Свій туман": "Vlastná hmla",
  "Густота туману": "Hustota hmly",
  "Чистота води": "Čistota vody",
- "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Hustota hmly vo vzduchu a čistota vody. 0 % hmly: vidno až do konca."
+ "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Hustota hmly vo vzduchu a čistota vody. 0 % hmly: vidno až do konca.",
+ "Склеїти повтори": "Spájať opakovania",
+ "Інфо у підказках": "Info v popiskoch",
+ "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "Rovnaké správy za sebou sa spoja do jednej s počítadlom (x2).",
+ "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "V popisku predmetu: presná odolnosť, koľko ich máš a id.",
+ "У тебе всього": "Máš spolu"
 }

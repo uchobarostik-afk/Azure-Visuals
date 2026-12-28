@@ -918,5 +918,10 @@
  "Свій туман": "Własna mgła",
  "Густота туману": "Gęstość mgły",
  "Чистота води": "Czystość wody",
- "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Gęstość mgły w powietrzu i czystość wody. 0% mgły: widać do końca."
+ "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Gęstość mgły w powietrzu i czystość wody. 0% mgły: widać do końca.",
+ "Склеїти повтори": "Łącz powtórzenia",
+ "Інфо у підказках": "Info w podpowiedziach",
+ "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "Takie same wiadomości z rzędu łączą się w jedną z licznikiem (x2).",
+ "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "W podpowiedzi przedmiotu: dokładna wytrzymałość, ile masz i id.",
+ "У тебе всього": "Masz razem"
 }

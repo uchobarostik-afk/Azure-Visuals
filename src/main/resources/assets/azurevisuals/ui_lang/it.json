@@ -918,5 +918,10 @@
  "Свій туман": "Nebbia personale",
  "Густота туману": "Densità della nebbia",
  "Чистота води": "Limpidezza dell'acqua",
- "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Densità della nebbia nell'aria e limpidezza dell'acqua. 0 % di nebbia: si vede fino al limite."
+ "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Densità della nebbia nell'aria e limpidezza dell'acqua. 0 % di nebbia: si vede fino al limite.",
+ "Склеїти повтори": "Unisci ripetizioni",
+ "Інфо у підказках": "Info nei suggerimenti",
+ "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "I messaggi uguali di fila diventano uno con contatore (x2).",
+ "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "Nel suggerimento dell'oggetto: durabilità esatta, quanti ne hai e l'id.",
+ "У тебе всього": "In totale hai"
 }
