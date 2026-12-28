@@ -914,5 +914,9 @@
  "Відстань і зсув камери в третій особі: через плече, вище, далі.": "Odległość i przesunięcie kamery 3. osoby: przez ramię, wyżej, dalej.",
  "Свій колір і товщина контуру блока, на який дивишся.": "Własny kolor i grubość konturu bloku, na który patrzysz.",
  "Контур блока плавно змінює колір.": "Kontur bloku płynnie zmienia kolor.",
- "У режимі F3+B хітбокси мають колір за типом: гравці, вороги, тварини, предмети.": "W trybie F3+B hitboxy mają kolor według typu: gracze, wrogowie, zwierzęta, przedmioty."
+ "У режимі F3+B хітбокси мають колір за типом: гравці, вороги, тварини, предмети.": "W trybie F3+B hitboxy mają kolor według typu: gracze, wrogowie, zwierzęta, przedmioty.",
+ "Свій туман": "Własna mgła",
+ "Густота туману": "Gęstość mgły",
+ "Чистота води": "Czystość wody",
+ "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Gęstość mgły w powietrzu i czystość wody. 0% mgły: widać do końca."
 }

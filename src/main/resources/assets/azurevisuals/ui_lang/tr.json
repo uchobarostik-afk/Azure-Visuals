@@ -914,5 +914,9 @@
  "Відстань і зсув камери в третій особі: через плече, вище, далі.": "3. şahıs kamerasının mesafesi ve kayması: omuz üstünden, daha yüksek, daha uzak.",
  "Свій колір і товщина контуру блока, на який дивишся.": "Baktığın bloğun çerçevesi için kendi rengin ve kalınlığın.",
  "Контур блока плавно змінює колір.": "Blok çerçevesi yumuşakça renk değiştirir.",
- "У режимі F3+B хітбокси мають колір за типом: гравці, вороги, тварини, предмети.": "F3+B modunda hitbox'lar türe göre renklenir: oyuncular, düşmanlar, hayvanlar, eşyalar."
+ "У режимі F3+B хітбокси мають колір за типом: гравці, вороги, тварини, предмети.": "F3+B modunda hitbox'lar türe göre renklenir: oyuncular, düşmanlar, hayvanlar, eşyalar.",
+ "Свій туман": "Özel sis",
+ "Густота туману": "Sis yoğunluğu",
+ "Чистота води": "Su berraklığı",
+ "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Havadaki sis yoğunluğu ve su berraklığı. %0 sis: uç noktaya kadar görünür."
 }

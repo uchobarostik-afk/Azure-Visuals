@@ -914,5 +914,9 @@
  "Відстань і зсув камери в третій особі: через плече, вище, далі.": "Distance et décalage de la caméra 3e personne : par-dessus l'épaule, plus haut, plus loin.",
  "Свій колір і товщина контуру блока, на який дивишся.": "Couleur et épaisseur perso du contour du bloc regardé.",
  "Контур блока плавно змінює колір.": "Le contour du bloc change doucement de couleur.",
- "У режимі F3+B хітбокси мають колір за типом: гравці, вороги, тварини, предмети.": "En mode F3+B les hitbox sont colorées par type : joueurs, ennemis, animaux, objets."
+ "У режимі F3+B хітбокси мають колір за типом: гравці, вороги, тварини, предмети.": "En mode F3+B les hitbox sont colorées par type : joueurs, ennemis, animaux, objets.",
+ "Свій туман": "Brouillard perso",
+ "Густота туману": "Densité du brouillard",
+ "Чистота води": "Clarté de l'eau",
+ "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Densité du brouillard dans l'air et clarté de l'eau. 0 % de brouillard : on voit jusqu'au bout."
 }

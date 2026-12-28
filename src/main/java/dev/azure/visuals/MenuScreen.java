@@ -70,7 +70,7 @@ public class MenuScreen extends Screen {
                     "lowHpWarning", "targetInfo", "armorWarning", "notifications", "itemCounter", "combat", "notesOn", "speedGraph",
                     "durabilityHud", "hpColor", "hudSnap", "hudGrid", "positions", "hudScale", "hudTextScale"},
             {"trail", "jumpCircle", "chinaHat", "crosshair", "zoom", "economy", "smoothHotbar", "smoothInventory", "sprintFov",
-                    "overlay", "crosshairStyle", "overlayScale", "crosshairColor", "crosshairSize", "itemsFlat", "freelook", "betterCam", "camDist", "camSide", "camUp", "outlineOn", "outlineRainbow", "outlineColor", "outlineWidth", "hitColors", "fireflies", "leavesFx", "bubbles", "wakes", "atmoPower", "rainSplash", "snowFx",
+                    "overlay", "crosshairStyle", "overlayScale", "crosshairColor", "crosshairSize", "itemsFlat", "freelook", "betterCam", "camDist", "camSide", "camUp", "outlineOn", "outlineRainbow", "outlineColor", "outlineWidth", "hitColors", "fogOn", "fogDensity", "waterClarity", "fireflies", "leavesFx", "bubbles", "wakes", "atmoPower", "rainSplash", "snowFx",
                     "footprints", "screenDrops", "rainPower", "snowPower", "printPower", "dropPower"},
             {"navigation", "screenMarker", "waypointBeam", "waypointHud", "deathPoint", "eventCoords", "eventDim", "minimap",
                     "mapRotate", "mapMobs", "mapHeads", "mapBlocks", "mapShape", "mapFrame"},
@@ -995,7 +995,7 @@ public class MenuScreen extends Screen {
     private void cameraTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
         Config c = AzureVisuals.config;
         String[][] items = {{"Freelook", "freelook"}, {"Своя камера 3-ї особи", "betterCam"}, {"Контур блока", "outlineOn"},
-                {"Райдужний контур", "outlineRainbow"}, {"Кольорові хітбокси", "hitColors"}};
+                {"Райдужний контур", "outlineRainbow"}, {"Кольорові хітбокси", "hitColors"}, {"Свій туман", "fogOn"}};
         grid(ctx, items, cx, y + 28, a, dt);
         stepper(ctx, "Відстань камери", c.camDist + "%", cx, y + 98, mx, my, a,
                 () -> c.camDist = Math.max(30, c.camDist - 10), () -> c.camDist = Math.min(300, c.camDist + 10));
@@ -1007,7 +1007,11 @@ public class MenuScreen extends Screen {
                 cx, y + 168, 226, mx, my, a, () -> c.outlineColor = (c.outlineColor + 1) % HitParticles.COLOR_NAMES.length);
         stepper(ctx, "Товщина контуру", String.valueOf(c.outlineWidth), cx, y + 190, mx, my, a,
                 () -> c.outlineWidth = Math.max(1, c.outlineWidth - 1), () -> c.outlineWidth = Math.min(8, c.outlineWidth + 1));
-        note(ctx, "Freelook: тримай клавішу (Alt, змінюється у «Клавіші») і дивись навколо. Хітбокси видно після F3+B.", cx, y + 216, a);
+        stepper(ctx, "Густота туману", c.fogDensity + "%", cx, y + 212, mx, my, a,
+                () -> c.fogDensity = Math.max(0, c.fogDensity - 10), () -> c.fogDensity = Math.min(300, c.fogDensity + 10));
+        stepper(ctx, "Чистота води", c.waterClarity + "%", cx, y + 234, mx, my, a,
+                () -> c.waterClarity = Math.max(20, c.waterClarity - 10), () -> c.waterClarity = Math.min(400, c.waterClarity + 10));
+        note(ctx, "Freelook: тримай клавішу (Alt, змінюється у «Клавіші») і дивись навколо. Хітбокси видно після F3+B.", cx, y + 260, a);
     }
 
     private void atmoTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {

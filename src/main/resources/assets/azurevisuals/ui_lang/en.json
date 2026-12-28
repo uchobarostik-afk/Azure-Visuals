@@ -914,5 +914,9 @@
  "Відстань і зсув камери в третій особі: через плече, вище, далі.": "Distance and offset of the third person camera: over the shoulder, higher, farther.",
  "Свій колір і товщина контуру блока, на який дивишся.": "Own colour and width for the outline of the block you look at.",
  "Контур блока плавно змінює колір.": "The block outline smoothly changes colour.",
- "У режимі F3+B хітбокси мають колір за типом: гравці, вороги, тварини, предмети.": "In F3+B mode hitboxes are coloured by type: players, enemies, animals, items."
+ "У режимі F3+B хітбокси мають колір за типом: гравці, вороги, тварини, предмети.": "In F3+B mode hitboxes are coloured by type: players, enemies, animals, items.",
+ "Свій туман": "Custom fog",
+ "Густота туману": "Fog density",
+ "Чистота води": "Water clarity",
+ "Густота туману в повітрі та чистота води. 0% туману — видно до краю.": "Fog density in the air and water clarity. 0% fog: you see to the edge."
 }
