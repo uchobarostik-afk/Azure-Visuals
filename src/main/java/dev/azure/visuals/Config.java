@@ -53,6 +53,8 @@ public class Config {
     public boolean fogOn = false;
     public int fogDensity = 100, waterClarity = 100;
     public boolean chatCollapse = false, tipExtras = false;
+    public boolean crosshairDynamic = false, crosshairOnTarget = false, mapCave = false;
+    public boolean targetExtra = false;
     public boolean accOn = false;
     public String accModel = "";
     public int accSlot = 0, accScale = 100;

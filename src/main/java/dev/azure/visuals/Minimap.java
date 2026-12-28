@@ -118,7 +118,8 @@ public final class Minimap {
         }
         BlockPos.Mutable pos = new BlockPos.Mutable();
         BlockPos.Mutable below = new BlockPos.Mutable();
-        boolean nether = mc.world.getRegistryKey() == World.NETHER;
+        boolean nether = mc.world.getRegistryKey() == World.NETHER
+                || (AzureVisuals.config.mapCave && !mc.world.isSkyVisible(mc.player.getBlockPos()));
         for (int n = 0; n < ROWS_PER_TICK && row < AREA; n++, row++) {
             int z = scanZ - AREA / 2 + row;
             for (int col = 0; col < AREA; col++) {

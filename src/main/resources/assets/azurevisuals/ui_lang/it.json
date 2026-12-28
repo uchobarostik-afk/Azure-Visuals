@@ -923,5 +923,13 @@
  "Інфо у підказках": "Info nei suggerimenti",
  "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "I messaggi uguali di fila diventano uno con contatore (x2).",
  "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "Nel suggerimento dell'oggetto: durabilità esatta, quanti ne hai e l'id.",
- "У тебе всього": "In totale hai"
+ "У тебе всього": "In totale hai",
+ "Приціл динамічний": "Mirino dinamico",
+ "Колір на цілі": "Colore sul bersaglio",
+ "Режим печер": "Modalità grotte",
+ "Приціл розходиться, коли біжиш, стрибаєш чи б'єш. Потрібен «Свій приціл».": "Il mirino si apre quando corri, salti o colpisci. Serve «Mirino personale».",
+ "Приціл змінює колір на цілі: ворог червоний, гравець помаранчевий, тварина зелена.": "Il mirino cambia colore su un bersaglio: nemico rosso, giocatore arancione, animale verde.",
+ "Під землею мінікарта показує печеру навколо тебе, а не поверхню.": "Sottoterra la minimappa mostra la grotta intorno a te, non la superficie.",
+ "Дистанція й броня цілі": "Distanza e armatura del bersaglio",
+ "У панелі цілі: відстань до неї, очки броні та поглинання.": "Nel pannello del bersaglio: distanza, punti armatura e assorbimento."
 }

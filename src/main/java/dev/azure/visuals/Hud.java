@@ -73,6 +73,7 @@ public final class Hud {
     private static float targetHp, targetMax = 20f;
     private static LivingEntity lastShown;
     private static boolean targetGear;
+    private static String targetExtra = "";
     private static final ItemStack[] gear = {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY,
             ItemStack.EMPTY, ItemStack.EMPTY};
 
@@ -283,6 +284,8 @@ public final class Hud {
                 targetName = shown.getName().getString();
                 targetHp = shown.getHealth();
                 targetMax = shown.getMaxHealth();
+                targetExtra = String.format(java.util.Locale.ROOT, "%.1f м  |  %d", mc.player.distanceTo(shown), shown.getArmor())
+                        + (shown.getAbsorptionAmount() > 0 ? String.format(java.util.Locale.ROOT, "  |  +%.1f", shown.getAbsorptionAmount()) : "");
                 EquipmentSlot[] order = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET,
                         EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND};
                 targetGear = false;
@@ -297,7 +300,8 @@ public final class Hud {
             float goal = visible ? 1f : 0f;
             targetAnim = c.animations ? targetAnim + (goal - targetAnim) * Math.min(1f, frameTime * 12f) : goal;
             if (targetAnim > 0.05f) {
-                int boxH = c.inspect && targetGear ? 58 : 36;
+                int ey = c.targetExtra ? 12 : 0;
+                int boxH = (c.inspect && targetGear ? 58 : 36) + ey;
                 int[] b = place(ctx, "target", sw / 2 + 20, sh / 2 + 20, 140, boxH);
                 float health = Math.max(0f, Math.min(1f, targetHp / targetMax));
                 shownHealth += (health - shownHealth) * Math.min(1f, frameTime * 8f);
@@ -326,13 +330,16 @@ public final class Hud {
                 ctx.getMatrices().popMatrix();
                 ctx.fill(x + 8, y + 19, x + 132, y + 23, Theme.fade(0xFF273244, al));
                 ctx.fill(x + 8, y + 19, x + 8 + (int) (124 * shownHealth), y + 23, Theme.fade(hpColor, al));
+                if (c.targetExtra) {
+                    ctx.drawText(font, targetExtra, x + 8, y + 27, Theme.fade(Theme.MUTED, al), false);
+                }
                 if (c.inspect && targetGear) {
                     for (int i = 0; i < gear.length; i++) {
                         int gx = x + 6 + i * 22;
-                        ctx.fill(gx - 1, y + 29, gx + 17, y + 47, Theme.fade(0x30FFFFFF, al));
-                        ctx.drawItem(gear[i], gx, y + 30);
+                        ctx.fill(gx - 1, y + 29 + ey, gx + 17, y + 47 + ey, Theme.fade(0x30FFFFFF, al));
+                        ctx.drawItem(gear[i], gx, y + 30 + ey);
                         if (i < 4 && !gear[i].isEmpty() && c.friendTint && c.isFriend(targetName)) {
-                            ctx.fill(gx, y + 30, gx + 16, y + 46, Theme.fade(0xFF000000 | c.friendRgb(targetName), 0.55f * al));
+                            ctx.fill(gx, y + 30 + ey, gx + 16, y + 46 + ey, Theme.fade(0xFF000000 | c.friendRgb(targetName), 0.55f * al));
                         }
                     }
                 }
@@ -485,6 +492,8 @@ public final class Hud {
         ctx.drawCenteredTextWithShadow(font, label, x + w / 2, y + 6, Theme.TEXT);
     }
 
+    private static float crossSpread;
+
     static void crosshair(DrawContext ctx) {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (!mc.options.getPerspective().isFirstPerson()) return;
@@ -492,6 +501,21 @@ public final class Hud {
         int x = ctx.getScaledWindowWidth() / 2;
         int y = ctx.getScaledWindowHeight() / 2;
         int color = 0xFF000000 | HitParticles.paletteRgb(c.crosshairColor);
+        if (c.crosshairOnTarget && mc.targetedEntity != null) {
+            color = mc.targetedEntity instanceof net.minecraft.entity.mob.Monster ? 0xFFFF5555
+                    : mc.targetedEntity instanceof net.minecraft.entity.player.PlayerEntity ? 0xFFFFAA33
+                    : mc.targetedEntity instanceof net.minecraft.entity.LivingEntity ? 0xFF55FF55 : color;
+        }
+        if (c.crosshairDynamic && mc.player != null) {
+            double speed = mc.player.getVelocity().horizontalLength();
+            float want = (float) Math.min(5.0, speed * 18.0);
+            if (mc.player.isSprinting()) want += 2f;
+            if (!mc.player.isOnGround()) want += 3f;
+            if (mc.player.handSwinging) want += 2f;
+            crossSpread += (want - crossSpread) * 0.25f;
+        } else {
+            crossSpread = 0f;
+        }
         int size = Math.floorMod(c.crosshairSize, 4);
         int arm = new int[]{4, 6, 8, 11}[size];
         int dot = new int[]{1, 1, 2, 2}[size];
@@ -500,7 +524,7 @@ public final class Hud {
             ctx.fill(x - dot, y - dot, x + dot + 1, y + dot + 1, color);
             return;
         }
-        int gap = style == 2 ? 0 : 2 + size / 2;
+        int gap = (style == 2 ? 0 : 2 + size / 2) + Math.round(crossSpread);
         ctx.fill(x - gap - arm, y, x - gap, y + 1, color);
         ctx.fill(x + gap + 1, y, x + gap + arm + 1, y + 1, color);
         ctx.fill(x, y - gap - arm, x + 1, y - gap, color);

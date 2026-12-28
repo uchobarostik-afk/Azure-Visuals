@@ -923,5 +923,13 @@
  "Інфо у підказках": "Infos dans les infobulles",
  "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "Les messages identiques à la suite sont fusionnés avec un compteur (x2).",
  "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "Dans l'infobulle : durabilité exacte, combien tu en as et l'id.",
- "У тебе всього": "Tu en as au total"
+ "У тебе всього": "Tu en as au total",
+ "Приціл динамічний": "Réticule dynamique",
+ "Колір на цілі": "Couleur sur la cible",
+ "Режим печер": "Mode grottes",
+ "Приціл розходиться, коли біжиш, стрибаєш чи б'єш. Потрібен «Свій приціл».": "Le réticule s'écarte quand tu cours, sautes ou frappes. Nécessite «Réticule perso».",
+ "Приціл змінює колір на цілі: ворог червоний, гравець помаранчевий, тварина зелена.": "Le réticule change de couleur sur une cible : ennemi rouge, joueur orange, animal vert.",
+ "Під землею мінікарта показує печеру навколо тебе, а не поверхню.": "Sous terre la minicarte montre la grotte autour de toi, pas la surface.",
+ "Дистанція й броня цілі": "Distance et armure de la cible",
+ "У панелі цілі: відстань до неї, очки броні та поглинання.": "Dans le panneau de cible : distance, points d'armure et absorption."
 }

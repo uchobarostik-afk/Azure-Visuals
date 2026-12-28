@@ -67,10 +67,10 @@ public class MenuScreen extends Screen {
     /** Settings that each tab's "Скинути" puts back to the default. Saved lists and notes are not touched. */
     private static final String[][] TAB_RESET = {
             {"watermark", "fps", "coords", "effects", "armor", "targetHud", "inspect", "keystrokes", "clock", "speed",
-                    "lowHpWarning", "targetInfo", "armorWarning", "notifications", "itemCounter", "combat", "notesOn", "speedGraph",
+                    "lowHpWarning", "targetInfo", "targetExtra", "armorWarning", "notifications", "itemCounter", "combat", "notesOn", "speedGraph",
                     "durabilityHud", "hpColor", "hudSnap", "hudGrid", "positions", "hudScale", "hudTextScale"},
             {"trail", "jumpCircle", "chinaHat", "crosshair", "zoom", "economy", "smoothHotbar", "smoothInventory", "sprintFov",
-                    "overlay", "crosshairStyle", "overlayScale", "crosshairColor", "crosshairSize", "itemsFlat", "freelook", "betterCam", "camDist", "camSide", "camUp", "outlineOn", "outlineRainbow", "outlineColor", "outlineWidth", "hitColors", "fogOn", "fogDensity", "waterClarity", "fireflies", "leavesFx", "bubbles", "wakes", "atmoPower", "rainSplash", "snowFx",
+                    "overlay", "crosshairStyle", "overlayScale", "crosshairColor", "crosshairSize", "crosshairDynamic", "crosshairOnTarget", "itemsFlat", "freelook", "betterCam", "camDist", "camSide", "camUp", "outlineOn", "outlineRainbow", "outlineColor", "outlineWidth", "hitColors", "fogOn", "fogDensity", "waterClarity", "fireflies", "leavesFx", "bubbles", "wakes", "atmoPower", "rainSplash", "snowFx",
                     "footprints", "screenDrops", "rainPower", "snowPower", "printPower", "dropPower"},
             {"navigation", "screenMarker", "waypointBeam", "waypointHud", "deathPoint", "eventCoords", "eventDim", "minimap",
                     "mapRotate", "mapMobs", "mapHeads", "mapBlocks", "mapShape", "mapFrame"},
@@ -572,7 +572,7 @@ public class MenuScreen extends Screen {
                 {"Броня", "armor"}, {"Годинник", "clock"}, {"Швидкість", "speed"}, {"Графік пінгу", "speedGraph"},
                 {"Бій і ціль", ""},
                 {"Target HUD", "targetHud"}, {"Одяг у Target", "inspect"}, {"CPS і комбо", "combat"},
-                {"Кольорове HP", "hpColor"}, {"Міцність (HUD)", "durabilityHud"}, {"Мало HP", "lowHpWarning"}, {"Блок/моб у цілі", "targetInfo"},
+                {"Кольорове HP", "hpColor"}, {"Міцність (HUD)", "durabilityHud"}, {"Мало HP", "lowHpWarning"}, {"Блок/моб у цілі", "targetInfo"}, {"Дистанція й броня цілі", "targetExtra"},
                 {"Інше", ""},
                 {"Клавіші", "keystrokes"}, {"Знос броні", "armorWarning"}, {"Сповіщення", "notifications"},
                 {"Предмети", "itemCounter"}, {"Нотатки", "notesOn"}, {"Прилипання HUD", "hudSnap"}};
@@ -588,20 +588,20 @@ public class MenuScreen extends Screen {
         String[][] items = {
                 {"Слід", "trail"}, {"Коло стрибка", "jumpCircle"}, {"China hat", "chinaHat"}, {"Свій приціл", "crosshair"},
                 {"Зум", "zoom"}, {"Економ FPS", "economy"}, {"Плавн. хотбар", "smoothHotbar"}, {"Плавн. інвентар", "smoothInventory"},
-                {"FOV спринту", "sprintFov"}, {"Картинка", "overlay"}};
-        grid(ctx, items, cx, y + 28, a, dt);
+                {"FOV спринту", "sprintFov"}, {"Картинка", "overlay"}, {"Приціл динамічний", "crosshairDynamic"}, {"Колір на цілі", "crosshairOnTarget"}};
+        int d = grid(ctx, items, cx, y + 28, a, dt) - 110;
         String[] styles = {"Хрест", "Крапка", "Хрест із крапкою"};
-        button(ctx, "Приціл: " + styles[Math.floorMod(c.crosshairStyle, 3)], cx, y + 142, 226, mx, my, a,
+        button(ctx, "Приціл: " + styles[Math.floorMod(c.crosshairStyle, 3)], cx, y + d + 142, 226, mx, my, a,
                 () -> c.crosshairStyle = (c.crosshairStyle + 1) % 3);
         button(ctx, "Колір: " + HitParticles.COLOR_NAMES[Math.floorMod(c.crosshairColor, HitParticles.COLOR_NAMES.length)],
-                cx, y + 164, 110, mx, my, a, () -> c.crosshairColor = (c.crosshairColor + 1) % HitParticles.COLOR_NAMES.length);
+                cx, y + d + 164, 110, mx, my, a, () -> c.crosshairColor = (c.crosshairColor + 1) % HitParticles.COLOR_NAMES.length);
         String[] sizes = {"Малий", "Середній", "Великий", "Дуже великий"};
-        button(ctx, "Розмір: " + sizes[Math.floorMod(c.crosshairSize, 4)], cx + 116, y + 164, 110, mx, my, a,
+        button(ctx, "Розмір: " + sizes[Math.floorMod(c.crosshairSize, 4)], cx + 116, y + d + 164, 110, mx, my, a,
                 () -> c.crosshairSize = (c.crosshairSize + 1) % 4);
-        button(ctx, "Оновити картинку", cx, y + 186, 110, mx, my, a, () -> Extras.notify(Overlay.reload()));
-        button(ctx, "Розмір: " + c.overlayScale + "%", cx + 116, y + 186, 110, mx, my, a,
+        button(ctx, "Оновити картинку", cx, y + d + 186, 110, mx, my, a, () -> Extras.notify(Overlay.reload()));
+        button(ctx, "Розмір: " + c.overlayScale + "%", cx + 116, y + d + 186, 110, mx, my, a,
                 () -> c.overlayScale = c.overlayScale >= 200 ? 50 : c.overlayScale + 25);
-        note(ctx, "Картинка береться з файлу config/azurevisuals/overlay.png", cx, y + 210, a);
+        note(ctx, "Картинка береться з файлу config/azurevisuals/overlay.png", cx, y + d + 210, a);
     }
 
     private void waypointTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
@@ -642,7 +642,7 @@ public class MenuScreen extends Screen {
 
     private void minimapTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
         Config c = AzureVisuals.config;
-        String[][] items = {{"Мінікарта", "minimap"}, {"Крутити карту", "mapRotate"}, {"Радар мобів", "mapMobs"}, {"Голови мобів", "mapHeads"}};
+        String[][] items = {{"Мінікарта", "minimap"}, {"Крутити карту", "mapRotate"}, {"Радар мобів", "mapMobs"}, {"Голови мобів", "mapHeads"}, {"Режим печер", "mapCave"}};
         grid(ctx, items, cx, y + 52, a, dt);
         button(ctx, "Масштаб: " + Minimap.blocks() + " бл.", cx, y + 102, 110, mx, my, a, () -> {
             int[] steps = {40, 64, 88, 112};

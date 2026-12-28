@@ -923,5 +923,13 @@
  "Інфо у підказках": "İpuçlarında bilgi",
  "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "Arka arkaya aynı mesajlar sayaçlı tek mesaja birleşir (x2).",
  "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "Eşya ipucunda: tam dayanıklılık, kaç tane olduğu ve id.",
- "У тебе всього": "Toplam sende"
+ "У тебе всього": "Toplam sende",
+ "Приціл динамічний": "Dinamik nişangâh",
+ "Колір на цілі": "Hedefte renk",
+ "Режим печер": "Mağara modu",
+ "Приціл розходиться, коли біжиш, стрибаєш чи б'єш. Потрібен «Свій приціл».": "Koşarken, zıplarken veya vururken nişangâh açılır. «Özel nişangâh» gerekir.",
+ "Приціл змінює колір на цілі: ворог червоний, гравець помаранчевий, тварина зелена.": "Nişangâh hedefte renk değiştirir: düşman kırmızı, oyuncu turuncu, hayvan yeşil.",
+ "Під землею мінікарта показує печеру навколо тебе, а не поверхню.": "Yeraltında mini harita yüzeyi değil, çevrendeki mağarayı gösterir.",
+ "Дистанція й броня цілі": "Hedef mesafesi ve zırhı",
+ "У панелі цілі: відстань до неї, очки броні та поглинання.": "Hedef panelinde: mesafe, zırh puanı ve emilim."
 }

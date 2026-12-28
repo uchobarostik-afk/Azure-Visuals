@@ -923,5 +923,13 @@
  "Інфо у підказках": "Info nas dicas",
  "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "Mensagens iguais seguidas viram uma com contador (x2).",
  "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "Na dica do item: durabilidade exata, quantos você tem e o id.",
- "У тебе всього": "Você tem no total"
+ "У тебе всього": "Você tem no total",
+ "Приціл динамічний": "Mira dinâmica",
+ "Колір на цілі": "Cor no alvo",
+ "Режим печер": "Modo cavernas",
+ "Приціл розходиться, коли біжиш, стрибаєш чи б'єш. Потрібен «Свій приціл».": "A mira se abre quando você corre, pula ou bate. Precisa de «Mira própria».",
+ "Приціл змінює колір на цілі: ворог червоний, гравець помаранчевий, тварина зелена.": "A mira muda de cor sobre um alvo: inimigo vermelho, jogador laranja, animal verde.",
+ "Під землею мінікарта показує печеру навколо тебе, а не поверхню.": "No subsolo o minimapa mostra a caverna ao seu redor, não a superfície.",
+ "Дистанція й броня цілі": "Distância e armadura do alvo",
+ "У панелі цілі: відстань до неї, очки броні та поглинання.": "No painel do alvo: distância, pontos de armadura e absorção."
 }

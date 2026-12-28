@@ -923,5 +923,13 @@
  "Інфо у підказках": "Info en descripciones",
  "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "Los mensajes iguales seguidos se unen en uno con contador (x2).",
  "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "En la descripción del objeto: durabilidad exacta, cuántos tienes y el id.",
- "У тебе всього": "Tienes en total"
+ "У тебе всього": "Tienes en total",
+ "Приціл динамічний": "Mira dinámica",
+ "Колір на цілі": "Color en el objetivo",
+ "Режим печер": "Modo cuevas",
+ "Приціл розходиться, коли біжиш, стрибаєш чи б'єш. Потрібен «Свій приціл».": "La mira se abre cuando corres, saltas o golpeas. Necesita «Mira propia».",
+ "Приціл змінює колір на цілі: ворог червоний, гравець помаранчевий, тварина зелена.": "La mira cambia de color sobre un objetivo: enemigo rojo, jugador naranja, animal verde.",
+ "Під землею мінікарта показує печеру навколо тебе, а не поверхню.": "Bajo tierra el minimapa muestra la cueva a tu alrededor, no la superficie.",
+ "Дистанція й броня цілі": "Distancia y armadura del objetivo",
+ "У панелі цілі: відстань до неї, очки броні та поглинання.": "En el panel del objetivo: distancia, puntos de armadura y absorción."
 }

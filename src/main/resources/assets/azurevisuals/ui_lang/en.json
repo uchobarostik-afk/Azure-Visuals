@@ -923,5 +923,13 @@
  "Інфо у підказках": "Info in tooltips",
  "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "Equal messages in a row are merged into one with a counter (x2).",
  "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "In the item tooltip: exact durability, how many you have and the id.",
- "У тебе всього": "You have in total"
+ "У тебе всього": "You have in total",
+ "Приціл динамічний": "Dynamic crosshair",
+ "Колір на цілі": "Colour on target",
+ "Режим печер": "Cave mode",
+ "Приціл розходиться, коли біжиш, стрибаєш чи б'єш. Потрібен «Свій приціл».": "The crosshair spreads when you run, jump or hit. Needs «Custom crosshair».",
+ "Приціл змінює колір на цілі: ворог червоний, гравець помаранчевий, тварина зелена.": "The crosshair changes colour on a target: enemy red, player orange, animal green.",
+ "Під землею мінікарта показує печеру навколо тебе, а не поверхню.": "Underground the minimap shows the cave around you, not the surface.",
+ "Дистанція й броня цілі": "Target distance and armor",
+ "У панелі цілі: відстань до неї, очки броні та поглинання.": "In the target panel: distance to it, armor points and absorption."
 }

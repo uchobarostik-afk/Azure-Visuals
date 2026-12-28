@@ -923,5 +923,13 @@
  "Інфо у підказках": "Info w podpowiedziach",
  "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "Takie same wiadomości z rzędu łączą się w jedną z licznikiem (x2).",
  "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "W podpowiedzi przedmiotu: dokładna wytrzymałość, ile masz i id.",
- "У тебе всього": "Masz razem"
+ "У тебе всього": "Masz razem",
+ "Приціл динамічний": "Dynamiczny celownik",
+ "Колір на цілі": "Kolor na celu",
+ "Режим печер": "Tryb jaskiń",
+ "Приціл розходиться, коли біжиш, стрибаєш чи б'єш. Потрібен «Свій приціл».": "Celownik rozszerza się, gdy biegniesz, skaczesz lub bijesz. Wymaga «Własny celownik».",
+ "Приціл змінює колір на цілі: ворог червоний, гравець помаранчевий, тварина зелена.": "Celownik zmienia kolor na celu: wróg czerwony, gracz pomarańczowy, zwierzę zielone.",
+ "Під землею мінікарта показує печеру навколо тебе, а не поверхню.": "Pod ziemią minimapa pokazuje jaskinię wokół ciebie, a nie powierzchnię.",
+ "Дистанція й броня цілі": "Dystans i pancerz celu",
+ "У панелі цілі: відстань до неї, очки броні та поглинання.": "W panelu celu: odległość, punkty pancerza i absorpcja."
 }

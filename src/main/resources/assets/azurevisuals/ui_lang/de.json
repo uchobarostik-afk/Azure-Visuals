@@ -923,5 +923,13 @@
  "Інфо у підказках": "Infos in Tooltips",
  "Однакові повідомлення підряд склеюються в одне з лічильником (x2).": "Gleiche Nachrichten hintereinander werden zu einer mit Zähler (x2).",
  "У підказці предмета: міцність у числах, скільки таких у тебе й назва-id.": "Im Item-Tooltip: genaue Haltbarkeit, wie viele du hast und die ID.",
- "У тебе всього": "Du hast insgesamt"
+ "У тебе всього": "Du hast insgesamt",
+ "Приціл динамічний": "Dynamisches Fadenkreuz",
+ "Колір на цілі": "Farbe auf Ziel",
+ "Режим печер": "Höhlenmodus",
+ "Приціл розходиться, коли біжиш, стрибаєш чи б'єш. Потрібен «Свій приціл».": "Das Fadenkreuz weitet sich beim Rennen, Springen oder Schlagen. Braucht «Eigenes Fadenkreuz».",
+ "Приціл змінює колір на цілі: ворог червоний, гравець помаранчевий, тварина зелена.": "Das Fadenkreuz wechselt auf einem Ziel die Farbe: Feind rot, Spieler orange, Tier grün.",
+ "Під землею мінікарта показує печеру навколо тебе, а не поверхню.": "Unter der Erde zeigt die Minikarte die Höhle um dich, nicht die Oberfläche.",
+ "Дистанція й броня цілі": "Distanz und Rüstung des Ziels",
+ "У панелі цілі: відстань до неї, очки броні та поглинання.": "Im Zielpanel: Entfernung, Rüstungspunkte und Absorption."
 }
