@@ -24,9 +24,11 @@ public class MenuScreen extends Screen {
     private static int tab = 0;
     private static int sub = 0;
     private static final int SLIDER_OFFSET = 14, SLIDER_WIDTH = 180;
+    private static final int NV_OFFSET = 34, NV_WIDTH = 160;
 
     private final int[] sliderY = new int[3];
     private int draggingSlider = -1;
+    private int nvSliderY;
 
     private record Zone(int x, int y, int w, int h, Runnable action, Runnable right) {
         Zone(int x, int y, int w, int h, Runnable action) {
@@ -83,12 +85,12 @@ public class MenuScreen extends Screen {
                     "particleAmount", "particleColor", "particleAlpha", "swingStyle", "hitSound", "killSound", "killVolume",
                     "particleAnim", "hitTrail", "hitGlow", "damageColor"},
             {"timeMode", "customTime", "weatherMode", "autoSprint", "toolWarning", "elytraWarning", "fullWarning",
-                    "hungerWarning", "breakReminder", "skyColor", "cloudColor", "starMode", "fogMatch", "nightVision"},
+                    "hungerWarning", "breakReminder", "skyColor", "cloudColor", "starMode", "fogMatch", "nightVision", "nvPower"},
             {"infoBiome", "infoLight", "infoChunk", "infoDay", "infoNether", "infoSaturation", "infoSlots", "infoHeld",
                     "infoBlock", "infoSession", "infoDistance", "infoDeaths", "infoMemory", "infoDirection", "infoDurability",
                     "infoEntities", "infoTargetDist"},
             {"showCapes", "capeAnim", "capesUrl", "petOn", "petType", "realDrop", "petDance", "petSkin", "accOn", "accModel", "accSlot", "accScale"},
-            {"recipeHints", "chatCollapse", "tipExtras", "planPin", "userTimers", "pickupLog", "totemRemind", "hotbarWarn", "mentionAlert", "chatHighlight",
+            {"recipeHints", "chatCollapse", "layoutFix", "tipExtras", "planPin", "userTimers", "pickupLog", "totemRemind", "hotbarWarn", "mentionAlert", "chatHighlight",
                     "timers"},
             {"updateCheck", "fpsPrompt", "favoritesOn", "notifySound", "notifyVolume", "toggleSneak", "dynFps", "nickHider", "lowFire",
                     "noHurtCam", "chatTime"}};
@@ -1139,12 +1141,18 @@ public class MenuScreen extends Screen {
                 () -> c.skyColor = (c.skyColor + 1) % Tweaks.SKY_NAMES.length);
         button(ctx, "Хмари: " + Tweaks.CLOUD_NAMES[Math.floorMod(c.cloudColor, Tweaks.CLOUD_NAMES.length)], cx + 116, y + 226, 110,
                 mx, my, a, () -> c.cloudColor = (c.cloudColor + 1) % Tweaks.CLOUD_NAMES.length);
-        button(ctx, "Зірки: " + Tweaks.STAR_NAMES[Math.floorMod(c.starMode, Tweaks.STAR_NAMES.length)], cx, y + 248, 110, mx, my, a,
+        button(ctx, "Зірки: " + Tweaks.STAR_NAMES[Math.floorMod(c.starMode, Tweaks.STAR_NAMES.length)], cx, y + 248, 226, mx, my, a,
                 () -> c.starMode = (c.starMode + 1) % Tweaks.STAR_NAMES.length);
         String[] nv = {"Вимк", "Темрява", "Завжди"};
-        button(ctx, "Зір: " + nv[Math.floorMod(c.nightVision, 3)], cx + 116, y + 248, 110, mx, my, a,
+        button(ctx, "Fullbright: " + nv[Math.floorMod(c.nightVision, 3)], cx, y + 270, 226, mx, my, a,
                 () -> c.nightVision = (c.nightVision + 1) % 3);
-        note(ctx, "Лише в твоїй грі. Зір без зілля: «Темрява» вмикається, коли темно.", cx, y + 270, a);
+        nvSliderY = y + 292;
+        text(ctx, "Сила", cx, nvSliderY + 1, Theme.MUTED, a);
+        Theme.round(ctx, cx + NV_OFFSET, nvSliderY + 3, NV_WIDTH, 4, 2, Theme.fade(0xFF3A4557, a));
+        int power = Math.max(10, Math.min(100, c.nvPower));
+        Theme.round(ctx, cx + NV_OFFSET + (power - 10) * NV_WIDTH / 90 - 3, nvSliderY + 1, 7, 8, 3, Theme.fade(Theme.accent(), a));
+        text(ctx, power + "%", cx + NV_OFFSET + NV_WIDTH + 8, nvSliderY + 1, Theme.TEXT, a);
+        note(ctx, "Лише в твоїй грі. Fullbright працює без зілля й вмикається плавно.", cx, y + 308, a);
     }
 
     private void infoTab(DrawContext ctx, int cx, int y, float a, float dt) {
@@ -1190,7 +1198,8 @@ public class MenuScreen extends Screen {
         String[][] items = {{"Підказки крафтів", "recipeHints"}, {"Планувальник у HUD", "planPin"}, {"Мої таймери", "userTimers"},
                 {"Лог підбору", "pickupLog"}, {"Нагад. тотем", "totemRemind"}, {"Міцність хотбар", "hotbarWarn"},
                 {"Згадки в чаті", "mentionAlert"}, {"Підсвітка чату", "chatHighlight"}, {"Таймери (HUD)", "timers"},
-                {"Склеїти повтори", "chatCollapse"}, {"Інфо у підказках", "tipExtras"}};
+                {"Склеїти повтори", "chatCollapse"}, {"Інфо у підказках", "tipExtras"},
+                {"Розкладка команд", "layoutFix"}};
         int d = grid(ctx, items, cx, y + 28, a, dt) - 110;
         button(ctx, "Планувальник", cx, y + d + 142, 110, mx, my, a, () -> client.setScreen(new PlannerScreen(this)));
         button(ctx, "Нотатки", cx + 116, y + d + 142, 110, mx, my, a, () -> client.setScreen(new NotesScreen(this)));
@@ -1253,6 +1262,11 @@ public class MenuScreen extends Screen {
     }
 
     private boolean setSlider(double mx, int channel) {
+        if (channel == 3) {
+            double at = (mx - (left() + SIDE + 8 + NV_OFFSET)) / NV_WIDTH;
+            AzureVisuals.config.nvPower = 10 + (int) Math.round(Math.max(0, Math.min(1, at)) * 90);
+            return true;
+        }
         int start = left() + SIDE + 8 + SLIDER_OFFSET;
         int value = (int) Math.round((mx - start) * 255.0 / SLIDER_WIDTH);
         value = Math.max(0, Math.min(255, value));
@@ -1440,6 +1454,10 @@ public class MenuScreen extends Screen {
         }
         if (click.button() == 0) {
             if (rebinding != null) rebinding = null;
+            if (tab == 8 && inside(lx, ly, left() + SIDE + 8 + NV_OFFSET - 4, nvSliderY, NV_WIDTH + 8, 11)) {
+                draggingSlider = 3;
+                return setSlider(lx, 3);
+            }
             if (tab == 5) {
                 int start = left() + SIDE + 8 + SLIDER_OFFSET;
                 for (int i = 0; i < 3; i++) {

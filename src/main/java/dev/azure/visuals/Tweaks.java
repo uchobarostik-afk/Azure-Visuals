@@ -56,13 +56,29 @@ public final class Tweaks {
     private static final Map<Screen, Long> OPENED = new WeakHashMap<>();
 
     private static int nvTicks;
+    private static float nvLevel, nvPrev;
+    private static boolean nvOurs;
 
-    /** Night vision without a potion: a hidden effect that only exists on this client. */
+    /** How bright our own night vision is right now (0 to 1), or -1 when the effect is not ours. */
+    public static float nightVisionStrength(float tickProgress) {
+        return nvOurs ? nvPrev + (nvLevel - nvPrev) * tickProgress : -1f;
+    }
+
+    /** Fullbright without a potion: a hidden effect that only exists on this client, faded in and out. */
     static void nightVisionTick(MinecraftClient mc) {
-        if (mc.world == null || mc.player == null) return;
+        if (mc.world == null || mc.player == null) {
+            nvLevel = nvPrev = 0f;
+            nvOurs = false;
+            return;
+        }
         int mode = Math.floorMod(AzureVisuals.config.nightVision, 3);
         StatusEffectInstance current = mc.player.getStatusEffect(StatusEffects.NIGHT_VISION);
-        if (current != null && current.shouldShowIcon()) return; // a real potion or beacon
+        if (current != null && current.shouldShowIcon()) { // a real potion or beacon
+            nvLevel = nvPrev = 0f;
+            nvOurs = false;
+            return;
+        }
+        if (current == null) nvLevel = nvPrev = 0f; // gone after death or a world change
         boolean want = mode == 2;
         if (mode == 1) {
             net.minecraft.util.math.BlockPos pos = mc.player.getBlockPos();
@@ -72,13 +88,18 @@ public final class Tweaks {
             boolean night = day > 13000 && day < 23000;
             want = block < 8 && (sky < 8 || night);
         }
-        if (want) {
+        float goal = want ? Math.max(10, Math.min(100, AzureVisuals.config.nvPower)) / 100f : 0f;
+        nvPrev = nvLevel;
+        nvLevel += Math.max(-0.06f, Math.min(0.06f, goal - nvLevel));
+        if (want || (nvOurs && nvLevel > 0.001f)) {
             if (current == null || current.getDuration() < 400 || ++nvTicks >= 20) {
                 nvTicks = 0;
                 mc.player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 1200, 0, false, false, false));
             }
-        } else if (current != null) {
+            nvOurs = true;
+        } else if (nvOurs) {
             mc.player.removeStatusEffect(StatusEffects.NIGHT_VISION);
+            nvOurs = false;
         }
     }
 

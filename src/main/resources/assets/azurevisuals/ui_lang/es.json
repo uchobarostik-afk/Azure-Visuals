@@ -931,5 +931,9 @@
  "Приціл змінює колір на цілі: ворог червоний, гравець помаранчевий, тварина зелена.": "La mira cambia de color sobre un objetivo: enemigo rojo, jugador naranja, animal verde.",
  "Під землею мінікарта показує печеру навколо тебе, а не поверхню.": "Bajo tierra el minimapa muestra la cueva a tu alrededor, no la superficie.",
  "Дистанція й броня цілі": "Distancia y armadura del objetivo",
- "У панелі цілі: відстань до неї, очки броні та поглинання.": "En el panel del objetivo: distancia, puntos de armadura y absorción."
+ "У панелі цілі: відстань до неї, очки броні та поглинання.": "En el panel del objetivo: distancia, puntos de armadura y absorción.",
+ "Розкладка команд": "Teclado en comandos",
+ "Команду, набрану українською розкладкою, перед відправкою переводить в англійську.": "Un comando escrito con el teclado ucraniano se convierte a inglés antes de enviarlo.",
+ "Лише в твоїй грі. Fullbright працює без зілля й вмикається плавно.": "Solo en tu juego. Fullbright funciona sin pociones y se activa suavemente.",
+ "Fullbright": "Fullbright"
 }

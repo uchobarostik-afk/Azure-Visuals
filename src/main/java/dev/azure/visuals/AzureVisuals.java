@@ -40,6 +40,29 @@ public class AzureVisuals implements ClientModInitializer {
     private final Set<Integer> heldKeys = new HashSet<>();
     private int commandCooldown;
 
+    /** A command typed in the wrong keyboard layout is turned back into English before it is sent. */
+    private static void registerLayoutFix() {
+        net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents.MODIFY_COMMAND.register(command -> {
+            String fixed = fixLayout(command);
+            return fixed == null ? command : fixed;
+        });
+        // "/" typed on a Ukrainian layout comes out as ".", so the game thinks it is a chat message
+        net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents.ALLOW_CHAT.register(message -> {
+            if (!message.startsWith(".")) return true;
+            String fixed = fixLayout(message.substring(1));
+            if (fixed == null) return true;
+            net.minecraft.client.MinecraftClient.getInstance().player.networkHandler.sendChatCommand(fixed);
+            return false;
+        });
+    }
+
+    private static String fixLayout(String command) {
+        net.minecraft.client.MinecraftClient mc = net.minecraft.client.MinecraftClient.getInstance();
+        if (config == null || !config.layoutFix || mc.player == null) return null;
+        var root = mc.player.networkHandler.getCommandDispatcher().getRoot();
+        return LayoutFix.fix(command, name -> root.getChild(name) != null);
+    }
+
     @Override
     public void onInitializeClient() {
         config = Config.load();
@@ -76,6 +99,8 @@ public class AzureVisuals implements ClientModInitializer {
                 client.execute(() -> client.setScreen(new FpsModsScreen(screen)));
             }
         });
+
+        registerLayoutFix();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (menuKey.wasPressed()) client.setScreen(new MenuScreen());

@@ -108,6 +108,8 @@ public class Config {
     // world and extras
     public boolean fogMatch = true, realDrop = false, petOn = false, petDance = false;
     public int nightVision = 0, petType = 0;
+    public int nvPower = 100;
+    public boolean layoutFix = false;
     // hit particles: color and opacity
     public int particleColor = 0, particleAlpha = 100;
     // sky, clouds and stars (client only)

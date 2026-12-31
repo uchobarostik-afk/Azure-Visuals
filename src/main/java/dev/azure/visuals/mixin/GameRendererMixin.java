@@ -20,6 +20,15 @@ public class GameRendererMixin {
                 && mc.player != null && !mc.player.isDead()) ci.cancel();
     }
 
+    /** Smooth Fullbright: only our own hidden night vision is scaled, potions stay as they are. */
+    @Inject(method = "getNightVisionStrength", at = @At("RETURN"), cancellable = true, require = 0)
+    private static void azurevisuals$fullbright(net.minecraft.entity.LivingEntity entity, float tickProgress,
+                                                CallbackInfoReturnable<Float> cir) {
+        if (entity != net.minecraft.client.MinecraftClient.getInstance().player) return;
+        float level = dev.azure.visuals.Tweaks.nightVisionStrength(tickProgress);
+        if (level >= 0f) cir.setReturnValue(level);
+    }
+
     @Inject(method = "getFov", at = @At("RETURN"), cancellable = true, require = 0)
     private void azurevisuals$zoom(Camera camera, float tickProgress, boolean changingFov,
                                    CallbackInfoReturnable<Float> cir) {
