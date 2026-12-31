@@ -22,7 +22,9 @@
     "ItemDropMixin",
     "WolfSkinMixin",
     "CustomPetRenderMixin",
-    "ItemFlatMixin"
+    "ItemFlatMixin",
+    "DebugRendererMixin",
+    "MouseMixin"
   ],
   "injectors": {
     "defaultRequire": 0

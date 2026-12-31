@@ -20,7 +20,15 @@ public class HeldItemRendererMixin {
     private void azurevisuals$size(AbstractClientPlayerEntity player, float tickProgress, float pitch, Hand hand,
                                    float swingProgress, ItemStack item, float equipProgress, MatrixStack matrices,
                                    @Coerce Object queue, int light, CallbackInfo ci) {
-        if (hand == Hand.MAIN_HAND) SwingStyles.size(matrices, item);
+        matrices.push();
+        SwingStyles.size(matrices, item, hand == Hand.MAIN_HAND);
+    }
+
+    @Inject(method = "renderFirstPersonItem", at = @At("RETURN"), require = 0)
+    private void azurevisuals$sizeEnd(AbstractClientPlayerEntity player, float tickProgress, float pitch, Hand hand,
+                                      float swingProgress, ItemStack item, float equipProgress, MatrixStack matrices,
+                                      @Coerce Object queue, int light, CallbackInfo ci) {
+        matrices.pop();
     }
 
     /** The place where the game itself applies the swing, so the style is added right there. */

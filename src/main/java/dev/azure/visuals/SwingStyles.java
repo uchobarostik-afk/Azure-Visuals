@@ -9,9 +9,13 @@ public final class SwingStyles {
     /** True once the game has called the hook, so the menu can tell whether it works. */
     public static volatile boolean seen;
 
-    public static void size(MatrixStack matrices, ItemStack stack) {
-        if (stack.isEmpty() || AzureVisuals.config == null) return;
-        if (AzureVisuals.config.handSmall) matrices.scale(0.85f, 0.85f, 0.85f);
+    public static void size(MatrixStack matrices, ItemStack stack, boolean mainHand) {
+        Config c = AzureVisuals.config;
+        if (c == null) return;
+        // the off hand is on the other side, so "aside" is mirrored for it
+        matrices.translate((mainHand ? c.handX : -c.handX) / 100f, c.handY / 100f, 0f);
+        float scale = c.handScale / 100f * (c.handSmall && !stack.isEmpty() ? 0.85f : 1f);
+        matrices.scale(scale, scale, scale);
     }
 
     public static void apply(MatrixStack matrices, float swing) {

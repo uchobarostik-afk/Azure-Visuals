@@ -87,6 +87,10 @@ public final class Hud {
         return x < ctx.getScaledWindowWidth() / 2 ? -distance : distance;
     }
 
+    static LivingEntity target() {
+        return target;
+    }
+
     static void setTarget(LivingEntity entity) {
         if (target != entity) shownHealth = entity.getHealth() / entity.getMaxHealth();
         target = entity;
@@ -149,8 +153,17 @@ public final class Hud {
         ctx.fill(x, y + 3, x + 2, y + h - 3, Theme.accent());
     }
 
+    private static final Set<String> MERGE = Set.of("watermark", "fps", "coords", "misc", "combat", "info");
+    private static final List<String> MERGED = new ArrayList<>();
+
     private static void list(DrawContext ctx, String id, int defX, int defY, List<String> lines) {
         if (lines.isEmpty()) return;
+        if (AzureVisuals.config.onePanel && MERGE.contains(id)) {
+            if (id.equals("watermark")) return;
+            if (id.equals("coords") && AzureVisuals.config.minimap) return; // the map already shows them
+            MERGED.addAll(lines);
+            return;
+        }
         TextRenderer font = MinecraftClient.getInstance().textRenderer;
         int w = 0;
         for (String s : lines) w = Math.max(w, font.getWidth(s));
@@ -167,6 +180,7 @@ public final class Hud {
     static void render(DrawContext ctx) {
         MinecraftClient mc = MinecraftClient.getInstance();
         BOUNDS.clear();
+        MERGED.clear();
         scaleOpen = false;
         if (mc.player == null || mc.world == null || mc.options.hudHidden || hidden) return;
         Config c = AzureVisuals.config;
@@ -197,17 +211,7 @@ public final class Hud {
         if (c.speed) misc.add(String.format("Швидкість %.1f б/с", speed));
         list(ctx, "misc", 6, 60, misc);
 
-        if (c.effects) {
-            List<String> lines = new ArrayList<>();
-            for (StatusEffectInstance e : mc.player.getStatusEffects()) {
-                if (!e.shouldShowIcon()) continue;
-                int sec = e.getDuration() / 20;
-                String time = e.isInfinite() ? "∞" : String.format("%d:%02d", sec / 60, sec % 60);
-                lines.add(e.getEffectType().value().getName().getString() + " " + (e.getAmplifier() + 1) + "  " + time);
-            }
-            if (lines.isEmpty() && editing) lines.add("Ефекти зілль");
-            list(ctx, "effects", 6, 90, lines);
-        }
+        if (c.effects) effects(ctx, mc, font, editing);
         if (c.waypointHud) {
             List<String> lines = new ArrayList<>();
             String[] arrows = {"↑", "→", "↓", "←"};
@@ -235,16 +239,22 @@ public final class Hud {
         closeScaled(ctx);
         Navigation.render(ctx, mc);
         if (c.keystrokes) {
-            int[] b = place(ctx, "keys", 6, sh - 90, 62, 62);
+            int[] b = place(ctx, "keys", 6, sh - 92, 62, 83);
             keyBox(ctx, font, "W", b[0] + 21, b[1], 20, mc.options.forwardKey.isPressed());
             keyBox(ctx, font, "A", b[0], b[1] + 21, 20, mc.options.leftKey.isPressed());
             keyBox(ctx, font, "S", b[0] + 21, b[1] + 21, 20, mc.options.backKey.isPressed());
             keyBox(ctx, font, "D", b[0] + 42, b[1] + 21, 20, mc.options.rightKey.isPressed());
-            keyBox(ctx, font, "___", b[0], b[1] + 42, 62, mc.options.jumpKey.isPressed());
+            keyBox(ctx, font, "___", b[0], b[1] + 42, 40, mc.options.jumpKey.isPressed());
+            keyBox(ctx, font, "⇧", b[0] + 42, b[1] + 42, 20, mc.options.sneakKey.isPressed());
+            int[] cps = Extras.cps(mc);
+            keyBox(ctx, font, "L " + cps[0], b[0], b[1] + 63, 30, mc.options.attackKey.isPressed());
+            keyBox(ctx, font, "R " + cps[1], b[0] + 32, b[1] + 63, 30, mc.options.useKey.isPressed());
         }
         if (c.armor) {
-            EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
-            int[] b = place(ctx, "armor", sw / 2 + 96, sh - 30, 88, 28);
+            EquipmentSlot[] slots = c.onePanel && c.durabilityHud
+                    ? new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.MAINHAND}
+                    : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+            int[] b = place(ctx, "armor", sw / 2 + 96, sh - 30, slots.length * 22, 28);
             int x = b[0];
             for (EquipmentSlot slot : slots) {
                 ItemStack stack = mc.player.getEquippedStack(slot);
@@ -380,10 +390,47 @@ public final class Hud {
         HitParticles.render(ctx, mc);
         Info.bars(ctx, mc);
         list(ctx, "info", 6, 140, editing && Info.LINES.isEmpty() ? List.of("Інформація") : Info.LINES);
+        if (c.onePanel) list(ctx, "panel", 6, 6, MERGED);
         closeScaled(ctx);
         Extras.renderNotes(ctx);
         if (c.lowHpWarning && mc.player.getHealth() > 0 && mc.player.getHealth() <= 6) {
             ctx.drawCenteredTextWithShadow(font, "Мало здоров'я!", sw / 2, sh / 2 - 30, 0xFFFF5555);
+        }
+    }
+
+    private static final Map<Object, Integer> EFFECT_FULL = new HashMap<>();
+
+    /** Active potion effects: icon, name, time left and a bar that runs out. */
+    private static void effects(DrawContext ctx, MinecraftClient mc, TextRenderer font, boolean editing) {
+        List<StatusEffectInstance> shown = new ArrayList<>();
+        for (StatusEffectInstance e : mc.player.getStatusEffects()) if (e.shouldShowIcon()) shown.add(e);
+        EFFECT_FULL.keySet().removeIf(type -> shown.stream().noneMatch(e -> e.getEffectType().equals(type)));
+        if (shown.isEmpty()) {
+            if (editing) list(ctx, "effects", 6, 90, List.of("Ефекти зілль"));
+            return;
+        }
+        List<String> names = new ArrayList<>();
+        int w = 80;
+        for (StatusEffectInstance e : shown) {
+            String name = e.getEffectType().value().getName().getString() + (e.getAmplifier() > 0 ? " " + (e.getAmplifier() + 1) : "");
+            names.add(name);
+            w = Math.max(w, font.getWidth(name) + 30);
+        }
+        int[] b = place(ctx, "effects", 6, 90, w, shown.size() * 22 + 2);
+        Theme.round(ctx, b[0], b[1], b[2], b[3], 4, Theme.BG);
+        for (int i = 0; i < shown.size(); i++) {
+            StatusEffectInstance e = shown.get(i);
+            int y = b[1] + 2 + i * 22;
+            ctx.drawGuiTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED,
+                    net.minecraft.client.gui.hud.InGameHud.getEffectTexture(e.getEffectType()), b[0] + 3, y + 1, 18, 18);
+            ctx.drawText(font, names.get(i), b[0] + 25, y + 1, Theme.TEXT, true);
+            String time = e.isInfinite() ? "∞" : String.format("%d:%02d", e.getDuration() / 1200, e.getDuration() / 20 % 60);
+            ctx.drawText(font, time, b[0] + 25, y + 11, Theme.MUTED, false);
+            if (e.isInfinite()) continue;
+            int full = EFFECT_FULL.merge(e.getEffectType(), e.getDuration(), Math::max);
+            int from = b[0] + 27 + font.getWidth(time), to = b[0] + b[2] - 4;
+            ctx.fill(from, y + 13, to, y + 16, 0xFF273244);
+            ctx.fill(from, y + 13, from + (to - from) * e.getDuration() / Math.max(1, full), y + 16, Theme.accent());
         }
     }
 
@@ -400,7 +447,8 @@ public final class Hud {
             line = st.getBlock().getName().getString();
             icon = new net.minecraft.item.ItemStack(st.getBlock().asItem());
             sub = net.minecraft.registry.Registries.BLOCK.getId(st.getBlock()).toString();
-        } else if (mc.targetedEntity instanceof LivingEntity le && !(le instanceof PlayerEntity)) {
+        } else if (mc.targetedEntity instanceof LivingEntity le && !(le instanceof PlayerEntity)
+                && !(AzureVisuals.config.targetHud && le == lastShown && targetAnim > 0.05f)) {
             line = le.getName().getString();
             sub = String.format(java.util.Locale.ROOT, "%.1f / %.1f ♥", le.getHealth(), le.getMaxHealth());
         }

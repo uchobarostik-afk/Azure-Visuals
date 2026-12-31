@@ -24,11 +24,14 @@ public class MenuScreen extends Screen {
     private static int tab = 0;
     private static int sub = 0;
     private static final int SLIDER_OFFSET = 14, SLIDER_WIDTH = 180;
-    private static final int NV_OFFSET = 34, NV_WIDTH = 160;
 
     private final int[] sliderY = new int[3];
     private int draggingSlider = -1;
-    private int nvSliderY;
+    private record Bar(int x, int y, int w, int min, int max, java.util.function.IntConsumer set) {
+    }
+
+    private final List<Bar> bars = new ArrayList<>();
+    private Bar dragBar;
 
     private record Zone(int x, int y, int w, int h, Runnable action, Runnable right) {
         Zone(int x, int y, int w, int h, Runnable action) {
@@ -70,9 +73,9 @@ public class MenuScreen extends Screen {
     private static final String[][] TAB_RESET = {
             {"watermark", "fps", "coords", "effects", "armor", "targetHud", "inspect", "keystrokes", "clock", "speed",
                     "lowHpWarning", "targetInfo", "targetExtra", "armorWarning", "notifications", "itemCounter", "combat", "notesOn", "speedGraph",
-                    "durabilityHud", "hpColor", "hudSnap", "hudGrid", "positions", "hudScale", "hudTextScale"},
+                    "durabilityHud", "hpColor", "hudSnap", "onePanel", "sbSize", "sbPos", "hudGrid", "positions", "hudScale", "hudTextScale"},
             {"trail", "jumpCircle", "chinaHat", "crosshair", "zoom", "economy", "smoothHotbar", "smoothInventory", "sprintFov",
-                    "overlay", "crosshairStyle", "overlayScale", "crosshairColor", "crosshairSize", "crosshairDynamic", "crosshairOnTarget", "itemsFlat", "freelook", "betterCam", "camDist", "camSide", "camUp", "outlineOn", "outlineRainbow", "outlineColor", "outlineWidth", "hitColors", "fogOn", "fogDensity", "waterClarity", "fireflies", "leavesFx", "bubbles", "wakes", "atmoPower", "rainSplash", "snowFx",
+                    "overlay", "fxColor", "circleSize", "trailLen", "handScale", "handX", "handY", "crosshairStyle", "overlayScale", "crosshairColor", "crosshairSize", "crosshairDynamic", "crosshairOnTarget", "itemsFlat", "freelook", "betterCam", "camDist", "camSide", "camUp", "outlineOn", "outlineRainbow", "outlineColor", "outlineWidth", "hitColors", "fogOn", "fogDensity", "waterClarity", "fireflies", "leavesFx", "bubbles", "wakes", "atmoPower", "rainSplash", "snowFx",
                     "footprints", "screenDrops", "rainPower", "snowPower", "printPower", "dropPower"},
             {"navigation", "screenMarker", "waypointBeam", "waypointHud", "deathPoint", "eventCoords", "eventDim", "minimap",
                     "mapRotate", "mapMobs", "mapHeads", "mapBlocks", "mapShape", "mapFrame"},
@@ -81,7 +84,7 @@ public class MenuScreen extends Screen {
             {"bindsEnabled"},
             {"accent", "red", "green", "blue", "menuTheme", "menuAnim", "menuScale", "animations", "menuAlpha", "menuStyle", "menuIcons"},
             {},
-            {"hitParticles", "attackBar", "cooldownBar", "totemAlert", "damageNumbers", "handSmall", "killStats", "particleType",
+            {"targetEsp", "killFx", "hitParticles", "attackBar", "cooldownBar", "totemAlert", "damageNumbers", "handSmall", "killStats", "particleType",
                     "particleAmount", "particleColor", "particleAlpha", "swingStyle", "hitSound", "killSound", "killVolume",
                     "particleAnim", "hitTrail", "hitGlow", "damageColor"},
             {"timeMode", "customTime", "weatherMode", "autoSprint", "toolWarning", "elytraWarning", "fullWarning",
@@ -90,7 +93,7 @@ public class MenuScreen extends Screen {
                     "infoBlock", "infoSession", "infoDistance", "infoDeaths", "infoMemory", "infoDirection", "infoDurability",
                     "infoEntities", "infoTargetDist"},
             {"showCapes", "capeAnim", "capesUrl", "petOn", "petType", "realDrop", "petDance", "petSkin", "accOn", "accModel", "accSlot", "accScale"},
-            {"recipeHints", "chatCollapse", "layoutFix", "tipExtras", "planPin", "userTimers", "pickupLog", "totemRemind", "hotbarWarn", "mentionAlert", "chatHighlight",
+            {"recipeHints", "chatCollapse", "layoutFix", "shulkerView", "tipExtras", "planPin", "userTimers", "pickupLog", "totemRemind", "hotbarWarn", "mentionAlert", "chatHighlight",
                     "timers"},
             {"updateCheck", "fpsPrompt", "favoritesOn", "notifySound", "notifyVolume", "toggleSneak", "dynFps", "nickHider", "lowFire",
                     "noHurtCam", "chatTime"}};
@@ -131,7 +134,7 @@ public class MenuScreen extends Screen {
             {"item", 11}, {"drop", 11}, {"pickup", 11}, {"hotbar", 11}, {"inventory", 11}, {"slots", 11}, {"recipe", 11}, {"timers", 11},
             {"info", 9}, {"fps", 9}, {"clock", 9}, {"speed", 9}, {"watermark", 9}, {"effects", 1}, {"zoom", 1}, {"crosshair", 1},
             {"overlay", 1}, {"trail", 1}, {"jump", 1}, {"hat", 1}, {"sprint", 1}, {"smooth", 1}};
-    private static final Set<String> COLLAPSED = new HashSet<>(Set.of("Зручності"));
+    private static final Set<String> COLLAPSED = new HashSet<>(Set.of("Зручності", "Інше"));
 
     private static int iconFor(String field) {
         String f = field.toLowerCase();
@@ -445,6 +448,7 @@ public class MenuScreen extends Screen {
         float pa = panelAlpha();
         ctx.fill(0, 0, width, height, Theme.fade(0x90000000, ease * (0.35f + 0.65f * pa)));
         zones.clear();
+        bars.clear();
         lmx = mouseX;
         lmy = mouseY;
         hoverField = null;
@@ -580,6 +584,13 @@ public class MenuScreen extends Screen {
                 {"Предмети", "itemCounter"}, {"Нотатки", "notesOn"}, {"Прилипання HUD", "hudSnap"}};
         grid(ctx, items, cx, y + 28, a, dt);
         Config c = AzureVisuals.config;
+        String[] sbSizes = {"Як є", "Менша", "Маленька", "Сховати"};
+        String[] sbPlaces = {"Посередині", "Нижче", "Значно нижче", "Значно вище", "Вище"};
+        button(ctx, "Таблиця: " + sbSizes[Math.floorMod(c.sbSize, 4)], cx, y + H - 70, 110, mx, my, a,
+                () -> c.sbSize = (c.sbSize + 1) % 4);
+        button(ctx, sbPlaces[Math.floorMod(c.sbPos, 5)], cx + 116, y + H - 70, 110, mx, my, a,
+                () -> c.sbPos = (c.sbPos + 1) % 5);
+        tgAt(ctx, "Одна панель", "onePanel", cx, y + H - 48, a, dt);
         button(ctx, "Перемістити HUD", cx, y + H - 26, 110, mx, my, a, () -> client.setScreen(new HudEditorScreen()));
         button(ctx, "Текст цілі: " + c.hudTextScale + "%", cx + 116, y + H - 26, 110, mx, my, a,
                 () -> c.hudTextScale = c.hudTextScale >= 130 ? 70 : c.hudTextScale + 10);
@@ -604,6 +615,12 @@ public class MenuScreen extends Screen {
         button(ctx, "Розмір: " + c.overlayScale + "%", cx + 116, y + d + 186, 110, mx, my, a,
                 () -> c.overlayScale = c.overlayScale >= 200 ? 50 : c.overlayScale + 25);
         note(ctx, "Картинка береться з файлу config/azurevisuals/overlay.png", cx, y + d + 210, a);
+        button(ctx, "Колір ефектів: " + Fx.colorName(c.fxColor), cx, y + d + 228, 226, mx, my, a,
+                () -> c.fxColor = (c.fxColor + 1) % (HitParticles.COLOR_NAMES.length + 1));
+        button(ctx, "Коло: " + Fx.CIRCLE_NAMES[Math.floorMod(c.circleSize, 3)], cx, y + d + 250, 110, mx, my, a,
+                () -> c.circleSize = (c.circleSize + 1) % 3);
+        button(ctx, "Слід: " + Fx.TRAIL_NAMES[Math.floorMod(c.trailLen, 3)], cx + 116, y + d + 250, 110, mx, my, a,
+                () -> c.trailLen = (c.trailLen + 1) % 3);
     }
 
     private void waypointTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
@@ -961,23 +978,24 @@ public class MenuScreen extends Screen {
         }
         String[][] items = {{"Шкала удару", "attackBar"}, {"Кулдаун", "cooldownBar"}, {"Тотем", "totemAlert"},
                 {"Урон цифрами", "damageNumbers"}, {"Кольорові числа", "damageColor"}, {"Менша рука", "handSmall"},
-                {"K/D", "killStats"}, {"Слід удару", "hitTrail"}, {"Підсвітка цілі", "hitGlow"}};
+                {"K/D", "killStats"}, {"Слід удару", "hitTrail"}, {"Підсвітка цілі", "hitGlow"},
+                {"Target ESP", "targetEsp"}, {"Ефект вбивства", "killFx"}};
         grid(ctx, items, cx, y + 50, a, dt);
-        button(ctx, "Анімація удару: " + SwingStyles.NAMES[Math.floorMod(c.swingStyle, SwingStyles.NAMES.length)], cx, y + 164, 226,
+        button(ctx, "Анімація удару: " + SwingStyles.NAMES[Math.floorMod(c.swingStyle, SwingStyles.NAMES.length)], cx, y + 230, 226,
                 mx, my, a, () -> c.swingStyle = (c.swingStyle + 1) % SwingStyles.NAMES.length);
-        button(ctx, "Звук удару: " + Extras.SOUNDS[Math.floorMod(c.hitSound, 4)], cx, y + 186, 226, mx, my, a, () -> {
+        button(ctx, "Звук удару: " + Extras.SOUNDS[Math.floorMod(c.hitSound, 4)], cx, y + 230, 226, mx, my, a, () -> {
             c.hitSound = (c.hitSound + 1) % 4;
             Extras.playHitSound(client);
         });
-        button(ctx, "Вбивство: " + KillSound.NAMES[Math.floorMod(c.killSound, KillSound.NAMES.length)], cx, y + 208, 150, mx, my, a, () -> {
+        button(ctx, "Вбивство: " + KillSound.NAMES[Math.floorMod(c.killSound, KillSound.NAMES.length)], cx, y + 230, 150, mx, my, a, () -> {
             c.killSound = (c.killSound + 1) % KillSound.NAMES.length;
             KillSound.play(client);
         });
-        button(ctx, "Гучн.: " + c.killVolume + "%", cx + 154, y + 208, 72, mx, my, a, () -> {
+        button(ctx, "Гучн.: " + c.killVolume + "%", cx + 154, y + 230, 72, mx, my, a, () -> {
             c.killVolume = c.killVolume >= 100 ? 20 : c.killVolume + 20;
             KillSound.play(client);
         });
-        int ny = y + 232;
+        int ny = y + 254;
         if (c.killSound == KillSound.NAMES.length - 1) {
             ny += note(ctx, "Свій звук: файл config/azurevisuals/kill.wav (тільки WAV).", cx, ny, a);
         }
@@ -1013,7 +1031,10 @@ public class MenuScreen extends Screen {
                 () -> c.fogDensity = Math.max(0, c.fogDensity - 10), () -> c.fogDensity = Math.min(300, c.fogDensity + 10));
         stepper(ctx, "Чистота води", c.waterClarity + "%", cx, y + 234, mx, my, a,
                 () -> c.waterClarity = Math.max(20, c.waterClarity - 10), () -> c.waterClarity = Math.min(400, c.waterClarity + 10));
-        note(ctx, "Freelook: тримай клавішу (Alt, змінюється у «Клавіші») і дивись навколо. Хітбокси видно після F3+B.", cx, y + 260, a);
+        note(ctx, "Freelook: тримай клавішу (Alt, змінюється у «Клавіші») і дивись навколо. Хітбокси видно після F3+B.", cx, y + 256, a);
+        bar(ctx, "Розмір руки", "%", c.handScale, 40, 140, cx, y + 286, 74, a, v -> c.handScale = v);
+        bar(ctx, "Рука вбік", "", c.handX, -50, 50, cx, y + 302, 74, a, v -> c.handX = v);
+        bar(ctx, "Рука вгору", "", c.handY, -50, 50, cx, y + 318, 74, a, v -> c.handY = v);
     }
 
     private void atmoTab(DrawContext ctx, int cx, int y, int mx, int my, float a, float dt) {
@@ -1146,12 +1167,7 @@ public class MenuScreen extends Screen {
         String[] nv = {"Вимк", "Темрява", "Завжди"};
         button(ctx, "Fullbright: " + nv[Math.floorMod(c.nightVision, 3)], cx, y + 270, 226, mx, my, a,
                 () -> c.nightVision = (c.nightVision + 1) % 3);
-        nvSliderY = y + 292;
-        text(ctx, "Сила", cx, nvSliderY + 1, Theme.MUTED, a);
-        Theme.round(ctx, cx + NV_OFFSET, nvSliderY + 3, NV_WIDTH, 4, 2, Theme.fade(0xFF3A4557, a));
-        int power = Math.max(10, Math.min(100, c.nvPower));
-        Theme.round(ctx, cx + NV_OFFSET + (power - 10) * NV_WIDTH / 90 - 3, nvSliderY + 1, 7, 8, 3, Theme.fade(Theme.accent(), a));
-        text(ctx, power + "%", cx + NV_OFFSET + NV_WIDTH + 8, nvSliderY + 1, Theme.TEXT, a);
+        bar(ctx, "Сила", "%", c.nvPower, 10, 100, cx, y + 292, 34, a, v -> c.nvPower = v);
         note(ctx, "Лише в твоїй грі. Fullbright працює без зілля й вмикається плавно.", cx, y + 308, a);
     }
 
@@ -1199,7 +1215,7 @@ public class MenuScreen extends Screen {
                 {"Лог підбору", "pickupLog"}, {"Нагад. тотем", "totemRemind"}, {"Міцність хотбар", "hotbarWarn"},
                 {"Згадки в чаті", "mentionAlert"}, {"Підсвітка чату", "chatHighlight"}, {"Таймери (HUD)", "timers"},
                 {"Склеїти повтори", "chatCollapse"}, {"Інфо у підказках", "tipExtras"},
-                {"Розкладка команд", "layoutFix"}};
+                {"Розкладка команд", "layoutFix"}, {"Вміст шалкера", "shulkerView"}};
         int d = grid(ctx, items, cx, y + 28, a, dt) - 110;
         button(ctx, "Планувальник", cx, y + d + 142, 110, mx, my, a, () -> client.setScreen(new PlannerScreen(this)));
         button(ctx, "Нотатки", cx + 116, y + d + 142, 110, mx, my, a, () -> client.setScreen(new NotesScreen(this)));
@@ -1261,12 +1277,24 @@ public class MenuScreen extends Screen {
         sliderY[channel] = y;
     }
 
+    private void bar(DrawContext ctx, String label, String unit, int value, int min, int max, int x, int y, int offset,
+                     float a, java.util.function.IntConsumer set) {
+        int width = 226 - offset - 34;
+        int shown = Math.max(min, Math.min(max, value));
+        text(ctx, label, x, y + 1, Theme.MUTED, a);
+        Theme.round(ctx, x + offset, y + 3, width, 4, 2, Theme.fade(0xFF3A4557, a));
+        Theme.round(ctx, x + offset + (shown - min) * width / (max - min) - 3, y + 1, 7, 8, 3, Theme.fade(Theme.accent(), a));
+        text(ctx, shown + unit, x + offset + width + 8, y + 1, Theme.TEXT, a);
+        bars.add(new Bar(x + offset, y, width, min, max, set));
+    }
+
+    private boolean moveBar(double mx) {
+        double at = Math.max(0, Math.min(1, (mx - dragBar.x()) / dragBar.w()));
+        dragBar.set().accept(dragBar.min() + (int) Math.round(at * (dragBar.max() - dragBar.min())));
+        return true;
+    }
+
     private boolean setSlider(double mx, int channel) {
-        if (channel == 3) {
-            double at = (mx - (left() + SIDE + 8 + NV_OFFSET)) / NV_WIDTH;
-            AzureVisuals.config.nvPower = 10 + (int) Math.round(Math.max(0, Math.min(1, at)) * 90);
-            return true;
-        }
         int start = left() + SIDE + 8 + SLIDER_OFFSET;
         int value = (int) Math.round((mx - start) * 255.0 / SLIDER_WIDTH);
         value = Math.max(0, Math.min(255, value));
@@ -1454,9 +1482,11 @@ public class MenuScreen extends Screen {
         }
         if (click.button() == 0) {
             if (rebinding != null) rebinding = null;
-            if (tab == 8 && inside(lx, ly, left() + SIDE + 8 + NV_OFFSET - 4, nvSliderY, NV_WIDTH + 8, 11)) {
-                draggingSlider = 3;
-                return setSlider(lx, 3);
+            for (Bar bar : bars) {
+                if (inside(lx, ly, bar.x() - 4, bar.y(), bar.w() + 8, 11)) {
+                    dragBar = bar;
+                    return moveBar(lx);
+                }
             }
             if (tab == 5) {
                 int start = left() + SIDE + 8 + SLIDER_OFFSET;
@@ -1486,6 +1516,7 @@ public class MenuScreen extends Screen {
 
     @Override
     public boolean mouseDragged(Click click, double dx, double dy) {
+        if (dragBar != null) return moveBar(click.x() / uiScale());
         if (draggingSlider >= 0) return setSlider(click.x() / uiScale(), draggingSlider);
         if (favDrag >= 0 && favDragField != null) {
             double lx = click.x() / uiScale();
@@ -1516,6 +1547,7 @@ public class MenuScreen extends Screen {
             return true;
         }
         draggingSlider = -1;
+        dragBar = null;
         return super.mouseReleased(click);
     }
 

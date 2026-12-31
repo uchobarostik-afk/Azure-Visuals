@@ -25,7 +25,7 @@ final class Projection {
         double oz = z - (eye.z - fz * back);
         double depth = ox * fx + oy * fy + oz * fz;
         if (depth <= 0.3) return null;
-        double fov = mc.options.getFov().getValue() * (Extras.zooming ? 0.25 : 1.0);
+        double fov = mc.options.getFov().getValue() * Extras.zoomTarget();
         double focal = sh / 2.0 / Math.tan(Math.toRadians(fov) / 2.0);
         float px = (float) (sw / 2.0 + (ox * rx + oz * rz) / depth * focal);
         float py = (float) (sh / 2.0 - (ox * ux + oy * uy + oz * uz) / depth * focal);

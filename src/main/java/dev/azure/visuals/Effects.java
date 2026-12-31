@@ -16,7 +16,11 @@ public final class Effects {
 
     static void tick(MinecraftClient mc) {
         ClientPlayerEntity p = mc.player;
-        if (p == null || mc.world == null || mc.isPaused()) return;
+        if (p == null || mc.world == null) {
+            Fx.clear();
+            return;
+        }
+        if (mc.isPaused()) return;
         Config c = AzureVisuals.config;
         age++;
 
@@ -29,22 +33,13 @@ public final class Effects {
 
         boolean onGround = p.isOnGround();
         if (!c.economy && c.jumpCircle && wasOnGround && !onGround && p.getVelocity().y > 0) {
-            ring(mc, p.getX(), p.getY() + 0.05, p.getZ(), 0.9, 36, dust(Theme.rgb(), 0.8f));
+            Fx.jump(p.getX(), p.lastY, p.getZ());
         }
         wasOnGround = onGround;
 
-        boolean thirdPerson = !mc.options.getPerspective().isFirstPerson();
         double dx = p.getX() - p.lastX;
         double dz = p.getZ() - p.lastZ;
-        if (!c.economy && c.trail && age % 2 == 0 && thirdPerson && dx * dx + dz * dz > 0.001) {
-            mc.world.addParticleClient(dust(Theme.rgb(), 0.8f), p.getX(), p.getY() + 0.1, p.getZ(), 0, 0, 0);
-        }
-        if (!c.economy && c.chinaHat && thirdPerson && !p.isInvisible() && age % 4 == 0) {
-            double top = p.getY() + p.getHeight() + 0.05;
-            for (int level = 0; level < 4; level++) {
-                ring(mc, p.getX(), top + (3 - level) * 0.09, p.getZ(), 0.12 + level * 0.15, 6 + level * 4, dust(Theme.rgb(), 0.4f));
-            }
-        }
+        if (!c.economy && c.trail && dx * dx + dz * dz > 0.001) Fx.trailPoint(p.getX(), p.getY(), p.getZ());
         if (c.waypointBeam && age % 10 == 0) {
             for (Config.Waypoint w : Waypoints.here(mc)) {
                 double wx = w.x + 0.5 - p.getX();
@@ -54,13 +49,6 @@ public final class Effects {
                     mc.world.addParticleClient(dust(Theme.rgb(), 1.0f), w.x + 0.5, w.y + h, w.z + 0.5, 0, 0, 0);
                 }
             }
-        }
-    }
-
-    private static void ring(MinecraftClient mc, double x, double y, double z, double radius, int points, DustParticleEffect dust) {
-        for (int i = 0; i < points; i++) {
-            double a = Math.PI * 2 * i / points;
-            mc.world.addParticleClient(dust, x + Math.cos(a) * radius, y, z + Math.sin(a) * radius, 0, 0, 0);
         }
     }
 }

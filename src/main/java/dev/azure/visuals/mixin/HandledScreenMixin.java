@@ -33,6 +33,9 @@ public abstract class HandledScreenMixin {
     private void azurevisuals$recipePanel(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         Screen screen = (Screen) (Object) this;
         RecipeBrowser.render(context, screen.width, screen.height, mouseX, mouseY);
+        if (focusedSlot != null && focusedSlot.hasStack()) {
+            dev.azure.visuals.ShulkerPreview.render(context, focusedSlot.getStack(), mouseX, mouseY, screen.width, screen.height);
+        }
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true, require = 0)

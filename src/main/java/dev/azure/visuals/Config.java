@@ -110,6 +110,10 @@ public class Config {
     public int nightVision = 0, petType = 0;
     public int nvPower = 100;
     public boolean layoutFix = false;
+    public boolean targetEsp = false, killFx = false, shulkerView = false, onePanel = false;
+    public int fxColor = 0, circleSize = 1, trailLen = 1;
+    public int handScale = 100, handX = 0, handY = 0;
+    public int sbSize = 0, sbPos = 0;
     // hit particles: color and opacity
     public int particleColor = 0, particleAlpha = 100;
     // sky, clouds and stars (client only)

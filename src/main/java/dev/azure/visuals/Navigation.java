@@ -56,7 +56,7 @@ public final class Navigation {
             double uz = rx * fy;
             double depth = ox * fx + oy * fy + oz * fz;
             if (depth <= 0.1) return;
-            double fov = mc.options.getFov().getValue() * (Extras.zooming ? 0.25 : 1.0);
+            double fov = mc.options.getFov().getValue() * Extras.zoomTarget();
             double focal = sh / 2.0 / Math.tan(Math.toRadians(fov) / 2.0);
             int px = sw / 2 + (int) ((ox * rx + oz * rz) / depth * focal);
             int py = sh / 2 - (int) ((ox * ux + oy * uy + oz * uz) / depth * focal);

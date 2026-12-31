@@ -95,7 +95,7 @@ final class Features {
                 }
             }
         }
-        if (c.durabilityHud) {
+        if (c.durabilityHud && !(c.onePanel && c.armor)) {
             ItemStack held = mc.player.getMainHandStack();
             if (editing && !held.isDamageable()) held = new ItemStack(Items.DIAMOND_PICKAXE);
             if (held.isDamageable()) {

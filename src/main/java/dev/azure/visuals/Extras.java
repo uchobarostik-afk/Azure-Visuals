@@ -31,6 +31,18 @@ public final class Extras {
 
     static boolean zooming;
     private static float zoom = 1f;
+    private static float zoomLevel = 0.25f;
+
+    public static float zoomTarget() {
+        return zooming ? zoomLevel : 1f;
+    }
+
+    public static boolean scrollZoom(double amount) {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (!zooming || mc.currentScreen != null || amount == 0) return false;
+        zoomLevel = Math.max(0.05f, Math.min(0.6f, zoomLevel * (amount > 0 ? 0.8f : 1.25f)));
+        return true;
+    }
     private static long zoomTime = System.nanoTime();
 
     static final String[] NOTIFY_SOUNDS = {"Вимкнено", "Тік", "Дзвіночок", "Досвід", "Рівень"};
@@ -123,7 +135,7 @@ public final class Extras {
     }
 
     /** Called every frame, only counts clicks the player makes. */
-    static String combatLine(MinecraftClient mc) {
+    private static void countClicks(MinecraftClient mc) {
         long now = System.currentTimeMillis();
         boolean left = mc.options.attackKey.isPressed();
         boolean right = mc.options.useKey.isPressed();
@@ -133,6 +145,16 @@ public final class Extras {
         rightDown = right;
         while (!LEFT.isEmpty() && now - LEFT.peek() > 1000) LEFT.poll();
         while (!RIGHT.isEmpty() && now - RIGHT.peek() > 1000) RIGHT.poll();
+    }
+
+    /** Clicks in the last second: left, then right. */
+    static int[] cps(MinecraftClient mc) {
+        countClicks(mc);
+        return new int[]{LEFT.size(), RIGHT.size()};
+    }
+
+    static String combatLine(MinecraftClient mc) {
+        countClicks(mc);
         return "CPS " + LEFT.size() + " | " + RIGHT.size() + "   Комбо " + combo;
     }
 
@@ -140,7 +162,8 @@ public final class Extras {
         long now = System.nanoTime();
         float dt = Math.min(0.05f, (now - zoomTime) / 1_000_000_000f);
         zoomTime = now;
-        float goal = zooming ? 0.25f : 1f;
+        if (!zooming) zoomLevel = 0.25f;
+        float goal = zoomTarget();
         zoom += (goal - zoom) * Math.min(1f, dt * 12f);
         return zoom;
     }

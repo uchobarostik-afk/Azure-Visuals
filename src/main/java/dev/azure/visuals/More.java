@@ -84,12 +84,13 @@ public final class More {
             }
         }
 
-        if (c.killStats || c.killSound > 0) {
+        if (c.killStats || c.killSound > 0 || c.killFx) {
             if (attacked != null) {
                 attackedAge++;
                 if (attacked.isDead() || attacked.getHealth() <= 0f) {
                     kills++;
                     KillSound.play(mc);
+                    Fx.kill(attacked);
                     streak++;
                     bestStreak = Math.max(bestStreak, streak);
                     attacked = null;
